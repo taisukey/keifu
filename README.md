@@ -30,7 +30,7 @@ h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
 h.focus("prt");
 ```
 
-The mount returns a handle: `setData` (positions of surviving nodes are kept), `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout`, `setTone` (`std` / `dark` / `mono`), and `exportSVG()`. Options include callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode`, `renderDetail`), a per-property `nodeStyle` dictionary, and host-supplied strings and colours. TypeScript definitions are included (`keifu.d.ts`).
+The mount returns a handle: `setData` (positions of surviving nodes are kept), `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout`, `setTone` (`std` / `dark` / `mono`), and `exportSVG()` / `exportDOT()` (a Graphviz DOT digraph of the full dataset). Options include callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode`, `renderDetail`), a per-property `nodeStyle` dictionary, and host-supplied strings and colours. TypeScript definitions are included (`keifu.d.ts`).
 
 ## Files
 

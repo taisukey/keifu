@@ -48,7 +48,10 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-r
 <button id="bLayH">layout: hierarchy</button>
 <button id="bLayT">layout: timeline</button>
 <button id="bSvg">export SVG</button>
+<button id="bDot">export DOT</button>
+<button id="bShare">share link</button>
 </p>
+<pre id="dotOut" style="display:none;overflow:auto;border:1px solid var(--line,#ccc);padding:8px;font-size:11px;line-height:1.5"></pre>
 <p class="muted">Keyboard: click the graph frame, then arrow keys move the selection and Enter centres it.</p>
 <p class="muted" id="log">events: —</p>
 <div class="box" id="bom"></div>
@@ -72,7 +75,7 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-r
 <script>
 var logEl = document.getElementById("log");
 function log(m) { logEl.textContent = "events: " + m; }
-var bom = keifu.mount(document.getElementById("bom"), {
+var BOM_DATA = {
   nodes: [
     {id:"proj", label:"Project", kind:"root", group:"bom", day:0, meta:{role:"Project root"}},
     {id:"eng", label:"ENG-000", kind:"assembly", group:"bom", day:0, meta:{role:"Engine assembly"}},
@@ -93,7 +96,31 @@ var bom = keifu.mount(document.getElementById("bom"), {
     {day:1, text:"Prototype — components are added and revised"},
     {day:2, text:"Verification — quantities are checked and adopted"}
   ]
-}, {
+};
+/* Share-by-link: the viewer data can travel in the URL fragment (#d=...,
+   base64url-encoded UTF-8 JSON). The fragment is never sent to a server,
+   so a link reproduces the view with no backend. Decode failures and
+   malformed payloads fall back to the built-in sample. */
+function keifuHashEncode(obj) {
+  var bytes = new TextEncoder().encode(JSON.stringify(obj));
+  var bin = "";
+  bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function keifuHashDecode() {
+  var m = /#d=([A-Za-z0-9\-_]+)/.exec(location.hash || "");
+  if (!m) return null;
+  try {
+    var bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || !Array.isArray(obj.nodes) || !Array.isArray(obj.edges)) return null;
+    return obj;
+  } catch (e) { return null; }
+}
+var ACTIVE_DATA = keifuHashDecode() || BOM_DATA;
+var bom = keifu.mount(document.getElementById("bom"), ACTIVE_DATA, {
   onSelect: function (id) { log("onSelect " + id); },
   onHover: function (id) { if (id) log("onHover " + id); },
   onDragEnd: function (id) { log("onDragEnd " + id); },
@@ -118,6 +145,23 @@ document.getElementById("bSvg").onclick = function () {
   a.click();
   URL.revokeObjectURL(a.href);
 };
+document.getElementById("bDot").onclick = function () {
+  var pre = document.getElementById("dotOut");
+  pre.textContent = bom.exportDOT();
+  pre.style.display = "block";
+};
+document.getElementById("bShare").onclick = function () {
+  var url = location.origin + location.pathname + "#d=" + keifuHashEncode(ACTIVE_DATA);
+  history.replaceState(null, "", url);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(
+      function () { log("share link copied to clipboard"); },
+      function () { log("share link is in the address bar"); });
+  } else {
+    log("share link is in the address bar");
+  }
+};
+if (location.hash.indexOf("#d=") === 0) log("showing data from the share link");
 keifu.mount(document.getElementById("lin"), {
   nodes: [
     {id:"v1", label:"Draft A", kind:"design", group:"design", day:0},

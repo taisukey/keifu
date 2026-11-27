@@ -101,6 +101,8 @@ export interface KeifuHandle {
   setTone(name: KeifuTone): void;
   /** Serialized SVG of the current graph view, or null outside the graph view. */
   exportSVG(): string | null;
+  /** Data-level export of the full current dataset as a Graphviz DOT digraph. */
+  exportDOT(): string;
   destroy(): void;
 }
 

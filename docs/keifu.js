@@ -24,7 +24,7 @@
             renderDetail(node,{children,parents}) -> string|Element}
    Returns a handle: {setData, select, focus, highlight, filter,
                       expand, collapse, fit, setLayout, setTone,
-                      exportSVG, destroy}.
+                      exportSVG, exportDOT, destroy}.
 */
 (function (global) {
   "use strict";
@@ -781,6 +781,45 @@
         clone.insertBefore(bg, st.nextSibling);
         return new XMLSerializer().serializeToString(clone);
       },
+      exportDOT: function () {
+        /* Data-level export (the full current dataset, regardless of view,
+           day or collapse state) as a Graphviz DOT digraph. Groups become
+           clusters; qty > 1 and edge labels become edge labels; derive
+           edges are dashed. All ids and labels are quoted and escaped. */
+        function q(s) {
+          return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n") + '"';
+        }
+        function nodeLine(n) {
+          var attrs = ["label=" + q(n.label || n.id)];
+          if (n.kind === "root") attrs.push('style="bold"');
+          return "  " + q(n.id) + " [" + attrs.join(", ") + "];";
+        }
+        var out = ["digraph keifu {", "  rankdir=TB;"];
+        var groups = Object.create(null), order = [];
+        N.forEach(function (n) {
+          if (n.group) {
+            if (!groups[n.group]) { groups[n.group] = []; order.push(n.group); }
+            groups[n.group].push(n);
+          }
+        });
+        N.forEach(function (n) { if (!n.group) out.push(nodeLine(n)); });
+        order.forEach(function (g) {
+          var cid = "cluster_" + String(g).replace(/[^A-Za-z0-9_]/g, "_");
+          out.push("  subgraph " + cid + " {");
+          out.push("    label=" + q(g) + ";");
+          groups[g].forEach(function (n) { out.push("  " + nodeLine(n)); });
+          out.push("  }");
+        });
+        E.forEach(function (e) {
+          var attrs = [];
+          var lab = e.label || (e.qty && e.qty > 1 ? "×" + e.qty : "");
+          if (lab) attrs.push("label=" + q(lab));
+          if (e.type === "derive") attrs.push('style="dashed"');
+          out.push("  " + q(e.from) + " -> " + q(e.to) + (attrs.length ? " [" + attrs.join(", ") + "]" : "") + ";");
+        });
+        out.push("}");
+        return out.join("\n") + "\n";
+      },
       setTone: function (name) {
         if (["std", "dark", "mono"].indexOf(name) < 0) return;
         state.tone = name;
@@ -797,5 +836,5 @@
     };
   }
 
-  global.keifu = { mount: mount, version: "0.5.0" };
+  global.keifu = { mount: mount, version: "0.6.0" };
 })(typeof window !== "undefined" ? window : this);
