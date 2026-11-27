@@ -39,7 +39,9 @@ p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .card span{color:var(--color-fg3)}
 ul{padding-left:18px;margin:0 0 10px}
 footer{margin-top:44px;color:var(--color-fg3);border-top:1px solid var(--color-line-soft);padding-top:10px}
+button.btn{font:inherit;background:none;color:inherit;cursor:pointer}
 </style>
+<script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
 </head>
 <body>
 <div class="col">
@@ -51,7 +53,7 @@ footer{margin-top:44px;color:var(--color-fg3);border-top:1px solid var(--color-l
 <p>One JSON in — graph, cards and tree out, lineage included.
 Zero dependencies, one JavaScript file.
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
-<p><a class="btn" href="demo.html">Live demo</a><a class="btn" href="https://www.npmjs.com/package/@taisukey/keifu">npm</a><a class="btn" href="https://github.com/taisukey/keifu">GitHub</a></p>
+<p><a class="btn" href="demo.html">Live demo</a><a class="btn" href="https://www.npmjs.com/package/@taisukey/keifu">npm</a><a class="btn" href="https://github.com/taisukey/keifu">GitHub</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 
 <h2>## What it is</h2>
 <p>A tiny viewer for relationship data — parts, pages, notes, anything with nodes and edges. Feed it one JSON object and it renders three reading views of the same data: an interactive graph (drag, zoom, three layouts), cards for scanning, and a tree for reading structure. When the data carries days, a fourth layer appears: the lineage — a timeline with playback, derivation edges, and ghost display for what was superseded.
@@ -72,5 +74,26 @@ That is the whole contract. The mount returns a handle — select, focus, filter
 <footer>keifu — a Studio Tico open-source library · <a href="https://studiotico.com/">studiotico.com</a>
 No cookies, no tracking on this page either.</footer>
 </div>
+<script>
+(function () {
+  var KEY = "keifu-mode", ORDER = ["system", "light", "dark"];
+  var btn = document.getElementById("modeBtn");
+  if (!btn) return;
+  function apply(m) {
+    if (m === "light" || m === "dark") document.documentElement.style.colorScheme = m;
+    else document.documentElement.style.colorScheme = "";
+    btn.textContent = "mode: " + m;
+  }
+  var cur = "system";
+  try { cur = localStorage.getItem(KEY) || "system"; } catch (e) {}
+  if (ORDER.indexOf(cur) < 0) cur = "system";
+  apply(cur);
+  btn.addEventListener("click", function () {
+    cur = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
+    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    apply(cur);
+  });
+})();
+</script>
 </body>
 </html>

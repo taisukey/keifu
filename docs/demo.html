@@ -29,10 +29,12 @@ h2{font-size:13px;font-weight:600;margin:22px 0 4px}
 .kf{--kf-border:var(--color-line);--kf-muted:var(--color-fg3)}
 button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-radius:999px;background:transparent;color:inherit;cursor:pointer;margin:0 4px 6px 0}
 </style>
+<script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
 </head>
 <body>
 <div class="col">
 <h1># keifu — the extracted component, live</h1>
+<p><button id="modeBtn" type="button">mode: system</button></p>
 <p class="muted">The two mounts below are drawn by <b>keifu.js</b> alone — the component extracted from chat-map. One script tag, one JSON object each. No build, no dependencies. Source: <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a> in this repository (this page loads a copy of the same file).</p>
 
 <h2>## A bill of materials (DAG, quantities, a shared part)</h2>
@@ -264,6 +266,27 @@ function renderMm() {
 }
 document.getElementById("bMm").onclick = renderMm;
 renderMm();
+</script>
+<script>
+(function () {
+  var KEY = "keifu-mode", ORDER = ["system", "light", "dark"];
+  var btn = document.getElementById("modeBtn");
+  if (!btn) return;
+  function apply(m) {
+    if (m === "light" || m === "dark") document.documentElement.style.colorScheme = m;
+    else document.documentElement.style.colorScheme = "";
+    btn.textContent = "mode: " + m;
+  }
+  var cur = "system";
+  try { cur = localStorage.getItem(KEY) || "system"; } catch (e) {}
+  if (ORDER.indexOf(cur) < 0) cur = "system";
+  apply(cur);
+  btn.addEventListener("click", function () {
+    cur = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
+    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    apply(cur);
+  });
+})();
 </script>
 </body>
 </html>
