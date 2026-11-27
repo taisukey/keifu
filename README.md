@@ -1,5 +1,10 @@
 # keifu
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/@taisukey/keifu"><img src="https://img.shields.io/npm/v/@taisukey/keifu" alt="npm version"></a>
+  <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a>
+</p>
+
 keifu （系譜, "lineage") is a small viewer for network data. Give it nodes and edges as JSON and it draws them three ways — graph, cards and tree — in a single zero-dependency JavaScript file. When the data carries days, it also draws the lineage: a timeline with playback, derivation edges, and ghost display for the nodes that were superseded along the way.
 
 **Live demo: [taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
