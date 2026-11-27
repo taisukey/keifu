@@ -4,6 +4,16 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.9.0 — 2026-11-28
+
+- New entry point `keifu.fromDOT(text)`: imports the DOT subset that
+  `exportDOT()` emits — clusters become groups, `×N` edge labels become
+  quantities, dashed edges become derive edges, bold nodes become roots —
+  so DOT output round-trips, and outside Graphviz assets in the same
+  subset can be displayed. Undirected graphs, HTML-like labels and port
+  specifications are outside the subset and return `null`.
+- The demo gains a "From DOT" editor with live re-rendering.
+
 ## 0.8.0 — 2026-11-27
 
 - Theming contract: the `--kf-*` CSS variables are now a documented,

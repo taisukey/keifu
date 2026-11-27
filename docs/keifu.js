@@ -25,6 +25,9 @@
    Returns a handle: {setData, select, focus, highlight, filter,
                       expand, collapse, fit, setLayout, setTone,
                       exportSVG, exportDOT, destroy}.
+   Import entry points: keifu.fromMermaid(text) and keifu.fromDOT(text)
+   turn Mermaid flowchart / Graphviz DOT text into the same data shape
+   (null when the text is outside the supported subset).
 */
 (function (global) {
   "use strict";
@@ -1019,5 +1022,201 @@
     return { nodes: nodes, edges: edges };
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, version: "0.8.0" };
+  /* fromDOT(text) — import the subset of Graphviz DOT that exportDOT
+     emits (plus the common hand-written shapes of the same subset) as
+     keifu data, so exportDOT output round-trips and outside Graphviz
+     assets in the same subset can be displayed. Supported: a digraph
+     header (required; a text without one returns null), node
+     statements with label / style="bold" (restored as kind "root"),
+     edge statements and chains with label="×N" (restored as qty) and
+     style="dashed" (derive edges), subgraph cluster blocks (restored
+     as groups; the cluster's label wins over its sanitised name),
+     quoted or bare ids, comments, and the escapes exportDOT writes
+     (\\, \", \n). Graph-level attributes and node / edge / graph
+     default statements are ignored. Undirected graphs, HTML-like
+     labels <...> and port specifications (a:port -> b) are outside
+     the subset and return null rather than a partial read — as do
+     unbalanced braces and subgraph nesting past 100 levels. Only
+     cluster subgraphs become groups; other escapes than the three
+     above are kept verbatim. Written from the publicly documented
+     DOT grammar; no library source used. */
+  function fromDOT(text) {
+    if (typeof text !== "string") return null;
+    /* Tokeniser: a quoted string is a single token (its escapes are
+       resolved here, so ";", "}" or "->" inside a label can never be
+       mistaken for syntax), comments (//, block, #) are dropped, and
+       an unquoted "<" — an HTML-like label — is fatal to the import. */
+    var toks = [], i = 0, fatal = false;
+    function isIdStart(c) { return /[A-Za-z_\u0080-\u00ff]/.test(c); }
+    function isIdChar(c) { return /[A-Za-z0-9_\u0080-\u00ff]/.test(c); }
+    while (i < text.length && !fatal) {
+      var c = text.charAt(i);
+      if (c === " " || c === "\t" || c === "\r" || c === "\n" || c === "\f") { i++; continue; }
+      if (c === "#" || (c === "/" && text.charAt(i + 1) === "/")) {
+        while (i < text.length && text.charAt(i) !== "\n") i++;
+        continue;
+      }
+      if (c === "/" && text.charAt(i + 1) === "*") {
+        var cend = text.indexOf("*/", i + 2);
+        i = cend < 0 ? text.length : cend + 2;
+        continue;
+      }
+      if (c === '"') {
+        var s = "", j = i + 1;
+        while (j < text.length) {
+          var d = text.charAt(j);
+          if (d === "\\" && j + 1 < text.length) {
+            var e = text.charAt(j + 1);
+            if (e === "n") s += "\n";
+            else if (e === '"') s += '"';
+            else if (e === "\\") s += "\\";
+            else if (e === "\n") { /* line continuation: drop both */ }
+            else s += "\\" + e; /* other escapes stay verbatim */
+            j += 2; continue;
+          }
+          if (d === '"') break;
+          s += d; j++;
+        }
+        if (j >= text.length) fatal = true; /* unterminated string */
+        toks.push({ t: "id", v: s, q: true });
+        i = j + 1; continue;
+      }
+      if (c === "<") { fatal = true; break; }
+      if (c === "-" && text.charAt(i + 1) === ">") { toks.push({ t: "->" }); i += 2; continue; }
+      if (c === "-" && text.charAt(i + 1) === "-") { toks.push({ t: "--" }); i += 2; continue; }
+      if ("{}[]=,;:".indexOf(c) >= 0) { toks.push({ t: c }); i++; continue; }
+      if (isIdStart(c) || /[0-9]/.test(c) || (c === "-" && /[0-9.]/.test(text.charAt(i + 1)))) {
+        var k = i + (c === "-" ? 1 : 0);
+        while (k < text.length && (isIdChar(text.charAt(k)) || text.charAt(k) === ".")) k++;
+        toks.push({ t: "id", v: text.slice(i, k) });
+        i = k; continue;
+      }
+      i++; /* unknown character: skip */
+    }
+    if (fatal) return null;
+
+    var pos = 0;
+    function peek() { return toks[pos] || null; }
+    function next() { return toks[pos++] || null; }
+    function isKw(tok, kw) { return !!tok && tok.t === "id" && !tok.q && tok.v.toLowerCase() === kw; }
+
+    var nodes = [], byId = Object.create(null), edges = [];
+    var frames = []; /* open subgraph frames {name, label} */
+    function reg(id) {
+      var n = byId[id];
+      if (!n) { n = { id: id, label: id, frames: [] }; byId[id] = n; nodes.push(n); }
+      frames.forEach(function (f) { if (n.frames.indexOf(f) < 0) n.frames.push(f); });
+      return n;
+    }
+    function parseAttrs() {
+      var attrs = Object.create(null);
+      while (peek() && peek().t === "[") {
+        next();
+        while (peek() && peek().t !== "]") {
+          var k = next();
+          if (k.t === "id") {
+            if (peek() && peek().t === "=") {
+              next();
+              var v = next();
+              if (v && v.t === "id") attrs[k.v.toLowerCase()] = v.v;
+            } else attrs[k.v.toLowerCase()] = "";
+          }
+        }
+        if (peek() && peek().t === "]") next();
+      }
+      return attrs;
+    }
+    function styleHas(style, word) {
+      if (!style) return false;
+      return style.split(/[\s,]+/).indexOf(word) >= 0;
+    }
+    function parseStatements(frame, depth) {
+      while (pos < toks.length && !fatal) {
+        var tok = peek();
+        if (tok.t === "}") { next(); return true; }
+        if (tok.t === ";") { next(); continue; }
+        if (isKw(tok, "subgraph") || tok.t === "{") {
+          var fr = { name: null, label: null };
+          if (isKw(tok, "subgraph")) {
+            next();
+            var nm = peek();
+            if (nm && nm.t === "id") { fr.name = nm.v; next(); }
+          }
+          if (peek() && peek().t === "{") {
+            next();
+            if (depth >= 100) { fatal = true; return false; } /* nesting cap */
+            frames.push(fr);
+            var subClosed = parseStatements(fr, depth + 1);
+            frames.pop();
+            if (!subClosed) fatal = true; /* EOF inside a subgraph */
+          }
+          continue;
+        }
+        if (tok.t !== "id") { next(); continue; }
+        var t1 = toks[pos + 1] || null;
+        if (t1 && t1.t === "=") { /* level attribute: rankdir=…, label=… */
+          var keyTok = next(); next();
+          var valTok = next();
+          if (frame && keyTok.v.toLowerCase() === "label" && valTok && valTok.t === "id")
+            frame.label = valTok.v;
+          continue;
+        }
+        if ((isKw(tok, "graph") || isKw(tok, "node") || isKw(tok, "edge")) && t1 && t1.t === "[") {
+          next(); parseAttrs(); continue; /* default attributes: ignored */
+        }
+        var first = reg(tok.v); next();
+        if (peek() && peek().t === ":") { fatal = true; return; } /* port */
+        var chain = [first], isEdge = false;
+        while (peek() && (peek().t === "->" || peek().t === "--")) {
+          if (peek().t === "--") { fatal = true; return; } /* undirected */
+          next();
+          var nt = next();
+          if (!nt || nt.t !== "id") { fatal = true; return; }
+          chain.push(reg(nt.v));
+          if (peek() && peek().t === ":") { fatal = true; return; } /* port */
+          isEdge = true;
+        }
+        var attrs = parseAttrs();
+        if (isEdge) {
+          for (var q = 0; q + 1 < chain.length; q++) {
+            var e = { from: chain[q].id, to: chain[q + 1].id };
+            if (attrs.label != null) {
+              var qm = /^×(\d+)$/.exec(attrs.label);
+              if (qm) e.qty = parseInt(qm[1], 10); else e.label = attrs.label;
+            }
+            if (styleHas(attrs.style, "dashed")) e.type = "derive";
+            edges.push(e);
+          }
+        } else {
+          if (attrs.label != null) first.label = attrs.label;
+          if (styleHas(attrs.style, "bold")) first.kind = "root";
+        }
+      }
+      return false; /* EOF before the closing brace */
+    }
+
+    var t0 = peek();
+    if (isKw(t0, "strict")) { next(); t0 = peek(); }
+    if (isKw(t0, "graph")) return null; /* undirected: outside the subset */
+    if (!isKw(t0, "digraph")) return null; /* no header: same rule as fromMermaid */
+    next();
+    var gname = peek();
+    if (gname && gname.t === "id") next(); /* graph name: unused */
+    if (!peek() || peek().t !== "{") return null;
+    next();
+    var closed = parseStatements(null, 0);
+    if (fatal || !closed) return null;
+    nodes.forEach(function (n) {
+      for (var d = n.frames.length - 1; d >= 0; d--) {
+        var f = n.frames[d];
+        if (!f.name || f.name.indexOf("cluster") !== 0) continue; /* only clusters group */
+        var g = f.label || f.name.slice(7).replace(/^_/, "");
+        if (g) { n.group = g; break; }
+      }
+      delete n.frames;
+    });
+    return { nodes: nodes, edges: edges };
+  }
+
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, version: "0.9.0" };
 })(typeof window !== "undefined" ? window : this);

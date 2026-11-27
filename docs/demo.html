@@ -91,6 +91,27 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-r
 <p><button id="bMm">render from Mermaid</button> <span class="muted" id="mmMsg"></span></p>
 <div class="box" id="mm"></div>
 
+<h2>## From DOT (fromDOT)</h2>
+<p class="muted">Paste a Graphviz DOT digraph and render it with keifu. This is the reverse of <b>exportDOT</b> above, so its output round-trips: groups come back from clusters, <b>×N</b> labels become quantities, dashed edges become derive edges and bold nodes become roots. Undirected graphs, HTML-like labels and port specifications are outside the subset and are refused.</p>
+<p><textarea id="dotText" rows="11" style="width:100%;font:inherit;font-size:12px">digraph keifu {
+  rankdir=TB;
+  subgraph cluster_bom {
+    label="bom";
+    "proj" [label="Project", style="bold"];
+    "eng" [label="ENG-000"];
+    "pst" [label="PST-201"];
+    "crank" [label="CRK-100"];
+    "clip" [label="Circlip"];
+  }
+  "proj" -> "eng";
+  "eng" -> "pst";
+  "eng" -> "crank";
+  "pst" -> "clip" [label="×2"];
+  "crank" -> "clip" [label="×2"];
+}</textarea></p>
+<p><button id="bDot">render from DOT</button> <span class="muted" id="dotMsg"></span></p>
+<div class="box" id="dot"></div>
+
 <p class="muted">← <a href="./">keifu</a> · <a href="https://taisukey.github.io/chat-map/">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 <script src="keifu.js"></script>
@@ -266,6 +287,19 @@ function renderMm() {
 }
 document.getElementById("bMm").onclick = renderMm;
 renderMm();
+</script>
+<script>
+var dotHandle = null;
+function renderDot() {
+  var data = keifu.fromDOT(document.getElementById("dotText").value);
+  var msg = document.getElementById("dotMsg");
+  if (!data) { msg.textContent = "no digraph header found (or outside the supported subset)"; return; }
+  if (dotHandle) dotHandle.destroy();
+  dotHandle = keifu.mount(document.getElementById("dot"), data, {});
+  msg.textContent = data.nodes.length + " nodes, " + data.edges.length + " edges";
+}
+document.getElementById("bDot").onclick = renderDot;
+renderDot();
 </script>
 <script>
 (function () {
