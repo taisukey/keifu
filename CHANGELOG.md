@@ -1,0 +1,64 @@
+# Changelog
+
+Notable changes to keifu, newest first. Version numbers follow the package
+version; the library is a single file, so each entry names what changed in
+`keifu.js` unless noted.
+
+## 0.8.0 — 2026-11-27
+
+- Theming contract: the `--kf-*` CSS variables are now a documented,
+  stable surface (table in the README), with two new variables (`--kf-bg`,
+  `--kf-font`).
+- New `setTheme({vars, colors})` handle method and `opts.theme`; theme
+  variables are applied inline and outrank the tone presets. Precedence
+  for node colours: nodeStyle → theme colors → opts.colors → palette.
+- Example themes (blueprint, paper) wired into the demo and documented as
+  copy-paste recipes in the README.
+
+## 0.7.0 — 2026-11-27
+
+- New entry point `keifu.fromMermaid(text)`: imports the common subset of
+  Mermaid flowchart syntax — node shapes, chains, `&` fan-out, edge labels
+  in both forms, dotted links as derive edges, subgraphs as groups.
+  Returns keifu data, or `null` when no flowchart/graph header is found.
+- The demo gains a "From Mermaid" editor with live re-rendering.
+
+## 0.6.0 — 2026-11-27
+
+- New handle method `exportDOT()`: the full current dataset as a Graphviz
+  DOT digraph (groups as clusters, derive edges dashed, quantities as ×N).
+- The demo gains share links: the dataset encoded in the URL fragment
+  (`#d=…`), so a view can be linked without a server.
+- First release published from this standalone repository
+  (previously developed inside the chat-map repository).
+
+## 0.5.0 — 2026-11-26
+
+- `exportSVG()` on the handle; keyboard navigation (arrow keys move the
+  selection, Enter focuses).
+- TypeScript definitions (`keifu.d.ts`) and an ES module build
+  (`keifu.mjs`, generated from `keifu.js`).
+- First npm publication, as `@taisukey/keifu`.
+
+## 0.4.0 — 2026-11-26
+
+- Render hooks `renderNode` / `renderDetail`, per-property `nodeStyle`
+  dictionary, and tone presets (`std` / `dark` / `mono`) via `setTone`.
+
+## 0.3.0 — 2026-11-26
+
+- Three layouts — force, hierarchy, timeline — via `setLayout`.
+- Barnes–Hut approximation above 50 nodes; measured settle of a
+  200-node / 360-edge graph in about 8 seconds.
+
+## 0.2.0 — 2026-11-26
+
+- Handle extended: `focus`, `highlight`, `filter`, `expand`, `collapse`,
+  `fit`; events `onSelect`, `onHover`, `onDragEnd`, `onViewChange`,
+  `onDayChange`; viewBox zoom / pan / pinch.
+
+## 0.1.0 — 2026-11-26
+
+- First extraction from chat-map: `keifu.mount(el, data, opts)` rendering
+  graph / cards / tree from one nodes-and-edges JSON, with the lineage
+  layer (day slider, playback, derivation edges, superseded ghosts).
