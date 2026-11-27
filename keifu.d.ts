@@ -63,10 +63,17 @@ export type KeifuView = "graph" | "cards" | "tree";
 export type KeifuLayout = "force" | "hierarchy" | "timeline";
 export type KeifuTone = "std" | "dark" | "mono";
 
+/** A theme: CSS custom properties (--kf-*) plus node colours by group/kind key. */
+export interface KeifuTheme {
+  vars?: Record<string, string>;
+  colors?: Record<string, string>;
+}
+
 export interface KeifuOptions {
   view?: KeifuView;
   layout?: KeifuLayout;
   tone?: KeifuTone;
+  theme?: KeifuTheme;
   strings?: Partial<{
     graph: string; cards: string; tree: string; fit: string;
     composition: string; whereUsed: string;
@@ -99,6 +106,8 @@ export interface KeifuHandle {
   fit(): void;
   setLayout(name: KeifuLayout): void;
   setTone(name: KeifuTone): void;
+  /** Apply a theme ({vars, colors}); null clears it. Theme vars outrank tone presets. */
+  setTheme(theme: KeifuTheme | null): void;
   /** Serialized SVG of the current graph view, or null outside the graph view. */
   exportSVG(): string | null;
   /** Data-level export of the full current dataset as a Graphviz DOT digraph. */

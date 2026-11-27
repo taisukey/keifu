@@ -30,7 +30,47 @@ h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
 h.focus("prt");
 ```
 
-The mount returns a handle: `setData` (positions of surviving nodes are kept), `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout`, `setTone` (`std` / `dark` / `mono`), and `exportSVG()` / `exportDOT()` (a Graphviz DOT digraph of the full dataset). A second entry point, `keifu.fromMermaid(text)`, imports the common subset of Mermaid flowchart syntax (shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups) as keifu data. Options include callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode`, `renderDetail`), a per-property `nodeStyle` dictionary, and host-supplied strings and colours. TypeScript definitions are included (`keifu.d.ts`).
+The mount returns a handle: `setData` (positions of surviving nodes are kept), `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout`, `setTone` (`std` / `dark` / `mono`), `setTheme`, and `exportSVG()` / `exportDOT()` (a Graphviz DOT digraph of the full dataset). A second entry point, `keifu.fromMermaid(text)`, imports the common subset of Mermaid flowchart syntax (shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups) as keifu data. Options include callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode`, `renderDetail`), a per-property `nodeStyle` dictionary, and host-supplied strings and colours. TypeScript definitions are included (`keifu.d.ts`).
+
+## Theming
+
+The viewer's colours and font are a small, stable contract. A **theme** is an object `{vars, colors}` passed as `opts.theme` at mount time or applied later with `handle.setTheme(theme)` (`null` clears it):
+
+- `vars` — CSS custom properties from the table below. They are applied inline on the viewer root, so they outrank the tone presets. Keys may be written with or without the leading `--`.
+- `colors` — node colours by group/kind key (the same keys as `opts.colors`).
+
+| Variable | Role | Default |
+|---|---|---|
+| `--kf-bg` | viewer background | transparent |
+| `--kf-fg` | text colour | inherited |
+| `--kf-muted` | secondary text | `#777` |
+| `--kf-border` | borders and dividers | `#8886` |
+| `--kf-edge` | edge lines | `#999` |
+| `--kf-accent` | active buttons and highlights | `#2563eb` |
+| `--kf-on-accent` | text on the accent colour | `#fff` |
+| `--kf-font` | font family | `ui-monospace, SFMono-Regular, Menlo, monospace` |
+
+Precedence, strongest first: theme vars → tone preset (`std` / `dark` / `mono`) → CSS variables set by the host page on the mount element or an ancestor → built-in defaults. For node colours: `nodeStyle` → theme `colors` → `opts.colors` → the built-in palette.
+
+Two ready-made recipes (also wired to buttons in the [live demo](https://taisukey.github.io/keifu/demo.html)):
+
+```js
+// Blueprint — navy board, pale lines, signal yellow
+viewer.setTheme({
+  vars: {"--kf-bg":"#16324f","--kf-fg":"#e8f1f8","--kf-muted":"#9db8cc",
+         "--kf-border":"#7fb2d955","--kf-edge":"#7fb2d9",
+         "--kf-accent":"#ffd23f","--kf-on-accent":"#16324f"},
+  colors: {bom:"#ffd23f"}
+});
+
+// Paper — warm stock, ink text, vermilion accent
+viewer.setTheme({
+  vars: {"--kf-bg":"#f6f1e7","--kf-fg":"#2b2620","--kf-muted":"#8a7f6d",
+         "--kf-border":"#8a7f6d66","--kf-edge":"#8a7f6d",
+         "--kf-accent":"#c73e1d","--kf-on-accent":"#fff8ec"},
+  colors: {bom:"#c73e1d"}
+});
+```
 
 ## Files
 

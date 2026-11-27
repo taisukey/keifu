@@ -42,7 +42,7 @@
     if (cssDone) return; cssDone = true;
     var s = document.createElement("style");
     s.textContent = [
-      ".kf{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--kf-fg,inherit)}",
+      ".kf{font-size:13px;line-height:1.5;font-family:var(--kf-font,ui-monospace,SFMono-Regular,Menlo,monospace);font-weight:normal;font-style:normal;font-variant:normal;color:var(--kf-fg,inherit);background:var(--kf-bg,transparent)}",
       ".kf *{box-sizing:border-box}",
       ".kf-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}",
       ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
@@ -96,7 +96,8 @@
       timer: null, raf: null,
       vb: { x: 0, y: 0, w: W },
       filterFn: null, collapsed: Object.create(null), highlightId: null,
-      layout: opts.layout || "force", alpha: 1, tone: opts.tone || "std"
+      layout: opts.layout || "force", alpha: 1, tone: opts.tone || "std",
+      themeColors: null
     };
     var N = [], E = [], byId = Object.create(null), days = [];
     var colorCache = Object.create(null);
@@ -119,6 +120,8 @@
       var key = n.group || n.kind || "";
       var sc = styleProp(n, "color");
       if (sc) return sc;
+      var tc = own(state.themeColors, key);
+      if (tc) return tc;
       var oc = own(opts.colors, key);
       if (oc) return oc;
       if (!colorCache[key]) {
@@ -126,6 +129,27 @@
         colorCache[key] = state.tone === "mono" ? GRAY_RAMP[idx % GRAY_RAMP.length] : PALETTE[idx % PALETTE.length];
       }
       return colorCache[key];
+    }
+    /* Theming contract: a theme is {vars, colors}. vars are CSS custom
+       properties (the --kf-* set) applied inline on the viewer root, so
+       they outrank the tone presets; colors maps group/kind keys to node
+       colours and sits between nodeStyle and opts.colors in precedence.
+       Passing null clears both. Vars may be written with or without the
+       leading "--". */
+    var appliedVars = [];
+    function applyThemeVars(theme) {
+      appliedVars.forEach(function (k) { root.style.removeProperty(k); });
+      appliedVars = [];
+      state.themeColors = null;
+      if (theme) {
+        if (theme.vars) Object.keys(theme.vars).forEach(function (k) {
+          var name = k.indexOf("--") === 0 ? k : "--" + k;
+          root.style.setProperty(name, theme.vars[k]);
+          appliedVars.push(name);
+        });
+        if (theme.colors) state.themeColors = theme.colors;
+      }
+      colorCache = Object.create(null);
     }
     function radiusOf(n) {
       var sr = styleProp(n, "radius");
@@ -735,6 +759,7 @@
       applyView();
     }
 
+    if (opts.theme) applyThemeVars(opts.theme);
     load(data, false);
     state.day = days.length ? days[days.length - 1] : Infinity;
     slider.max = Math.max(0, days.length - 1); slider.value = Math.max(0, days.length - 1);
@@ -826,6 +851,10 @@
         state.tone = name;
         root.dataset.tone = name;
         colorCache = Object.create(null);
+        renderBody();
+      },
+      setTheme: function (theme) {
+        applyThemeVars(theme || null);
         renderBody();
       },
       setLayout: function (name) {
@@ -992,4 +1021,4 @@
   }
 
   export { mount, fromMermaid };
-export const version = "0.7.0";
+export const version = "0.8.0";
