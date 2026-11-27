@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>keifu — a beginner's guide to editing by text</title>
+<title>keifu — editing by text</title>
 <style>
 :root{color-scheme:light dark;
 --color-gray:oklch(65% 0.01 286);
@@ -47,71 +47,66 @@ footer{margin-top:44px;color:var(--color-fg3);border-top:1px solid var(--color-l
           </span>
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span></span></span><span class="word">STUDIO TICO</span></div>
 <p class="muted" style="margin-top:14px">An open-source library from <a href="https://studiotico.com/">studiotico.com</a></p>
-<h1># Editing keifu by writing text</h1>
-<p>A beginner's guide. No build tools, no accounts, nothing to install.</p>
+<h1># Editing keifu by text</h1>
+<p>Three notations in, one JSON out. You write text, keifu draws — and refuses text it cannot read instead of guessing.</p>
 <p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 
-<h2>## The idea</h2>
-<p>keifu has no drag-and-drop editor. Instead, you describe a graph as plain text, and keifu draws it. That sounds backwards, but text has real advantages: you can save it, diff it, mail it, and fix a typo faster than you can drag twelve boxes back into place.
-The <a href="edit.html">editor page</a> is where you do it: type on the left, watch the picture change.</p>
-
-<h2>## The workflow</h2>
+<h2>## Workflow</h2>
 <ul>
-<li><b>1. Write.</b> Pick a notation (below) and type in the editor. Start from a sample and change one line at a time.</li>
-<li><b>2. Look.</b> The graph re-renders as you type. Switch between graph, cards and tree — same data, three readings.</li>
-<li><b>3. Fix the text.</b> If keifu cannot read your text, it says so and keeps the last good picture. A clear "no" instead of a half-broken drawing — the message under the editor tells you what to check.</li>
-<li><b>4. Take it away.</b> JSON for your own page, DOT for Graphviz tools, or a share link that carries the data inside the address itself.</li>
+<li>Write in the <a href="edit.html">editor</a> — start from a sample, change one line at a time.</li>
+<li>The graph re-renders as you type. On a refusal, the last good picture stays.</li>
+<li>Export: JSON for your page, DOT for Graphviz, or a share link (the data rides in the #d= fragment).</li>
 </ul>
 
-<h2>## Notation 1 — Mermaid (good for structure)</h2>
-<p>Best when your material is a structure: parts, pages, steps. Start with the word <b>flowchart</b>, then connect boxes with arrows. The text in [brackets] is the label.</p>
+<h2>## Mermaid — structure</h2>
 <pre>flowchart TD
   A[Start] --> B[Middle]
   B --> C[End]
   B -.-> D[A note]</pre>
-<p>Things to know: <b>-.-></b> is a dashed "derives from" edge. A <b>subgraph</b> groups its members. keifu reads the common subset of Mermaid — fancy styling lines (classDef, click, linkStyle) are skipped, not errors.</p>
+<ul>
+<li>Header must be flowchart or graph. [label] is the node text; -.-> is a derive edge.</li>
+<li>subgraph groups its members.</li>
+<li>Styling statements (classDef, click, linkStyle) are skipped, not errors.</li>
+</ul>
 
-<h2>## Notation 2 — DOT (good for existing Graphviz files)</h2>
-<p>The language of Graphviz. If you already have .dot files, paste them in. keifu reads the subset that its own export writes, so DOT output round-trips.</p>
+<h2>## DOT — Graphviz files</h2>
 <pre>digraph keifu {
   "a" [label="Start"];
   "b" [label="End"];
   "a" -> "b";
 }</pre>
-<p>Things to know: only directed graphs (<b>digraph</b>). HTML-like labels and port specifications (a:b) are refused — keifu says no rather than guessing.</p>
+<ul>
+<li>digraph only. Clusters become groups; style="bold" marks the root; a ×N edge label becomes qty.</li>
+<li>Refused: undirected graphs, HTML-like labels, ports (a:b).</li>
+<li>Round-trips: keifu's own exportDOT() output parses back.</li>
+</ul>
 
-<h2>## Notation 3 — Timeline text (good for history)</h2>
-<p>The simplest of the three, and the one to learn first. One line per event: a date, a space, a label. A <b>#</b> heading opens a section; entries in a section are chained as a lineage.</p>
+<h2>## Timeline text — history</h2>
 <pre># my project
 2026-01-05 first prototype @proto
 2026-02-14 first test run
 2026-03-30 shipped @v1</pre>
-<p>Things to know: dates are real calendar dates (2026-02-30 is refused). The trailing <b>@name</b> is optional — it fixes the node's id, which matters when other text refers to it. Without it, ids are assigned for you.</p>
-
-<h2>## Which one should I use?</h2>
 <ul>
-<li>A history, a changelog, a family's story → <b>timeline text</b>.</li>
-<li>A structure you are designing → <b>Mermaid</b>.</li>
-<li>Files you already have from Graphviz → <b>DOT</b>.</li>
+<li>One line per entry: YYYY-MM-DD, a space, a label. Real calendar dates only.</li>
+<li>A # heading opens a section; entries in a section chain as derive edges.</li>
+<li>A trailing @id fixes the node id. Without it, ids are assigned.</li>
 </ul>
-<p>All three become the same data inside keifu, so you can start in one and export to another.</p>
 
-<h2>## Put it on your own page</h2>
-<p>Export the JSON in the editor, save it next to keifu.js, and mount it:</p>
+<h2>## Which one</h2>
+<p>History → timeline text. Structure → Mermaid. Existing .dot files → DOT. All three produce the same data.</p>
+
+<h2>## Mount it</h2>
 <pre>&lt;div id="here"&gt;&lt;/div&gt;
 &lt;script src="keifu.js"&gt;&lt;/script&gt;
-&lt;script&gt;
-  keifu.mount(document.getElementById("here"), YOUR_JSON_HERE, {});
-&lt;/script&gt;</pre>
-<p>That is the whole integration. One file, no build step.</p>
+&lt;script&gt;keifu.mount(document.getElementById("here"), DATA, {});&lt;/script&gt;</pre>
+<p>One file, no build step. The <a href="demo.html">demo</a> drives every handle method from buttons.</p>
 
-<h2>## When it says no</h2>
+<h2>## When it refuses</h2>
 <ul>
-<li><b>Mermaid:</b> does the text start with flowchart or graph? Is every [ bracket closed?</li>
-<li><b>DOT:</b> is it a digraph (not graph)? Any HTML-like labels or ports? Any missing closing brace?</li>
-<li><b>Timeline:</b> does every content line start with a real YYYY-MM-DD date and a label? Did you use the same @id twice?</li>
+<li>Mermaid — no flowchart header; an unclosed [ bracket.</li>
+<li>DOT — not a digraph; an HTML-like label; a port; a missing }.</li>
+<li>Timeline — a bad date; a line with no date; the same @id twice.</li>
 </ul>
-<p>Still stuck? Open the <a href="demo.html">live demo</a> — each notation there starts from a working sample you can copy.</p>
 
 <footer>keifu guide · <a href="./">keifu</a> · <a href="demo.html">live demo</a> · <a href="edit.html">editor</a> · <a href="https://github.com/taisukey/keifu">GitHub</a>
 No cookies, no tracking on this page either.</footer>
