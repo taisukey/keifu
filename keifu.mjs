@@ -837,5 +837,159 @@
     };
   }
 
-  export { mount };
-export const version = "0.6.0";
+  /* fromMermaid(text) — import the common subset of Mermaid flowchart
+     syntax (flowchart / graph; the direction word is ignored) as keifu
+     data. Supported: node shapes A[label], A(label), A{label},
+     A((label)), A>label]; quoted labels; chains (A --> B --> C);
+     fan-out / fan-in with & (A --> B & C); edge labels in both forms
+     (A -->|x| B and A -- x --> B); dotted links (-.->) become derive
+     edges; subgraphs become node groups. Other statements (classDef,
+     style, click, direction) are skipped, and a text with no flowchart
+     header returns null. Written from the publicly documented Mermaid
+     flowchart syntax; no library source used. */
+  function fromMermaid(text) {
+    if (typeof text !== "string") return null;
+    var nodes = [], byId = Object.create(null), edges = [];
+    var headerSeen = false, groupStack = [];
+    function reg(id, label) {
+      var n = byId[id];
+      if (!n) {
+        n = { id: id, label: label != null ? label : id };
+        byId[id] = n; nodes.push(n);
+      } else if (label != null && (n.label == null || n.label === n.id)) {
+        n.label = label;
+      }
+      if (groupStack.length && !n.group) n.group = groupStack[groupStack.length - 1];
+      return n;
+    }
+    function unq(s) {
+      s = String(s).trim();
+      if (s.length >= 2 && s.charAt(0) === '"' && s.charAt(s.length - 1) === '"')
+        return s.slice(1, -1).replace(/&quot;/g, '"');
+      return s;
+    }
+    var SHAPE = /^([A-Za-z0-9_][A-Za-z0-9_-]*)\s*(?:\(\((.*?)\)\)|\[((?:"[^"]*")|[^\]]*)\]|\(((?:"[^"]*")|[^)]*)\)|\{((?:"[^"]*")|[^}]*)\}|>((?:"[^"]*")|[^\]]*)\])?/;
+    var OP_START = /^(-->|---|-\.->|-\.-|==>|===|--x|--o|--\s|-\.\s|==\s)/;
+    function parseSpec(s) {
+      var m = SHAPE.exec(s);
+      if (!m) return null;
+      var label = null, i;
+      for (i = 2; i <= 6; i++) if (m[i] != null) { label = unq(m[i]); break; }
+      var id = m[1], len = m[0].length;
+      if (label == null) {
+        /* No shape: the greedy id may have eaten the hyphens of an
+           operator written without spaces (A-->B, A---B, A-.->B).
+           Walk the id back until what follows starts an operator. */
+        var tail0 = s.slice(len);
+        for (var cut = id.length - 1; cut >= 1; cut--) {
+          if (id.charAt(cut - 1) === "-") continue;
+          if (OP_START.test(id.slice(cut) + tail0)) {
+            len -= id.length - cut;
+            id = id.slice(0, cut);
+            break;
+          }
+        }
+      }
+      return { id: id, label: label, len: len };
+    }
+    var OPS = [
+      { re: /^--\s+(.+?)\s*-->/, type: null },
+      { re: /^--\s+(.+?)\s*---/, type: null },
+      { re: /^-\.\s+(.+?)\s*\.->/, type: "derive" },
+      { re: /^==\s+(.+?)\s*==>/, type: null },
+      { re: /^-->(?:\|([^|]*)\|)?/, type: null },
+      { re: /^---/, type: null },
+      { re: /^-\.->/, type: "derive" },
+      { re: /^-\.-/, type: "derive" },
+      { re: /^==>/, type: null },
+      { re: /^===/, type: null },
+      { re: /^--x/, type: null },
+      { re: /^--o/, type: null }
+    ];
+    function parseChain(s) {
+      var pos = 0;
+      function skipWs() { while (pos < s.length && /\s/.test(s.charAt(pos))) pos++; }
+      function parseList() {
+        var list = [];
+        for (;;) {
+          skipWs();
+          var sp = parseSpec(s.slice(pos));
+          if (!sp) return list.length ? list : null;
+          pos += sp.len;
+          reg(sp.id, sp.label);
+          list.push(sp.id);
+          skipWs();
+          if (s.charAt(pos) === "&") { pos++; continue; }
+          return list;
+        }
+      }
+      var prevList = parseList();
+      if (!prevList) return;
+      for (;;) {
+        skipWs();
+        if (pos >= s.length) return;
+        var rest = s.slice(pos), op = null, i, m = null;
+        for (i = 0; i < OPS.length; i++) {
+          m = OPS[i].re.exec(rest);
+          if (m) { op = OPS[i]; break; }
+        }
+        if (!op) return;
+        pos += m[0].length;
+        var label = m[1] != null ? unq(m[1]) : null;
+        var nextList = parseList();
+        if (!nextList) return;
+        prevList.forEach(function (a) {
+          nextList.forEach(function (b) {
+            var e = { from: a, to: b };
+            if (label) e.label = label;
+            if (op.type) e.type = op.type;
+            edges.push(e);
+          });
+        });
+        prevList = nextList;
+      }
+    }
+    /* Split into statements on newlines and ";" — but only outside
+       quoted labels, where "%%" comments are also recognised. */
+    function splitStatements(src) {
+      var out = [], cur = "", inQ = false, i, c;
+      src = src.replace(/\r\n?/g, "\n");
+      for (i = 0; i < src.length; i++) {
+        c = src.charAt(i);
+        if (c === '"') inQ = !inQ;
+        if (!inQ && c === "%" && src.charAt(i + 1) === "%") {
+          while (i < src.length && src.charAt(i) !== "\n") i++;
+          c = "\n";
+        }
+        if (!inQ && (c === ";" || c === "\n")) { out.push(cur); cur = ""; continue; }
+        cur += c;
+      }
+      out.push(cur);
+      return out;
+    }
+    splitStatements(text).forEach(function (raw) {
+      var stmt = raw.trim();
+      if (!stmt) return;
+      (function (stmt) {
+        if (!headerSeen) {
+          if (/^(flowchart|graph)\b/.test(stmt)) headerSeen = true;
+          return;
+        }
+        var sg = /^subgraph\s+(.+)$/.exec(stmt);
+        if (sg) {
+          var t = sg[1].trim();
+          var bm = /\[([^\]]*)\]\s*$/.exec(t);
+          groupStack.push(bm ? unq(bm[1]) : t);
+          return;
+        }
+        if (stmt === "end") { groupStack.pop(); return; }
+        if (/^(classDef|class|style|linkStyle|click|direction)\b/.test(stmt)) return;
+        parseChain(stmt);
+      })(stmt);
+    });
+    if (!headerSeen) return null;
+    return { nodes: nodes, edges: edges };
+  }
+
+  export { mount, fromMermaid };
+export const version = "0.7.0";

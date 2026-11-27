@@ -107,4 +107,6 @@ export interface KeifuHandle {
 }
 
 export declare function mount(el: HTMLElement, data: KeifuData, opts?: KeifuOptions): KeifuHandle;
+/** Import the common subset of Mermaid flowchart syntax as keifu data (null when no flowchart header is found). */
+export declare function fromMermaid(text: string): KeifuData | null;
 export declare const version: string;

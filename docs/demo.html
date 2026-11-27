@@ -69,6 +69,20 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-r
 </p>
 <div class="box" id="custom"></div>
 
+<h2>## From Mermaid (fromMermaid)</h2>
+<p class="muted">Paste a Mermaid flowchart and render it with keifu. Supported subset: node shapes, chains, <b>&amp;</b> fan-out, edge labels (both forms), dotted links (drawn as derive edges) and subgraphs (which become groups).</p>
+<p><textarea id="mmText" rows="9" style="width:100%;font:inherit;font-size:12px">flowchart TB
+  subgraph Engine
+    ENG[ENG-000] --> PST[PST-201]
+    ENG --> CRK[CRK-100]
+  end
+  PRJ[Project] --> ENG
+  PST --> CLIP[Circlip]
+  CRK --> CLIP
+  ENG -.-> NOTE[Assembly note]</textarea></p>
+<p><button id="bMm">render from Mermaid</button> <span class="muted" id="mmMsg"></span></p>
+<div class="box" id="mm"></div>
+
 <p class="muted">← <a href="./">keifu</a> · <a href="https://taisukey.github.io/chat-map/">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 <script src="keifu.js"></script>
@@ -218,6 +232,19 @@ var custom = keifu.mount(document.getElementById("custom"), {
 document.getElementById("bToneStd").onclick = function () { custom.setTone("std"); };
 document.getElementById("bToneDark").onclick = function () { custom.setTone("dark"); };
 document.getElementById("bToneMono").onclick = function () { custom.setTone("mono"); };
+</script>
+<script>
+var mmHandle = null;
+function renderMm() {
+  var data = keifu.fromMermaid(document.getElementById("mmText").value);
+  var msg = document.getElementById("mmMsg");
+  if (!data) { msg.textContent = "no flowchart header found"; return; }
+  if (mmHandle) mmHandle.destroy();
+  mmHandle = keifu.mount(document.getElementById("mm"), data, {});
+  msg.textContent = data.nodes.length + " nodes, " + data.edges.length + " edges";
+}
+document.getElementById("bMm").onclick = renderMm;
+renderMm();
 </script>
 </body>
 </html>
