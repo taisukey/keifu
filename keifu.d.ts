@@ -119,4 +119,6 @@ export declare function mount(el: HTMLElement, data: KeifuData, opts?: KeifuOpti
 /** Import the common subset of Mermaid flowchart syntax as keifu data (null when no flowchart header is found). */
 export declare function fromMermaid(text: string): KeifuData | null;
 export declare function fromDOT(text: string): KeifuData | null;
+/** Import a plain-text timeline notation (one "YYYY-MM-DD label" entry per line, "#" sections as groups) as keifu data (null when the text is outside the supported subset). */
+export declare function fromTimeline(text: string): KeifuData | null;
 export declare const version: string;

@@ -4,6 +4,28 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.10.0 — 2026-11-28
+
+- New entry point `keifu.fromTimeline(text)`: imports a plain-text
+  timeline notation (in the spirit of Markwhen) — one `YYYY-MM-DD label`
+  entry per line becomes a node plus a timeline event, `#` headings open
+  sections that become groups, consecutive entries in a section are
+  chained as derive edges, and the sorted distinct dates are returned
+  as the `dates` labels. An entry may end with `@id` to fix its node
+  id. Invalid calendar dates, unrecognised lines and duplicate ids are
+  outside the subset and return `null`.
+- The demo gains a "From timeline text" editor with live re-rendering.
+- Accessibility: tree rows are now keyboard-operable (focusable,
+  Enter/Space activation, `aria-expanded`, focus kept across the
+  re-render), and `prefers-reduced-motion` is honoured — the force
+  layout settles instantly and timeline playback jumps to the last day
+  instead of auto-advancing. ACCESSIBILITY.md updated accordingly.
+- Bug fix (found by the tree keyboard work): a collapsed tree node
+  could never be expanded again — the row's toggle was keyed off the
+  visible children, and a collapsed node's children are hidden by
+  definition. The toggle now follows the structural children, for
+  mouse and keyboard alike.
+
 ## 0.9.0 — 2026-11-28
 
 - New entry point `keifu.fromDOT(text)`: imports the DOT subset that

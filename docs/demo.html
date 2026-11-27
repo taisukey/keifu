@@ -112,6 +112,18 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-r
 <p><button id="bDot">render from DOT</button> <span class="muted" id="dotMsg"></span></p>
 <div class="box" id="dot"></div>
 
+<h2>## From timeline text (fromTimeline)</h2>
+<p class="muted">Write a timeline as plain text — one <b>YYYY-MM-DD label</b> entry per line — and render it with keifu. A <b>#</b> heading opens a section (it becomes the group), consecutive entries in a section are chained as derive edges, and each entry also becomes a timeline event, so the day slider and the timeline view tell the story. An entry may end with <b>@id</b> to fix its node id. Invalid calendar dates, unrecognised lines and duplicate ids are refused.</p>
+<p><textarea id="tlText" rows="9" style="width:100%;font:inherit;font-size:12px"># keifu releases
+2026-11-26 v0.5.0 published to npm @v050
+2026-11-27 moved into its own repository @repo
+2026-11-27 v0.7.0 Mermaid import @v070
+2026-11-27 v0.8.0 theme contract @v080
+2026-11-28 v0.9.0 DOT import @v090
+2026-11-28 v0.10.0 timeline text import @v0100</textarea></p>
+<p><button id="bTl">render from timeline text</button> <span class="muted" id="tlMsg"></span></p>
+<div class="box" id="tl"></div>
+
 <p class="muted">← <a href="./">keifu</a> · <a href="https://taisukey.github.io/chat-map/">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 <script src="keifu.js"></script>
@@ -300,6 +312,19 @@ function renderDot() {
 }
 document.getElementById("bDot").onclick = renderDot;
 renderDot();
+</script>
+<script>
+var tlHandle = null;
+function renderTl() {
+  var data = keifu.fromTimeline(document.getElementById("tlText").value);
+  var msg = document.getElementById("tlMsg");
+  if (!data) { msg.textContent = "no dated entries found (or outside the supported subset)"; return; }
+  if (tlHandle) tlHandle.destroy();
+  tlHandle = keifu.mount(document.getElementById("tl"), data, {});
+  msg.textContent = data.nodes.length + " nodes, " + data.edges.length + " edges, " + data.dates.length + " days";
+}
+document.getElementById("bTl").onclick = renderTl;
+renderTl();
 </script>
 <script>
 (function () {

@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.8.0. If you find a gap
+nobody has to guess. This document describes keifu 0.10.0. If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -25,15 +25,17 @@ that is not listed here, please open an issue.
   from a palette but every node also carries a text label. The built-in
   `mono` tone and the theming contract (see the README's Theming section)
   let a host restyle the viewer, including high-contrast combinations.
+- **Tree rows are keyboard-operable.** Each row is focusable and activates
+  with Enter or Space — expanding/collapsing a parent (its state is
+  exposed with `aria-expanded`) or selecting a leaf. Focus is kept on the
+  row across the re-render that expanding causes.
+- **Reduced motion is honoured.** With `prefers-reduced-motion: reduce`,
+  the force layout settles instantly instead of animating, and the
+  timeline's play button jumps straight to the last day instead of
+  auto-advancing.
 
 ## Known gaps
 
-- **Tree rows are clickable `<div>`s**, not buttons: they cannot be reached
-  or activated by keyboard alone. Use the cards view as the keyboard
-  alternative for the same structure.
-- **No reduced-motion support yet.** The force layout animates while it
-  settles and the timeline can play back automatically;
-  `prefers-reduced-motion` is not currently honoured.
 - **Screen-reader support is best-effort.** Labels and controls are exposed
   as text, but the graph's spatial relationships are not described in words.
   The cards and tree views carry the same information in linear form and

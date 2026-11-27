@@ -26,9 +26,10 @@
    Returns a handle: {setData, select, focus, highlight, filter,
                       expand, collapse, fit, setLayout, setTone,
                       exportSVG, exportDOT, destroy}.
-   Import entry points: keifu.fromMermaid(text) and keifu.fromDOT(text)
-   turn Mermaid flowchart / Graphviz DOT text into the same data shape
-   (null when the text is outside the supported subset).
+   Import entry points: keifu.fromMermaid(text), keifu.fromDOT(text) and
+   keifu.fromTimeline(text) turn Mermaid flowchart / Graphviz DOT /
+   plain-text timeline text into the same data shape (null when the
+   text is outside the supported subset).
 */
 
   "use strict";
@@ -66,6 +67,7 @@
       ".kf-group{grid-column:1/-1;font-size:11px;color:var(--kf-muted,#777);margin-top:6px}",
       ".kf-tree{font-size:13px}",
       ".kf-trow{padding:2px 0 2px 4px;cursor:pointer;white-space:nowrap}",
+      ".kf-trow:focus-visible{outline:2px solid var(--kf-accent,#888);outline-offset:-2px}",
       ".kf-trow .kf-tog{display:inline-block;width:14px;color:var(--kf-muted,#777)}",
       ".kf-tkids{margin-left:16px;border-left:1px solid var(--kf-border,#8884);padding-left:6px}",
       ".kf-detail{border:1px solid var(--kf-border,#8886);border-radius:10px;padding:10px 12px;margin-top:8px}",
@@ -284,6 +286,10 @@
     function stopPlay() { if (state.timer) { clearInterval(state.timer); state.timer = null; playBtn.textContent = S.play; } }
     function togglePlay() {
       if (state.timer) { stopPlay(); return; }
+      if (motionReduced()) { /* no auto-advance under reduced motion: jump to the last day */
+        if (days.length) setDay(days[days.length - 1], true);
+        return;
+      }
       playBtn.textContent = S.pause;
       var i = days.indexOf(state.day); if (i < 0 || i >= days.length - 1) i = -1;
       state.timer = setInterval(function () {
@@ -544,7 +550,7 @@
       vis.forEach(function (n) { apply(rootC, n); });
     }
     function tick() {
-      if (state.layout !== "force") { state.raf = null; return; }
+      if (state.layout !== "force") { state.raf = null; state.moving = false; return; }
       var i, j, a, b, dx, dy, d2, f, d;
       var vis = N.filter(visNode);
       if (vis.length > 50) {
@@ -588,11 +594,34 @@
         if (n.y < 18) { n.y = 18; n.vy = 0; } else if (n.y > H - 26) { n.y = H - 26; n.vy = 0; }
         maxv = Math.max(maxv, (Math.abs(n.vx) + Math.abs(n.vy)) * al);
       });
-      draw();
-      if (maxv > 0.03 && al > 0.015) { state.raf = requestAnimationFrame(tick); }
+      if (!state.syncing) draw();
+      var moving = maxv > 0.03 && al > 0.015;
+      state.moving = moving;
+      if (moving && !state.syncing) {
+        if (motionReduced()) { state.raf = null; settleSync(); } /* preference turned on mid-animation: stop animating */
+        else { state.raf = requestAnimationFrame(tick); }
+      }
       else { state.raf = null; }
     }
-    function kick() { if (!state.raf && state.view === "graph" && state.layout === "force") state.raf = requestAnimationFrame(tick); }
+    function motionReduced() {
+      return typeof window !== "undefined" && !!window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    function settleSync() {
+      /* Reduced motion: run the simulation to rest in one go, no animation.
+         Intermediate draws are skipped (tick checks state.syncing); only
+         the settled state is drawn, once, at the end. */
+      state.syncing = true;
+      var guard = 0;
+      do { tick(); } while (state.moving && ++guard < 1000);
+      state.syncing = false;
+      draw();
+    }
+    function kick() {
+      if (state.raf || state.view !== "graph" || state.layout !== "force") return;
+      if (motionReduced()) { settleSync(); return; }
+      state.raf = requestAnimationFrame(tick);
+    }
     function attachDrag(g, n, svg) {
       var moved = 0, sx = 0, sy = 0;
       g.addEventListener("pointerdown", function (e) {
@@ -673,19 +702,43 @@
     function treeRow(n, path) {
       var box = document.createElement("div");
       var row = document.createElement("div"); row.className = "kf-trow";
-      var kids = childrenOf(n.id).map(function (e) { return byId[e.to]; }).filter(function (k) { return k && visNode(k); });
+      var allKids = childrenOf(n.id).map(function (e) { return byId[e.to]; }).filter(function (k) { return !!k; });
+      var kids = allKids.filter(function (k) { return visNode(k); });
       var shared = parentsOf(n.id).length > 1;
       var cyclic = path.indexOf(n.id) >= 0;
       var folded = !!state.collapsed[n.id];
-      row.innerHTML = "<span class='kf-tog'>" + (kids.length && !cyclic ? (folded ? "▸" : "▾") : "·") + "</span>" +
+      /* The toggle follows the structural children, not the visible ones:
+         a collapsed node's children are hidden, so keying the toggle off
+         visibility would make collapse a one-way door. */
+      var canToggle = !!allKids.length && !cyclic;
+      row.innerHTML = "<span class='kf-tog'>" + (canToggle ? (folded ? "▸" : "▾") : "·") + "</span>" +
         esc(n.label) + (shared ? " <span style='color:var(--kf-muted,#777)'>(" + esc(S.shared) + ")</span>" : "") +
         (n.superseded ? " <span style='color:var(--kf-muted,#777)'>(" + esc(S.superseded) + ")</span>" : "");
-      row.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (kids.length && !cyclic) {
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.setAttribute("data-kf-id", n.id);
+      if (canToggle) row.setAttribute("aria-expanded", folded ? "false" : "true");
+      function activate() {
+        if (canToggle) {
+          var hadFocus = document.activeElement === row;
           if (state.collapsed[n.id]) delete state.collapsed[n.id]; else state.collapsed[n.id] = 1;
           refreshVis(); renderBody();
+          if (hadFocus) { /* the re-render replaced the row: give the new one focus back.
+                             Matched by attribute value, never by a built selector —
+                             node ids are unrestricted strings. */
+            var rows = body.querySelectorAll(".kf-trow");
+            for (var i = 0; i < rows.length; i++) {
+              if (rows[i].getAttribute("data-kf-id") === n.id) { rows[i].focus(); break; }
+            }
+          }
         } else select(n.id, true);
+      }
+      row.addEventListener("click", function (ev) { ev.stopPropagation(); activate(); });
+      row.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+          ev.preventDefault(); ev.stopPropagation();
+          if (!ev.repeat) activate(); /* holding the key down must not toggle repeatedly */
+        }
       });
       box.appendChild(row);
       if (kids.length && !cyclic && !folded) {
@@ -1219,5 +1272,73 @@
     return { nodes: nodes, edges: edges };
   }
 
-  export { mount, fromMermaid, fromDOT };
-export const version = "0.9.0";
+  /* fromTimeline(text) — import a plain-text timeline notation (in the
+     spirit of Markwhen): one dated entry per line becomes a node plus a
+     timeline event. A line "YYYY-MM-DD label" (a colon after the date
+     is allowed) is an entry; a "#" line opens a section whose name
+     becomes the group of the entries that follow; consecutive entries
+     inside one section are chained with derive edges, in file order.
+     The distinct dates, sorted ascending, become the day indices and
+     are returned as the data's `dates` labels. An entry may end with
+     "@id" to fix its node id; ids are otherwise n1, n2, ... in file
+     order (skipping ids already taken). "//" lines are comments.
+     Strict like the other importers — null, never a partial import,
+     for: no dated entries, an invalid calendar date, a content line
+     that matches nothing, a missing label, or a duplicate id. */
+  function fromTimeline(text) {
+    if (typeof text !== "string") return null;
+    var lines = text.split(/\r\n|\r|\n/);
+    var entries = []; /* {date, label, id, group, sec} */
+    var usedIds = Object.create(null);
+    var group = null;
+    var sec = 0; /* section instance: a reopened heading starts a new one */
+    var auto = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/^\s+|\s+$/g, "");
+      if (!line) continue;
+      if (line.indexOf("//") === 0) continue;
+      if (line.charAt(0) === "#") {
+        group = line.replace(/^#+\s*/, "");
+        if (!group) return null;
+        sec++;
+        continue;
+      }
+      var m = line.match(/^(\d{4})-(\d{2})-(\d{2})\s*:?\s+(\S[\s\S]*)$/);
+      if (!m) return null; /* a content line that matches nothing */
+      var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+      var dim = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      if (mo < 1 || mo > 12 || da < 1 || da > dim[mo - 1]) return null; /* not a real calendar date */
+      var label = m[4].replace(/\s+$/g, "");
+      var id = null;
+      var im = label.match(/^(.*?)\s+@([A-Za-z0-9_-]+)$/);
+      if (im) { label = im[1]; id = im[2]; }
+      if (/^@[A-Za-z0-9_-]+$/.test(label)) return null; /* an id with no label */
+      if (!label) return null;
+      if (id) {
+        if (usedIds[id]) return null; /* duplicate id */
+      } else {
+        do { auto++; id = "n" + auto; } while (usedIds[id]);
+      }
+      usedIds[id] = 1;
+      entries.push({ date: m[1] + "-" + m[2] + "-" + m[3], label: label, id: id, group: group, sec: sec });
+    }
+    if (!entries.length) return null;
+    var seen = Object.create(null), dates = [];
+    entries.forEach(function (e) { if (!seen[e.date]) { seen[e.date] = 1; dates.push(e.date); } });
+    dates.sort();
+    var dayOf = Object.create(null);
+    dates.forEach(function (d, ix) { dayOf[d] = ix; });
+    var nodes = [], edges = [], events = [], prev = null;
+    entries.forEach(function (e) {
+      var n = { id: e.id, label: e.label, day: dayOf[e.date] };
+      if (e.group) n.group = e.group;
+      nodes.push(n);
+      events.push({ day: dayOf[e.date], text: e.label });
+      if (prev && prev.sec === e.sec) edges.push({ from: prev.id, to: e.id, type: "derive" });
+      prev = e;
+    });
+    return { nodes: nodes, edges: edges, events: events, dates: dates };
+  }
+
+  export { mount, fromMermaid, fromDOT, fromTimeline };
+export const version = "0.10.0";
