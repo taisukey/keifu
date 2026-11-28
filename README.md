@@ -98,6 +98,7 @@ viewer.setTheme({
 - `keifu.d.ts` — TypeScript definitions
 - `ACCESSIBILITY.md` — what the component does and does not do about accessibility
 - `CHANGELOG.md` — what changed in each version
+- `RELEASE-CHECKLIST.md` — the release pattern distilled from this project's own first release cycle (in Japanese)
 - `docs/` — the demo site served at taisukey.github.io/keifu
 
 ## Where it comes from
