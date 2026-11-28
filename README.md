@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="keifu logo" width="88">
+  </picture>
+</p>
+
 # keifu
 
 <p align="center">
@@ -5,7 +12,7 @@
   <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/keifu/"><img src="https://img.shields.io/badge/demo-try%20in%20browser-ffff00?style=for-the-badge&labelColor=151516" alt="Try the keifu demo in your browser"></a>
+  <a href="https://taisukey.github.io/keifu/"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
 </p>
 
 keifu （系譜, "lineage") is a small viewer for network data. Give it nodes and edges as JSON and it draws them three ways — graph, cards and tree — in a single zero-dependency JavaScript file. When the data carries days, it also draws the lineage: a timeline with playback, derivation edges, and ghost display for the nodes that were superseded along the way.
