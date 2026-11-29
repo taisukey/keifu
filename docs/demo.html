@@ -30,7 +30,6 @@ h2{font-size:13px;font-weight:600;margin:22px 0 4px}
 button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-radius:999px;background:transparent;color:inherit;cursor:pointer;margin:0 4px 6px 0}
 </style>
 <script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 <div class="col">
@@ -64,7 +63,7 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-r
 <div class="box" id="lin"></div>
 
 <h2>## Custom rendering (renderNode / renderDetail) and tones</h2>
-<p class="muted">This third mount draws each node with <b>renderNode</b> (an image badge + label) and replaces the detail panel with <b>renderDetail</b> — click a node. Tone presets are built in:</p>
+<p class="muted">This third mount draws each node with <b>renderNode</b> (an image badge + label) and replaces the detail panel with <b>renderDetail</b> — click a node. The detail HTML is yours, links included: <b>Project</b> and <b>Circlip</b> carry a <b>meta.url</b> that renderDetail turns into an anchor. Tone presets are built in:</p>
 <p>
 <button id="bToneStd">tone: std</button>
 <button id="bToneDark">tone: dark</button>
@@ -241,10 +240,10 @@ keifu.mount(document.getElementById("lin"), {
 <script>
 var custom = keifu.mount(document.getElementById("custom"), {
   nodes: [
-    {id:"proj", label:"Project", kind:"root", group:"bom", day:0, meta:{role:"Project root"}},
+    {id:"proj", label:"Project", kind:"root", group:"bom", day:0, meta:{role:"Project root", url:"https://github.com/taisukey/keifu"}},
     {id:"eng", label:"ENG-000", kind:"assembly", group:"bom", day:0, meta:{role:"Engine assembly"}},
     {id:"pst", label:"PST-201", kind:"part", group:"bom", day:1, meta:{role:"Piston"}},
-    {id:"clip", label:"Circlip", kind:"part", group:"bom", day:2, meta:{role:"Shared fastener"}}
+    {id:"clip", label:"Circlip", kind:"part", group:"bom", day:2, meta:{role:"Shared fastener", url:"https://www.npmjs.com/package/@taisukey/keifu"}}
   ],
   edges: [
     {from:"proj", to:"eng", qty:1, day:0},
@@ -267,8 +266,13 @@ var custom = keifu.mount(document.getElementById("custom"), {
     return g;
   },
   renderDetail: function (n, d) {
-    return "<div class='kf-detail'><h4>" + n.label + " (custom detail)</h4><div>" +
-      d.children.length + " children / " + d.parents.length + " parents — rendered by renderDetail</div></div>";
+    var html = "<div class='kf-detail'><h4>" + n.label + " (custom detail)</h4><div>" +
+      d.children.length + " children / " + d.parents.length + " parents — rendered by renderDetail</div>";
+    if (n.meta && n.meta.url) {
+      var u = String(n.meta.url).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      html += "<div><a href=\"" + u + "\" target=\"_blank\" rel=\"noopener\">open link ↗</a></div>";
+    }
+    return html + "</div>";
   }
 });
 document.getElementById("bToneStd").onclick = function () { custom.setTone("std"); };
