@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keifu — sample: a parts catalogue from a database</title>
+<style>
+:root{color-scheme:light dark;
+--color-gray:oklch(65% 0.01 286);
+--color-gray100:color-mix(in srgb, white 80%, var(--color-gray));
+--color-gray980:color-mix(in srgb, black 95%, var(--color-gray));
+--color-bg:light-dark(#f7f7f8,#151516);
+--color-fg:light-dark(var(--color-gray980),var(--color-gray100));
+--color-fg3:var(--color-gray);
+--color-line:color-mix(in srgb, var(--color-fg) 22%, transparent);
+--hl:#ffff00;
+--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace}
+*{box-sizing:border-box}
+html{background-color:var(--color-bg);-webkit-font-smoothing:antialiased}
+::selection{background:var(--hl);color:#000}
+body{background-color:var(--color-bg);color:var(--color-fg);font-family:var(--font-mono);font-size:13px;line-height:22px;margin:0;padding:40px}
+a{color:inherit}
+a:hover{background:var(--hl);color:#000;text-decoration:none}
+.col{max-width:720px}
+.muted{color:var(--color-fg3)}
+.box{border:1px solid var(--color-line);border-radius:12px;padding:12px;margin:10px 0 26px}
+h1{font-size:16px;font-weight:600;margin:0 0 6px}
+h2{font-size:13px;font-weight:600;margin:22px 0 4px}
+.kf{--kf-border:var(--color-line);--kf-muted:var(--color-fg3)}
+button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-radius:999px;background:transparent;color:inherit;cursor:pointer;margin:0 4px 6px 0}
+button[aria-pressed="true"]{background:var(--hl);color:#000;border-color:transparent}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+.card{border:1px solid var(--color-line);border-radius:12px;padding:8px 12px;text-align:left;min-width:128px}
+.card b{display:block;font-size:13px}
+.card span{color:var(--color-fg3);font-size:12px}
+</style>
+<script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
+</head>
+<body>
+<div class="col">
+<h1># keifu — sample: a parts catalogue from a database</h1>
+<p class="muted">A worked example of embedding keifu in a small product page, the way a parts catalogue or a BOM screen would. The data path is the point: a SQLite database (<a href="sample-parts.db">sample-parts.db</a>) is exported by a short script (<a href="sample-parts.py">sample-parts.py</a>) to JSON (<a href="sample-parts.json">sample-parts.json</a>), and this page fetches the JSON and hands it to <b>keifu.mount</b>. Everything around the graph — the phase chips, the cards, the detail links — is plain host UI driving the handle.</p>
+
+<h2>## Phase filter (host UI → handle.filter)</h2>
+<p>
+<button class="chip" data-phase="" aria-pressed="true">all phases</button>
+<button class="chip" data-phase="design" aria-pressed="false">design</button>
+<button class="chip" data-phase="proto" aria-pressed="false">proto</button>
+<button class="chip" data-phase="verify" aria-pressed="false">verify</button>
+</p>
+<div class="box" id="app"></div>
+<p class="muted" id="msg">loading sample-parts.json…</p>
+
+<h2>## Parts (host UI → handle.focus / select)</h2>
+<div class="cards" id="cards"></div>
+
+<p class="muted">← <a href="./">keifu</a> · <a href="demo.html">demo</a> · <a href="edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+</div>
+<script src="keifu.js"></script>
+<script>
+var handle = null;
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+}
+fetch("sample-parts.json")
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (data) {
+    document.getElementById("msg").textContent =
+      data.nodes.length + " parts, " + data.edges.length + " edges — served from sample-parts.json";
+    handle = keifu.mount(document.getElementById("app"), data, {
+      renderDetail: function (n, d) {
+        var m = n.meta || {};
+        return "<div class='kf-detail'><h4>" + esc(m.code || n.id) + " — " + esc(n.label) + "</h4>" +
+          "<div>" + esc(m.role || "") + " · phase: " + esc(m.phase || n.group || "") + "</div>" +
+          "<div>" + d.children.length + " children / " + d.parents.length + " parents</div>" +
+          "<div>source: <a href=\"sample-parts.db\">sample-parts.db</a> (SQLite)</div></div>";
+      }
+    });
+    var cards = document.getElementById("cards");
+    data.nodes.forEach(function (n) {
+      var b = document.createElement("button");
+      b.className = "card";
+      b.innerHTML = "<b>" + esc((n.meta || {}).code || n.id) + "</b><span>" +
+        esc(n.label) + " · " + esc(n.group) + "</span>";
+      b.addEventListener("click", function () { handle.focus(n.id); handle.select(n.id); });
+      cards.appendChild(b);
+    });
+    var chips = document.querySelectorAll(".chip");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", "true");
+        var ph = chip.getAttribute("data-phase");
+        if (!ph) handle.filter(null);
+        else handle.filter(function (n) { return n.group === ph || n.kind === "root"; });
+      });
+    });
+  })
+  .catch(function (e) {
+    document.getElementById("msg").textContent =
+      "could not load sample-parts.json (" + e.message + ") — serve this folder over http; file:// blocks fetch.";
+  });
+</script>
+</body>
+</html>
