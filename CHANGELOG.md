@@ -4,6 +4,14 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.11.2 — 2026-11-30
+
+- Publishing only — no library changes. From this release, npm
+  publishes run through Trusted Publishing (OIDC) from the GitHub
+  Actions workflow in this repository: no stored token, no local
+  login step. This release is the first one through that route and
+  validates the connection.
+
 ## 0.11.1 — 2026-11-30
 
 - Packaging only — no library changes. The 0.11.0 npm tarball
