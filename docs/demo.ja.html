@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keifu — 抽出されたコンポーネントをライブで</title>
+<style>
+:root{color-scheme:light dark;
+--color-gray:oklch(65% 0.01 286);
+--color-gray100:color-mix(in srgb, white 80%, var(--color-gray));
+--color-gray980:color-mix(in srgb, black 95%, var(--color-gray));
+--color-bg:light-dark(#f7f7f8,#151516);
+--color-fg:light-dark(var(--color-gray980),var(--color-gray100));
+--color-fg3:var(--color-gray);
+--color-line:color-mix(in srgb, var(--color-fg) 22%, transparent);
+--hl:#ffff00;
+--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace}
+*{box-sizing:border-box}
+html{background-color:var(--color-bg);-webkit-font-smoothing:antialiased}
+::selection{background:var(--hl);color:#000}
+body{background-color:var(--color-bg);color:var(--color-fg);font-family:var(--font-mono);font-size:13px;line-height:22px;margin:0;padding:40px}
+a{color:inherit}
+a:hover{background:var(--hl);color:#000;text-decoration:none}
+.col{max-width:720px}
+.muted{color:var(--color-fg3)}
+.box{border:1px solid var(--color-line);border-radius:12px;padding:12px;margin:10px 0 26px}
+h1{font-size:16px;font-weight:600;margin:0 0 6px}
+h2{font-size:13px;font-weight:600;margin:22px 0 4px}
+.kf{--kf-border:var(--color-line);--kf-muted:var(--color-fg3)}
+button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-radius:999px;background:transparent;color:inherit;cursor:pointer;margin:0 4px 6px 0}
+</style>
+<script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
+</head>
+<body>
+<div class="col">
+<h1># keifu — 抽出されたコンポーネントをライブで</h1>
+<p><button id="modeBtn" type="button">mode: system</button></p>
+<p><a href="demo.html">English</a> · <b>日本語</b></p>
+<p class="muted">下の 2 つのマウントは <b>keifu.js</b> だけで描画されています — chat-map から抽出されたコンポーネントです。スクリプトタグ 1 つ、それぞれ JSON オブジェクト 1 つ。ビルドなし、依存関係なし。ソース: このリポジトリの <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a>（このページは同じファイルのコピーを読み込みます）。</p>
+
+<h2>## 部品表（DAG、数量、共有部品）</h2>
+<p class="muted">v0.2 でプログラマティック API を追加しました。外部から操作できます:</p>
+<p>
+<button id="bFocus">focus(Circlip)</button>
+<button id="bFit">fit()</button>
+<button id="bFilter">filter(部品のみ)</button>
+<button id="bUnfilter">filter(null)</button>
+<button id="bCollapse">collapse(ENG-000)</button>
+<button id="bExpand">expand(ENG-000)</button>
+<button id="bLayF">レイアウト: force</button>
+<button id="bLayH">レイアウト: hierarchy</button>
+<button id="bLayT">レイアウト: timeline</button>
+<button id="bSvg">SVG を書き出す</button>
+<button id="bDot">DOT を書き出す</button>
+<button id="bShare">共有リンク</button>
+</p>
+<pre id="dotOut" style="display:none;overflow:auto;border:1px solid var(--line,#ccc);padding:8px;font-size:11px;line-height:1.5"></pre>
+<p class="muted">キーボード: グラフの枠をクリックしてから、矢印キーで選択を移動し、Enter で中央に寄せます。</p>
+<p class="muted" id="log">イベント: —</p>
+<div class="box" id="bom"></div>
+<p class="muted">ホイールでズーム、背景をドラッグでパン、ノードにホバーすると onHover、ドラッグの終了で onDragEnd が発火します。</p>
+
+<h2>## 系譜（derive エッジ、置き換えられたドラフト、再生）</h2>
+<div class="box" id="lin"></div>
+
+<h2>## カスタム描画（renderNode / renderDetail）とトーン</h2>
+<p class="muted">3 つ目のマウントは各ノードを <b>renderNode</b>（画像バッジ + ラベル）で描画し、詳細パネルを <b>renderDetail</b> に置き換えます — ノードをクリックしてください。詳細の HTML は自在に書け、リンクも入れられます: <b>Project</b> と <b>Circlip</b> は <b>meta.url</b> を持ち、renderDetail がそれをアンカーに変換します。トーンのプリセットは組み込みです:</p>
+<p>
+<button id="bToneStd">トーン: std</button>
+<button id="bToneDark">トーン: dark</button>
+<button id="bToneMono">トーン: mono</button>
+</p>
+<p>
+<button id="bThemeBlueprint">テーマ: blueprint</button>
+<button id="bThemePaper">テーマ: paper</button>
+<button id="bThemeOff">テーマ: none</button>
+</p>
+<p class="muted">テーマはテーマ契約の実例です: <b>{vars, colors}</b> オブジェクトを <b>setTheme()</b> で適用します。vars は <b>--kf-*</b> の CSS 変数（トーンのプリセットより優先されます）、colors は group/kind のキーをノードの色に対応させます。</p>
+<div class="box" id="custom"></div>
+
+<h2>## Mermaid から（fromMermaid）</h2>
+<p class="muted">Mermaid のフローチャートを貼り付けて keifu で描画します。対応するサブセット: ノード形状、チェーン、<b>&amp;</b> によるファンアウト、エッジラベル（両形式）、点線リンク（derive エッジとして描画）、サブグラフ（グループになります）。</p>
+<p><textarea id="mmText" rows="9" style="width:100%;font:inherit;font-size:12px">flowchart TB
+  subgraph Engine
+    ENG[ENG-000] --> PST[PST-201]
+    ENG --> CRK[CRK-100]
+  end
+  PRJ[Project] --> ENG
+  PST --> CLIP[Circlip]
+  CRK --> CLIP
+  ENG -.-> NOTE[Assembly note]</textarea></p>
+<p><button id="bMm">Mermaid から描画</button> <span class="muted" id="mmMsg"></span></p>
+<div class="box" id="mm"></div>
+
+<h2>## DOT から（fromDOT）</h2>
+<p class="muted">Graphviz DOT の digraph を貼り付けて keifu で描画します。これは上の <b>exportDOT</b> の逆変換なので、出力は往復します: グループはクラスタから復元され、<b>×N</b> ラベルは数量になり、破線エッジは derive エッジになり、太字ノードはルートになります。無向グラフ、HTML 風ラベル、ポート指定はサブセット外で拒否されます。</p>
+<p><textarea id="dotText" rows="11" style="width:100%;font:inherit;font-size:12px">digraph keifu {
+  rankdir=TB;
+  subgraph cluster_bom {
+    label="bom";
+    "proj" [label="Project", style="bold"];
+    "eng" [label="ENG-000"];
+    "pst" [label="PST-201"];
+    "crank" [label="CRK-100"];
+    "clip" [label="Circlip"];
+  }
+  "proj" -> "eng";
+  "eng" -> "pst";
+  "eng" -> "crank";
+  "pst" -> "clip" [label="×2"];
+  "crank" -> "clip" [label="×2"];
+}</textarea></p>
+<p><button id="bDot">DOT から描画</button> <span class="muted" id="dotMsg"></span></p>
+<div class="box" id="dot"></div>
+
+<h2>## タイムラインのテキストから（fromTimeline）</h2>
+<p class="muted">タイムラインをプレーンテキストで書きます — 1 行につき <b>YYYY-MM-DD ラベル</b> のエントリを 1 つ — それを keifu で描画します。<b>#</b> 見出しがセクションを開き（セクションがグループになります）、セクション内で連続するエントリは derive エッジでつながれ、各エントリはタイムラインイベントにもなるので、日付スライダーとタイムライン表示が物語を伝えます。エントリの末尾に <b>@id</b> を付けるとノード id を固定できます。不正なカレンダー日付、解釈できない行、重複した id は拒否されます。</p>
+<p><textarea id="tlText" rows="9" style="width:100%;font:inherit;font-size:12px"># keifu releases
+2026-11-26 v0.5.0 published to npm @v050
+2026-11-27 moved into its own repository @repo
+2026-11-27 v0.7.0 Mermaid import @v070
+2026-11-27 v0.8.0 theme contract @v080
+2026-11-28 v0.9.0 DOT import @v090
+2026-11-28 v0.10.0 timeline text import @v0100</textarea></p>
+<p><button id="bTl">タイムラインのテキストから描画</button> <span class="muted" id="tlMsg"></span></p>
+<div class="box" id="tl"></div>
+
+<p class="muted">← <a href="index.ja.html">keifu</a> · <a href="edit.ja.html">エディタ</a> · <a href="guide.ja.html">ガイド</a> · <a href="https://taisukey.github.io/chat-map/">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+</div>
+<script src="keifu.js"></script>
+<script>
+var logEl = document.getElementById("log");
+function log(m) { logEl.textContent = "イベント: " + m; }
+var BOM_DATA = {
+  nodes: [
+    {id:"proj", label:"Project", kind:"root", group:"bom", day:0, meta:{role:"Project root"}},
+    {id:"eng", label:"ENG-000", kind:"assembly", group:"bom", day:0, meta:{role:"Engine assembly"}},
+    {id:"pst", label:"PST-201", kind:"part", group:"bom", day:1, meta:{role:"Piston"}},
+    {id:"crank", label:"CRK-100", kind:"assembly", group:"bom", day:1, meta:{role:"Crankshaft assembly"}},
+    {id:"clip", label:"Circlip", kind:"part", group:"bom", day:2, meta:{role:"Shared fastener"}}
+  ],
+  edges: [
+    {from:"proj", to:"eng", qty:1, day:0},
+    {from:"eng", to:"pst", qty:1, day:1},
+    {from:"eng", to:"crank", qty:1, day:1},
+    {from:"pst", to:"clip", qty:2, day:2},
+    {from:"crank", to:"clip", qty:2, day:2}
+  ],
+  dates: ["2026-01-01","2026-01-02","2026-01-03"],
+  events: [
+    {day:0, text:"Design — the overall structure is defined"},
+    {day:1, text:"Prototype — components are added and revised"},
+    {day:2, text:"Verification — quantities are checked and adopted"}
+  ]
+};
+/* Share-by-link: the viewer data can travel in the URL fragment (#d=...,
+   base64url-encoded UTF-8 JSON). The fragment is never sent to a server,
+   so a link reproduces the view with no backend. Decode failures and
+   malformed payloads fall back to the built-in sample. */
+function keifuHashEncode(obj) {
+  var bytes = new TextEncoder().encode(JSON.stringify(obj));
+  var bin = "";
+  bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function keifuHashDecode() {
+  var m = /#d=([A-Za-z0-9\-_]+)/.exec(location.hash || "");
+  if (!m) return null;
+  try {
+    var bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var obj = JSON.parse(new TextDecoder().decode(bytes));
+    if (!obj || !Array.isArray(obj.nodes) || !Array.isArray(obj.edges)) return null;
+    return obj;
+  } catch (e) { return null; }
+}
+var ACTIVE_DATA = keifuHashDecode() || BOM_DATA;
+var bom = keifu.mount(document.getElementById("bom"), ACTIVE_DATA, {
+  onSelect: function (id) { log("onSelect " + id); },
+  onHover: function (id) { if (id) log("onHover " + id); },
+  onDragEnd: function (id) { log("onDragEnd " + id); },
+  onViewChange: function (v) { log("onViewChange " + v); },
+  onDayChange: function (d) { log("onDayChange day=" + d); }
+});
+document.getElementById("bFocus").onclick = function () { bom.focus("clip"); };
+document.getElementById("bFit").onclick = function () { bom.fit(); };
+document.getElementById("bFilter").onclick = function () { bom.filter(function (n) { return n.kind === "part" || n.kind === "root"; }); };
+document.getElementById("bUnfilter").onclick = function () { bom.filter(null); };
+document.getElementById("bCollapse").onclick = function () { bom.collapse("eng"); };
+document.getElementById("bExpand").onclick = function () { bom.expand("eng"); };
+document.getElementById("bLayF").onclick = function () { bom.setLayout("force"); };
+document.getElementById("bLayH").onclick = function () { bom.setLayout("hierarchy"); };
+document.getElementById("bLayT").onclick = function () { bom.setLayout("timeline"); };
+document.getElementById("bSvg").onclick = function () {
+  var s = bom.exportSVG();
+  if (!s) return;
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([s], { type: "image/svg+xml" }));
+  a.download = "keifu-bom.svg";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+document.getElementById("bDot").onclick = function () {
+  var pre = document.getElementById("dotOut");
+  pre.textContent = bom.exportDOT();
+  pre.style.display = "block";
+};
+document.getElementById("bShare").onclick = function () {
+  var url = location.origin + location.pathname + "#d=" + keifuHashEncode(ACTIVE_DATA);
+  history.replaceState(null, "", url);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(
+      function () { log("共有リンクをクリップボードにコピーしました"); },
+      function () { log("共有リンクはアドレスバーにあります"); });
+  } else {
+    log("共有リンクはアドレスバーにあります");
+  }
+};
+if (location.hash.indexOf("#d=") === 0) log("共有リンクのデータを表示しています");
+keifu.mount(document.getElementById("lin"), {
+  nodes: [
+    {id:"v1", label:"Draft A", kind:"design", group:"design", day:0},
+    {id:"v2", label:"Draft B", kind:"design", group:"design", day:1},
+    {id:"old", label:"Draft A'", kind:"design", group:"design", day:1, superseded:true},
+    {id:"fin", label:"Final", kind:"design", group:"design", day:2}
+  ],
+  edges: [
+    {from:"v1", to:"v2", type:"derive", day:1},
+    {from:"v1", to:"old", type:"derive", day:1},
+    {from:"v2", to:"fin", type:"derive", day:2}
+  ],
+  dates: ["2026-02-01","2026-02-02","2026-02-03"],
+  events: [
+    {day:0, text:"First draft"},
+    {day:1, text:"Diverged into two drafts"},
+    {day:2, text:"Converged on the final"}
+  ]
+}, {});
+</script>
+<script>
+var custom = keifu.mount(document.getElementById("custom"), {
+  nodes: [
+    {id:"proj", label:"Project", kind:"root", group:"bom", day:0, meta:{role:"Project root", url:"https://github.com/taisukey/keifu"}},
+    {id:"eng", label:"ENG-000", kind:"assembly", group:"bom", day:0, meta:{role:"Engine assembly"}},
+    {id:"pst", label:"PST-201", kind:"part", group:"bom", day:1, meta:{role:"Piston"}},
+    {id:"clip", label:"Circlip", kind:"part", group:"bom", day:2, meta:{role:"Shared fastener", url:"https://www.npmjs.com/package/@taisukey/keifu"}}
+  ],
+  edges: [
+    {from:"proj", to:"eng", qty:1, day:0},
+    {from:"eng", to:"pst", qty:1, day:1},
+    {from:"pst", to:"clip", qty:2, day:2}
+  ]
+}, {
+  renderNode: function (n, h) {
+    var g = document.createElementNS(h.svgNS, "g");
+    var img = document.createElementNS(h.svgNS, "image");
+    var uri = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="12" cy="12" r="10" fill="' + h.color + '"/><text x="12" y="16" font-size="11" text-anchor="middle" fill="#fff" font-family="monospace">' + n.label.charAt(0) + "</text></svg>");
+    img.setAttribute("href", uri);
+    img.setAttribute("x", -12); img.setAttribute("y", -12);
+    img.setAttribute("width", 24); img.setAttribute("height", 24);
+    g.appendChild(img);
+    var t = document.createElementNS(h.svgNS, "text");
+    t.textContent = n.label;
+    t.setAttribute("y", 26); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "11");
+    g.appendChild(t);
+    return g;
+  },
+  renderDetail: function (n, d) {
+    var html = "<div class='kf-detail'><h4>" + n.label + "（カスタム詳細）</h4><div>" +
+      d.children.length + " 子ノード / " + d.parents.length + " 親ノード — renderDetail による描画</div>";
+    if (n.meta && n.meta.url) {
+      var u = String(n.meta.url).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      html += "<div><a href=\"" + u + "\" target=\"_blank\" rel=\"noopener\">リンクを開く ↗</a></div>";
+    }
+    return html + "</div>";
+  }
+});
+document.getElementById("bToneStd").onclick = function () { custom.setTone("std"); };
+document.getElementById("bToneDark").onclick = function () { custom.setTone("dark"); };
+document.getElementById("bToneMono").onclick = function () { custom.setTone("mono"); };
+document.getElementById("bThemeBlueprint").onclick = function () {
+  custom.setTheme({
+    vars: {"--kf-bg":"#16324f","--kf-fg":"#e8f1f8","--kf-muted":"#9db8cc","--kf-border":"#7fb2d955","--kf-edge":"#7fb2d9","--kf-accent":"#ffd23f","--kf-on-accent":"#16324f"},
+    colors: {bom:"#ffd23f"}
+  });
+};
+document.getElementById("bThemePaper").onclick = function () {
+  custom.setTheme({
+    vars: {"--kf-bg":"#f6f1e7","--kf-fg":"#2b2620","--kf-muted":"#8a7f6d","--kf-border":"#8a7f6d66","--kf-edge":"#8a7f6d","--kf-accent":"#c73e1d","--kf-on-accent":"#fff8ec"},
+    colors: {bom:"#c73e1d"}
+  });
+};
+document.getElementById("bThemeOff").onclick = function () { custom.setTheme(null); };
+</script>
+<script>
+var mmHandle = null;
+function renderMm() {
+  var data = keifu.fromMermaid(document.getElementById("mmText").value);
+  var msg = document.getElementById("mmMsg");
+  if (!data) { msg.textContent = "フローチャートのヘッダーが見つかりません"; return; }
+  if (mmHandle) mmHandle.destroy();
+  mmHandle = keifu.mount(document.getElementById("mm"), data, {});
+  msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ";
+}
+document.getElementById("bMm").onclick = renderMm;
+renderMm();
+</script>
+<script>
+var dotHandle = null;
+function renderDot() {
+  var data = keifu.fromDOT(document.getElementById("dotText").value);
+  var msg = document.getElementById("dotMsg");
+  if (!data) { msg.textContent = "digraph のヘッダーが見つかりません（または対応サブセット外です）"; return; }
+  if (dotHandle) dotHandle.destroy();
+  dotHandle = keifu.mount(document.getElementById("dot"), data, {});
+  msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ";
+}
+document.getElementById("bDot").onclick = renderDot;
+renderDot();
+</script>
+<script>
+var tlHandle = null;
+function renderTl() {
+  var data = keifu.fromTimeline(document.getElementById("tlText").value);
+  var msg = document.getElementById("tlMsg");
+  if (!data) { msg.textContent = "日付付きエントリが見つかりません（または対応サブセット外です）"; return; }
+  if (tlHandle) tlHandle.destroy();
+  tlHandle = keifu.mount(document.getElementById("tl"), data, {});
+  msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ、" + data.dates.length + " 日";
+}
+document.getElementById("bTl").onclick = renderTl;
+renderTl();
+</script>
+<script>
+(function () {
+  var KEY = "keifu-mode", ORDER = ["system", "light", "dark"];
+  var btn = document.getElementById("modeBtn");
+  if (!btn) return;
+  function apply(m) {
+    if (m === "light" || m === "dark") document.documentElement.style.colorScheme = m;
+    else document.documentElement.style.colorScheme = "";
+    btn.textContent = "mode: " + m;
+  }
+  var cur = "system";
+  try { cur = localStorage.getItem(KEY) || "system"; } catch (e) {}
+  if (ORDER.indexOf(cur) < 0) cur = "system";
+  apply(cur);
+  btn.addEventListener("click", function () {
+    cur = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
+    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    apply(cur);
+  });
+})();
+</script>
+</body>
+</html>
