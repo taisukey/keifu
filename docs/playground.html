@@ -40,6 +40,7 @@ button.btn{font:inherit;background:none;color:inherit;cursor:pointer}
 .lockup .typed{color:var(--color-fg3);font-weight:400}
 @media (prefers-reduced-motion: reduce){.lockup .cursor{animation:none}}
 button.btn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+body.dragover{outline:3px dashed var(--color-fg);outline-offset:-8px}
 textarea{width:100%;font:inherit;font-size:12px;line-height:1.6;background:transparent;color:inherit;border:1px solid var(--color-line);padding:8px}
 pre{overflow:auto;border:1px solid var(--color-line-soft);padding:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .box{border:1px solid var(--color-line);padding:10px;margin:0 0 10px;min-height:120px}
@@ -57,12 +58,13 @@ html[data-mode="system"]{color-scheme:light dark}
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"></span></span></div>
 <p class="muted" style="margin-top:14px">An open-source library from <a href="https://studiotico.com/">studiotico.com</a></p>
 <h1># keifu playground</h1>
-<p>Paste data in any shape keifu reads — timeline text, Mermaid, DOT or JSON — and the graph redraws as you type. Nothing is uploaded; everything happens inside this page. When it looks right, take it away: a share link that carries your text, or the embed code for your own page.</p>
+<p>Paste data in any shape keifu reads — timeline text, Mermaid, GraphViz (DOT), JSON or CSV — and the graph redraws as you type. Or drop a file anywhere on this page (.json / .mmd / .dot / .gv / .csv / .txt); it is read locally, never uploaded. When it looks right, take it away: a share link that carries your text, or the embed code for your own page.</p>
 <p>
 <button class="btn" type="button" id="presetParts">Parts list (JSON)</button><button class="btn" type="button" id="presetFamily">Family tree (Mermaid)</button><button class="btn" type="button" id="presetVersions">Version lineage (timeline)</button><button class="btn" type="button" id="presetBlank">Blank start</button><button class="btn" type="button" id="modeBtn">mode: system</button>
 </p>
 <p><b>English</b> · <a href="playground.ja.html">日本語</a></p>
 <p><textarea id="src" rows="11" spellcheck="false"></textarea></p>
+<p><button class="btn" type="button" id="fileBtn">load a file</button><input type="file" id="fileIn" accept=".json,.csv,.dot,.gv,.mmd,.txt" hidden><span class="muted">Accepted files: JSON, Mermaid, GraphViz (DOT), timeline text, CSV with <b>from,to</b> columns (label / qty / type optional). Drag &amp; drop works anywhere on this page.</span></p>
 <p><span class="muted" id="msg" aria-live="polite"></span></p>
 <div class="box" id="view"></div>
 <h2>## Take it away</h2>
@@ -97,17 +99,58 @@ var PRESETS = {
   versions: "# keifu releases\n2026-11-26 v0.5.0 first npm release @v050\n2026-11-27 v0.7.0 Mermaid import @v070\n2026-11-28 v0.9.0 DOT import @v090\n2026-11-28 v0.10.0 timeline import @v0100\n2026-12-01 v0.12.0 search and setDay @v0120\n2026-12-01 v0.14.0 depth selector @v0140",
   blank: "# my lineage\n2026-01-01 first step @a\n2026-02-01 second step @b"
 };
-var NAMES = { json: "JSON", mermaid: "Mermaid", dot: "DOT", timeline: "timeline text" };
+var NAMES = { json: "JSON", mermaid: "Mermaid", dot: "DOT", timeline: "timeline text", csv: "CSV" };
 var handle = null, current = null, timer = null;
 var srcEl = document.getElementById("src"), msgEl = document.getElementById("msg"),
     outEl = document.getElementById("out"), outMsg = document.getElementById("outMsg");
 
 function detect(text) {
   var t = text.replace(/^\s+/, "");
+  var firstLine = t.split("\n")[0].toLowerCase();
+  if (firstLine.indexOf(",") >= 0 && /(^|,\s*)from\s*,\s*to\s*(,|$)/.test(firstLine)) return "csv";
   if (t.charAt(0) === "{") return "json";
   if (/^(strict\s+)?(di)?graph\b/.test(t) && t.indexOf("->") >= 0) return "dot";
   if (/^(flowchart|graph)\b/.test(t) || t.indexOf("-->") >= 0) return "mermaid";
   return "timeline";
+}
+function parseCSV(text) {
+  var lines = text.replace(/\r\n?/g, "\n").split("\n").filter(function (l) { return l.replace(/\s/g, "") !== ""; });
+  if (lines.length < 2) return null;
+  function splitLine(l) {
+    var out = [], cur = "", q = false;
+    for (var i = 0; i < l.length; i++) {
+      var c = l.charAt(i);
+      if (q) {
+        if (c === '"') { if (l.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { out.push(cur.replace(/^\s+|\s+$/g, "")); cur = ""; }
+      else cur += c;
+    }
+    out.push(cur.replace(/^\s+|\s+$/g, ""));
+    return out;
+  }
+  var head = splitLine(lines[0]).map(function (h) { return h.toLowerCase(); });
+  var fi = head.indexOf("from"), ti = head.indexOf("to");
+  if (fi < 0 || ti < 0) return null;
+  var li = head.indexOf("label"), qi = head.indexOf("qty"), yi = head.indexOf("type");
+  var nodes = {}, list = [], edges = [];
+  function node(id) {
+    if (!nodes[id]) { nodes[id] = { id: id, label: id }; list.push(nodes[id]); }
+    return nodes[id];
+  }
+  for (var r = 1; r < lines.length; r++) {
+    var cols = splitLine(lines[r]);
+    var a = cols[fi], b = cols[ti];
+    if (!a || !b) continue;
+    node(a); node(b);
+    var e = { from: a, to: b };
+    if (li >= 0 && cols[li]) e.label = cols[li];
+    if (qi >= 0 && cols[qi] && !isNaN(Number(cols[qi]))) e.qty = Number(cols[qi]);
+    if (yi >= 0 && cols[yi]) e.type = cols[yi];
+    edges.push(e);
+  }
+  return list.length ? { nodes: list, edges: edges } : null;
 }
 function parseAs(kind, text) {
   if (kind === "json") {
@@ -116,12 +159,15 @@ function parseAs(kind, text) {
       return (d && Array.isArray(d.nodes) && Array.isArray(d.edges)) ? d : null;
     } catch (e) { return null; }
   }
+  if (kind === "csv") return parseCSV(text);
   if (kind === "mermaid") return keifu.fromMermaid(text);
   if (kind === "dot") return keifu.fromDOT(text);
   return keifu.fromTimeline(text);
 }
+var kindHint = null;
 function render() {
-  var kind = detect(srcEl.value);
+  var kind = kindHint || detect(srcEl.value);
+  kindHint = null;
   var data = parseAs(kind, srcEl.value);
   if (!data) {
     msgEl.textContent = "could not read that as " + NAMES[kind] + " \u2014 the last good picture stays. Notation rules: the guide.";
@@ -157,6 +203,29 @@ function b64urlDecode(s) {
   for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
+function loadFile(file) {
+  var ext = (file.name.split(".").pop() || "").toLowerCase();
+  var hint = { json: "json", csv: "csv", dot: "dot", gv: "dot", mmd: "mermaid" }[ext] || null;
+  file.text().then(function (text) {
+    srcEl.value = text;
+    kindHint = hint;
+    render();
+    outMsg.textContent = "loaded " + file.name + " — read locally, nothing uploaded.";
+  }, function () { outMsg.textContent = "that file could not be read."; });
+}
+document.getElementById("fileBtn").onclick = function () { document.getElementById("fileIn").click(); };
+document.getElementById("fileIn").addEventListener("change", function (ev) {
+  if (ev.target.files && ev.target.files[0]) loadFile(ev.target.files[0]);
+  ev.target.value = "";
+});
+window.addEventListener("dragover", function (ev) { ev.preventDefault(); document.body.classList.add("dragover"); });
+window.addEventListener("dragleave", function (ev) { if (!ev.relatedTarget) document.body.classList.remove("dragover"); });
+window.addEventListener("drop", function (ev) {
+  ev.preventDefault();
+  document.body.classList.remove("dragover");
+  if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) loadFile(ev.dataTransfer.files[0]);
+});
+
 document.getElementById("shareBtn").onclick = function () {
   var frag = "#t=" + b64urlEncode(srcEl.value);
   history.replaceState(null, "", frag);

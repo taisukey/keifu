@@ -40,6 +40,7 @@ button.btn{font:inherit;background:none;color:inherit;cursor:pointer}
 .lockup .typed{color:var(--color-fg3);font-weight:400}
 @media (prefers-reduced-motion: reduce){.lockup .cursor{animation:none}}
 button.btn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+body.dragover{outline:3px dashed var(--color-fg);outline-offset:-8px}
 textarea{width:100%;font:inherit;font-size:12px;line-height:1.6;background:transparent;color:inherit;border:1px solid var(--color-line);padding:8px}
 pre{overflow:auto;border:1px solid var(--color-line-soft);padding:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .box{border:1px solid var(--color-line);padding:10px;margin:0 0 10px;min-height:120px}
@@ -57,12 +58,13 @@ html[data-mode="system"]{color-scheme:light dark}
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"></span></span></div>
 <p class="muted" style="margin-top:14px"><a href="https://studiotico.com/">studiotico.com</a> によるオープンソースライブラリ</p>
 <h1># keifu プレイグラウンド</h1>
-<p>keifu が読める形なら何でも貼り付けてください — タイムライン、Mermaid、DOT、JSON — 入力するそばからグラフが描き直されます。何もアップロードされません。すべてこのページの中で完結します。しっくりきたら持ち帰りましょう: テキストをそのまま運ぶ共有リンクか、自分のページに貼る埋め込みコードです。</p>
+<p>keifu が読める形なら何でも貼り付けてください — タイムライン、Mermaid、GraphViz（DOT）、JSON、CSV — 入力するそばからグラフが描き直されます。ファイルをこのページのどこへでもドロップしても読み込めます（.json / .mmd / .dot / .gv / .csv / .txt）。読み込みはローカルで完結し、アップロードはされません。しっくりきたら持ち帰りましょう: テキストをそのまま運ぶ共有リンクか、自分のページに貼る埋め込みコードです。</p>
 <p>
 <button class="btn" type="button" id="presetParts">部品リスト（JSON）</button><button class="btn" type="button" id="presetFamily">家系図（Mermaid）</button><button class="btn" type="button" id="presetVersions">版の系譜（タイムライン）</button><button class="btn" type="button" id="presetBlank">白紙から</button><button class="btn" type="button" id="modeBtn">mode: system</button>
 </p>
 <p><a href="playground.html">English</a> · <b>日本語</b></p>
 <p><textarea id="src" rows="11" spellcheck="false"></textarea></p>
+<p><button class="btn" type="button" id="fileBtn">ファイルを読み込む</button><input type="file" id="fileIn" accept=".json,.csv,.dot,.gv,.mmd,.txt" hidden><span class="muted">対応ファイル： JSON、Mermaid、GraphViz（DOT）、タイムライン、CSV（<b>from,to</b> 列。label / qty / type は任意）。ドラッグ&amp;ドロップはページ全体で有効です。</span></p>
 <p><span class="muted" id="msg" aria-live="polite"></span></p>
 <div class="box" id="view"></div>
 <h2>## 持ち帰る</h2>
@@ -97,17 +99,58 @@ var PRESETS = {
   versions: "# keifu releases\n2026-11-26 v0.5.0 first npm release @v050\n2026-11-27 v0.7.0 Mermaid import @v070\n2026-11-28 v0.9.0 DOT import @v090\n2026-11-28 v0.10.0 timeline import @v0100\n2026-12-01 v0.12.0 search and setDay @v0120\n2026-12-01 v0.14.0 depth selector @v0140",
   blank: "# my lineage\n2026-01-01 first step @a\n2026-02-01 second step @b"
 };
-var NAMES = { json: "JSON", mermaid: "Mermaid", dot: "DOT", timeline: "タイムライン" };
+var NAMES = { json: "JSON", mermaid: "Mermaid", dot: "DOT", timeline: "タイムライン", csv: "CSV" };
 var handle = null, current = null, timer = null;
 var srcEl = document.getElementById("src"), msgEl = document.getElementById("msg"),
     outEl = document.getElementById("out"), outMsg = document.getElementById("outMsg");
 
 function detect(text) {
   var t = text.replace(/^\s+/, "");
+  var firstLine = t.split("\n")[0].toLowerCase();
+  if (firstLine.indexOf(",") >= 0 && /(^|,\s*)from\s*,\s*to\s*(,|$)/.test(firstLine)) return "csv";
   if (t.charAt(0) === "{") return "json";
   if (/^(strict\s+)?(di)?graph\b/.test(t) && t.indexOf("->") >= 0) return "dot";
   if (/^(flowchart|graph)\b/.test(t) || t.indexOf("-->") >= 0) return "mermaid";
   return "timeline";
+}
+function parseCSV(text) {
+  var lines = text.replace(/\r\n?/g, "\n").split("\n").filter(function (l) { return l.replace(/\s/g, "") !== ""; });
+  if (lines.length < 2) return null;
+  function splitLine(l) {
+    var out = [], cur = "", q = false;
+    for (var i = 0; i < l.length; i++) {
+      var c = l.charAt(i);
+      if (q) {
+        if (c === '"') { if (l.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { out.push(cur.replace(/^\s+|\s+$/g, "")); cur = ""; }
+      else cur += c;
+    }
+    out.push(cur.replace(/^\s+|\s+$/g, ""));
+    return out;
+  }
+  var head = splitLine(lines[0]).map(function (h) { return h.toLowerCase(); });
+  var fi = head.indexOf("from"), ti = head.indexOf("to");
+  if (fi < 0 || ti < 0) return null;
+  var li = head.indexOf("label"), qi = head.indexOf("qty"), yi = head.indexOf("type");
+  var nodes = {}, list = [], edges = [];
+  function node(id) {
+    if (!nodes[id]) { nodes[id] = { id: id, label: id }; list.push(nodes[id]); }
+    return nodes[id];
+  }
+  for (var r = 1; r < lines.length; r++) {
+    var cols = splitLine(lines[r]);
+    var a = cols[fi], b = cols[ti];
+    if (!a || !b) continue;
+    node(a); node(b);
+    var e = { from: a, to: b };
+    if (li >= 0 && cols[li]) e.label = cols[li];
+    if (qi >= 0 && cols[qi] && !isNaN(Number(cols[qi]))) e.qty = Number(cols[qi]);
+    if (yi >= 0 && cols[yi]) e.type = cols[yi];
+    edges.push(e);
+  }
+  return list.length ? { nodes: list, edges: edges } : null;
 }
 function parseAs(kind, text) {
   if (kind === "json") {
@@ -116,12 +159,15 @@ function parseAs(kind, text) {
       return (d && Array.isArray(d.nodes) && Array.isArray(d.edges)) ? d : null;
     } catch (e) { return null; }
   }
+  if (kind === "csv") return parseCSV(text);
   if (kind === "mermaid") return keifu.fromMermaid(text);
   if (kind === "dot") return keifu.fromDOT(text);
   return keifu.fromTimeline(text);
 }
+var kindHint = null;
 function render() {
-  var kind = detect(srcEl.value);
+  var kind = kindHint || detect(srcEl.value);
+  kindHint = null;
   var data = parseAs(kind, srcEl.value);
   if (!data) {
     msgEl.textContent = "これを" + NAMES[kind] + "として読み取れませんでした — 直前の描画をそのまま表示しています。記法のルール: ガイド。";
@@ -157,6 +203,29 @@ function b64urlDecode(s) {
   for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
+function loadFile(file) {
+  var ext = (file.name.split(".").pop() || "").toLowerCase();
+  var hint = { json: "json", csv: "csv", dot: "dot", gv: "dot", mmd: "mermaid" }[ext] || null;
+  file.text().then(function (text) {
+    srcEl.value = text;
+    kindHint = hint;
+    render();
+    outMsg.textContent = file.name + " を読み込みました — ローカルで読み、アップロードはしていません。";
+  }, function () { outMsg.textContent = "そのファイルは読めませんでした。"; });
+}
+document.getElementById("fileBtn").onclick = function () { document.getElementById("fileIn").click(); };
+document.getElementById("fileIn").addEventListener("change", function (ev) {
+  if (ev.target.files && ev.target.files[0]) loadFile(ev.target.files[0]);
+  ev.target.value = "";
+});
+window.addEventListener("dragover", function (ev) { ev.preventDefault(); document.body.classList.add("dragover"); });
+window.addEventListener("dragleave", function (ev) { if (!ev.relatedTarget) document.body.classList.remove("dragover"); });
+window.addEventListener("drop", function (ev) {
+  ev.preventDefault();
+  document.body.classList.remove("dragover");
+  if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) loadFile(ev.dataTransfer.files[0]);
+});
+
 document.getElementById("shareBtn").onclick = function () {
   var frag = "#t=" + b64urlEncode(srcEl.value);
   history.replaceState(null, "", frag);
