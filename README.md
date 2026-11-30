@@ -19,7 +19,7 @@
   <b>English</b> · <a href="README.ja.md">日本語</a>
 </p>
 
-keifu （系譜, "lineage") is a small viewer for network data. Give it nodes and edges as JSON and it draws them three ways — graph, cards and tree — in a single zero-dependency JavaScript file. When the data carries days, it also draws the lineage: a timeline with playback, derivation edges, and ghost display for the nodes that were superseded along the way.
+keifu （系譜, "lineage") is a small viewer for network data. Give it nodes and edges as JSON and it draws them three ways — graph, cards and tree — in a single zero-dependency JavaScript file. When the data carries days, it also draws the lineage: a timeline with playback, derivation edges, and ghost display for the nodes that were superseded along the way. The graph zooms by wheel, pinch or the + / − buttons in its corner, and pans by dragging the background.
 
 **Live demo: [taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
 
