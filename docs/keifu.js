@@ -1438,5 +1438,5 @@
     return { nodes: nodes, edges: edges, events: events, dates: dates };
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, version: "0.11.0" };
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, version: "0.11.1" };
 })(typeof window !== "undefined" ? window : this);

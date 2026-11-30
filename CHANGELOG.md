@@ -4,6 +4,17 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.11.1 — 2026-11-30
+
+- Packaging only — no library changes. The 0.11.0 npm tarball
+  accidentally included two stray files (`LICENSE.b64` and
+  `README.md.b64`): base64 sidecars from the file-transfer step were
+  left in the publish staging folder, and npm's always-include rule
+  for README/LICENSE files picked them up. The staging folder has
+  been cleaned and the transfer step now removes its sidecars, so it
+  cannot recur; this release exists so the current tarball is clean
+  (exactly the six intended files).
+
 ## 0.11.0 — 2026-11-30
 
 - Zoom buttons in the graph view: a + / − pair at the lower-right corner
