@@ -93,6 +93,9 @@ export interface KeifuOptions {
 export interface KeifuHandle {
   /** Replace the data; positions of surviving nodes are kept. */
   setData(data: KeifuData): void;
+  /** Set the current day (a day value from the data model). Snaps to the
+   *  latest day not after the value; null means the latest day. */
+  setDay(day: number | null): void;
   select(id: string): void;
   /** Select and centre the view on the node, expanding collapsed ancestors. */
   focus(id: string): void;

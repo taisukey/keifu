@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.11.2. If you find a gap
+nobody has to guess. This document describes keifu 0.12.0. If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -30,9 +30,14 @@ that is not listed here, please open an issue.
   exposed with `aria-expanded`) or selecting a leaf. Focus is kept on the
   row across the re-render that expanding causes.
 - **Reduced motion is honoured.** With `prefers-reduced-motion: reduce`,
-  the force layout settles instantly instead of animating, and the
+  the force layout settles instantly instead of animating, layout
+  switches apply instantly instead of morphing, and the
   timeline's play button jumps straight to the last day instead of
   auto-advancing.
+- **Search is a plain text field.** The toolbar's search field dims
+  non-matching nodes (and outlines matching cards), announces the
+  visible match count through a polite live region, focuses the first
+  match on Enter and clears on Escape.
 
 ## Known gaps
 

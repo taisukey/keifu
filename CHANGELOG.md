@@ -4,6 +4,25 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.12.0 — 2026-12-01
+
+- Search: the toolbar gains a search field. Typing dims non-matching
+  nodes in the graph (and outlines matching cards); the count of
+  visible matches is announced politely; Enter focuses the first
+  match, Escape clears. New string: `search`.
+- `handle.setDay(day)`: hosts can drive the timeline now — the day
+  snaps to the latest day not after the value, null means the latest
+  day, and onDayChange fires as with the slider.
+- Layout switches morph: moving between force / hierarchy / timeline
+  glides nodes from their current positions to the new layout over
+  ~550 ms instead of jump-cutting. Day scrubbing stays instant, and
+  prefers-reduced-motion keeps every switch instant.
+- Cards honour renderNode: the hook's drawing becomes the card's
+  thumbnail (radius 24 in a 60x60 frame), so photo/diagram nodes look
+  the same in Cards as in the graph.
+- fromTimeline entries may end with a URL (after the optional @id),
+  carried on the node as meta.url.
+
 ## 0.11.2 — 2026-11-30
 
 - Publishing only — no library changes. From this release, npm

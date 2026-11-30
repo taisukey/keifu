@@ -77,7 +77,8 @@
     graph: "Graph", cards: "Cards", tree: "Tree", fit: "Fit",
     zoomIn: "Zoom in", zoomOut: "Zoom out",
     composition: "Composition", whereUsed: "Where used",
-    shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚"
+    shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
+    search: "Search"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
 
@@ -122,6 +123,10 @@
       ".kf-events div{padding:2px 0}",
       ".kf-events b{margin-right:8px}",
       ".kf input[type=range]{flex:1;min-width:120px}",
+      ".kf-bar input[type=search]{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;min-width:110px}",
+      ".kf-search-n{font-size:11px;color:var(--kf-muted,#777);min-width:14px}",
+      ".kf .kf-thumb{width:60px;height:60px;display:block;margin:0 auto 6px}",
+      ".kf-card.hit{border-color:var(--kf-accent,#2563eb);box-shadow:0 0 0 1px var(--kf-accent,#2563eb)}",
       ".kf[data-tone='dark']{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf-border:#5558;--kf-edge:#8a8a8a;--kf-accent:#6ea8fe;--kf-on-accent:#06121f}",
       ".kf[data-tone='mono']{--kf-muted:#8a8a8a;--kf-accent:#d9b400}"
     ].join("\n");
@@ -146,7 +151,7 @@
       vb: { x: 0, y: 0, w: W },
       filterFn: null, collapsed: Object.create(null), highlightId: null,
       layout: opts.layout || "force", alpha: 1, tone: opts.tone || "std",
-      themeColors: null
+      themeColors: null, searchQ: "", morphLayout: null, morphRaf: null
     };
     var N = [], E = [], byId = Object.create(null), days = [];
     var colorCache = Object.create(null);
@@ -284,6 +289,35 @@
     slider.addEventListener("input", function () { stopPlay(); setDay(days[Number(slider.value)], true); });
     var dateEl = document.createElement("span");
     bar.appendChild(playBtn); bar.appendChild(slider); bar.appendChild(dateEl);
+    var searchInput = document.createElement("input");
+    searchInput.type = "search"; searchInput.className = "kf-search";
+    searchInput.placeholder = S.search;
+    searchInput.setAttribute("aria-label", S.search);
+    var searchCount = document.createElement("span");
+    searchCount.className = "kf-search-n";
+    searchCount.setAttribute("aria-live", "polite");
+    bar.appendChild(searchInput); bar.appendChild(searchCount);
+    function searchMatches() {
+      var q = state.searchQ;
+      if (!q) return [];
+      return N.filter(function (n) { return visNode(n) && n.label.toLowerCase().indexOf(q) >= 0; });
+    }
+    function applySearch() {
+      searchCount.textContent = state.searchQ ? String(searchMatches().length) : "";
+      if (state.view === "graph") applyDim(); else renderBody();
+    }
+    searchInput.addEventListener("input", function () {
+      state.searchQ = searchInput.value.replace(/^\s+|\s+$/g, "").toLowerCase();
+      applySearch();
+    });
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var ms = searchMatches();
+        if (ms.length) { if (state.view === "graph") focusOn(ms[0].id); else select(ms[0].id, true); }
+      } else if (e.key === "Escape" || e.key === "Esc") {
+        searchInput.value = ""; state.searchQ = ""; applySearch();
+      }
+    });
     root.setAttribute("tabindex", "0");
     root.setAttribute("aria-label", "keifu viewer (arrow keys move the selection, Enter focuses)");
     root.addEventListener("keydown", function (e) {
@@ -503,6 +537,7 @@
 
     var edgeEls = [], nodeEls = [];
     function renderGraph() {
+      if (state.morphRaf) { cancelAnimationFrame(state.morphRaf); state.morphRaf = null; }
       body.innerHTML = "";
       var svg = document.createElementNS(NS, "svg");
       svgEl = svg;
@@ -580,7 +615,47 @@
       applyView();
       applyDim();
       if (state.layout === "force") { draw(); kick(); }
-      else { computeLayout(N.filter(visNode)); draw(); }
+      else {
+        var vis = N.filter(visNode);
+        var prev = null;
+        if (state.morphLayout !== state.layout && !motionReduced()) {
+          prev = {};
+          vis.forEach(function (n) { prev[n.id] = { x: n.x, y: n.y }; });
+        }
+        computeLayout(vis);
+        state.morphLayout = state.layout;
+        if (prev) startMorph(vis, prev); else draw();
+      }
+    }
+    function startMorph(vis, prev) {
+      /* Layout switches morph instead of jump-cutting: nodes glide from
+         wherever they were to the new layout's targets over ~550 ms
+         (easeInOutCubic). Only called when the layout actually changed
+         and reduced motion is off — day scrubbing and re-renders stay
+         instant. A node with no previous position starts at its target. */
+      if (state.morphRaf) cancelAnimationFrame(state.morphRaf);
+      var targets = {};
+      vis.forEach(function (n) {
+        targets[n.id] = { x: n.x, y: n.y };
+        if (prev[n.id]) { n.x = prev[n.id].x; n.y = prev[n.id].y; }
+      });
+      draw();
+      var t0 = null, DUR = 550;
+      function frame(ts) {
+        if (t0 == null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / DUR);
+        var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        vis.forEach(function (n) {
+          var tg = targets[n.id], pv = prev[n.id];
+          if (!pv) return;
+          n.x = pv.x + (tg.x - pv.x) * e;
+          n.y = pv.y + (tg.y - pv.y) * e;
+        });
+        draw();
+        if (t < 1) state.morphRaf = requestAnimationFrame(frame);
+        else state.morphRaf = null;
+      }
+      state.morphRaf = requestAnimationFrame(frame);
     }
     function draw() {
       edgeEls.forEach(function (e) {
@@ -723,6 +798,7 @@
       var moved = 0, sx = 0, sy = 0;
       addPointer(g, "down", function (e) {
         e.stopPropagation();
+        if (state.morphRaf) { cancelAnimationFrame(state.morphRaf); state.morphRaf = null; }
         if (!HAS_POINTER) e.preventDefault(); // a node claims its gesture: drag wins over page scroll
         state.alpha = Math.max(state.alpha, 0.6);
         n.drag = true; moved = 0; sx = e.clientX; sy = e.clientY;
@@ -751,6 +827,7 @@
     function applyDim() {
       if (state.view !== "graph") return;
       var sel = focusNode();
+      var q = state.searchQ;
       nodeEls.forEach(function (o) {
         var dim = false;
         if (sel && o.n !== sel) {
@@ -758,10 +835,12 @@
             return (e.from === sel.id && e.to === o.n.id) || (e.to === sel.id && e.from === o.n.id);
           });
         }
+        if (q && o.n.label.toLowerCase().indexOf(q) < 0) dim = true;
         o.el.classList.toggle("dim", dim);
       });
       edgeEls.forEach(function (e) {
         var dim = !!sel && e.a !== sel && e.b !== sel;
+        if (q && (e.a.label.toLowerCase().indexOf(q) < 0 || e.b.label.toLowerCase().indexOf(q) < 0)) dim = true;
         e.el.classList.toggle("dim", dim);
         if (e.label) e.label.style.opacity = dim ? 0.15 : 1;
       });
@@ -777,10 +856,25 @@
         wrap.appendChild(h);
         groups[gname].forEach(function (n) {
           var b = document.createElement("button");
-          b.type = "button"; b.className = "kf-card";
+          b.type = "button";
+          b.className = "kf-card" + (state.searchQ && n.label.toLowerCase().indexOf(state.searchQ) >= 0 ? " hit" : "");
           b.innerHTML = "<b>" + esc(n.label) + "</b><span>" + esc(n.kind || "") +
             (n.meta && n.meta.role ? " — " + esc(n.meta.role) : "") +
             (n.superseded ? " · " + esc(S.superseded) : "") + "</span>";
+          if (opts.renderNode) {
+            /* Cards honour renderNode too: the hook's drawing becomes the
+               card's thumbnail (fixed radius 24 in a 60x60 frame). */
+            var inner = null;
+            try { inner = opts.renderNode(n, { color: colorOf(n), radius: 24, svgNS: NS }); } catch (err) { inner = null; }
+            if (inner) {
+              var fig = document.createElementNS(NS, "svg");
+              fig.setAttribute("viewBox", "-30 -30 60 60");
+              fig.setAttribute("class", "kf-thumb");
+              fig.setAttribute("aria-hidden", "true");
+              fig.appendChild(inner);
+              b.insertBefore(fig, b.firstChild);
+            }
+          }
           b.addEventListener("click", function () { select(n.id, true); });
           wrap.appendChild(b);
         });
@@ -929,6 +1023,22 @@
         if (days.length) dateEl.textContent = dayLabel(state.day);
         renderBody(); renderEvents();
       },
+      setDay: function (d) {
+        /* Host-side day control: accepts a day value from the data model.
+           An exact day wins; any other number snaps to the latest day not
+           after it (or the first day when below range); null/Infinity
+           means the latest day. Fires onDayChange like the slider does. */
+        if (!days.length) return;
+        var target;
+        if (d == null || d === Infinity) target = days[days.length - 1];
+        else if (days.indexOf(d) >= 0) target = d;
+        else {
+          target = days[0];
+          for (var i = 0; i < days.length; i++) { if (days[i] < d) target = days[i]; }
+        }
+        stopPlay();
+        setDay(target, true);
+      },
       select: function (id) { select(id, false); },
       focus: function (id) { focusOn(id); },
       highlight: function (id) { state.highlightId = id; applyDim(); },
@@ -1016,7 +1126,7 @@
         state.layout = name;
         if (state.view === "graph") renderBody();
       },
-      destroy: function () { stopPlay(); if (state.raf) cancelAnimationFrame(state.raf); root.remove(); }
+      destroy: function () { stopPlay(); if (state.raf) cancelAnimationFrame(state.raf); if (state.morphRaf) cancelAnimationFrame(state.morphRaf); root.remove(); }
     };
   }
 
@@ -1379,7 +1489,10 @@
      The distinct dates, sorted ascending, become the day indices and
      are returned as the data's `dates` labels. An entry may end with
      "@id" to fix its node id; ids are otherwise n1, n2, ... in file
-     order (skipping ids already taken). "//" lines are comments.
+     order (skipping ids already taken). An entry may also end with a
+     URL (after the "@id" when both are present), which is carried on
+     the node as meta.url — the same convention renderDetail hosts use
+     for detail links. "//" lines are comments.
      Strict like the other importers — null, never a partial import,
      for: no dated entries, an invalid calendar date, a content line
      that matches nothing, a missing label, or a duplicate id. */
@@ -1407,6 +1520,9 @@
       var dim = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
       if (mo < 1 || mo > 12 || da < 1 || da > dim[mo - 1]) return null; /* not a real calendar date */
       var label = m[4].replace(/\s+$/g, "");
+      var url = null;
+      var um = label.match(/^(.*?)\s+(https?:\/\/[^\s]+)$/);
+      if (um) { label = um[1]; url = um[2]; }
       var id = null;
       var im = label.match(/^(.*?)\s+@([A-Za-z0-9_-]+)$/);
       if (im) { label = im[1]; id = im[2]; }
@@ -1418,7 +1534,7 @@
         do { auto++; id = "n" + auto; } while (usedIds[id]);
       }
       usedIds[id] = 1;
-      entries.push({ date: m[1] + "-" + m[2] + "-" + m[3], label: label, id: id, group: group, sec: sec });
+      entries.push({ date: m[1] + "-" + m[2] + "-" + m[3], label: label, id: id, group: group, sec: sec, url: url });
     }
     if (!entries.length) return null;
     var seen = Object.create(null), dates = [];
@@ -1430,6 +1546,7 @@
     entries.forEach(function (e) {
       var n = { id: e.id, label: e.label, day: dayOf[e.date] };
       if (e.group) n.group = e.group;
+      if (e.url) n.meta = { url: e.url };
       nodes.push(n);
       events.push({ day: dayOf[e.date], text: e.label });
       if (prev && prev.sec === e.sec) edges.push({ from: prev.id, to: e.id, type: "derive" });
@@ -1438,5 +1555,5 @@
     return { nodes: nodes, edges: edges, events: events, dates: dates };
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, version: "0.11.2" };
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, version: "0.12.0" };
 })(typeof window !== "undefined" ? window : this);

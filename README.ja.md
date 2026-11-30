@@ -49,13 +49,13 @@ h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
 h.focus("prt");
 ```
 
-`mount` はハンドルを返します（`setData`／`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`／`exportSVG()`／`exportDOT()` など）。TypeScript の型定義（`keifu.d.ts`）も同梱しています。
+`mount` はハンドルを返します（`setData`／`setDay`（時間軸をホストから駆動）／`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`／`exportSVG()`／`exportDOT()` など）。ツールバーには検索欄があり、レイアウト切替はノードが滑って移ります。TypeScript の型定義（`keifu.d.ts`）も同梱しています。
 
 ## テキストとの往復
 
 - `keifu.fromMermaid(text)` — Mermaid フローチャートのよく使う部分（図形、チェーン、`&` の展開、エッジラベル、点線＝派生、サブグラフ＝グループ）を取り込む
 - `keifu.fromDOT(text)` — `exportDOT()` が出す DOT の部分集合を取り込む（往復できる）。対象外の書き方は `null` を返す
-- `keifu.fromTimeline(text)` — 1行に1件の `YYYY-MM-DD ラベル` というプレーンテキストの年表記法を取り込む（`#` 見出しが節＝グループ、節の中の連続した行は派生エッジでつながる）
+- `keifu.fromTimeline(text)` — 1行に1件の `YYYY-MM-DD ラベル` というプレーンテキストの年表記法を取り込む（`#` 見出しが節＝グループ、節の中の連続した行は派生エッジでつながる）。行末に `@id` と URL を付けられ、URL はノードの `meta.url` になる
 
 ## テーマ
 
