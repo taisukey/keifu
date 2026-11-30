@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>keifu — recipes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light dark;
+--color-gray:oklch(65% 0.01 286);
+--color-gray100:color-mix(in srgb, white 80%, var(--color-gray));
+--color-gray980:color-mix(in srgb, black 95%, var(--color-gray));
+--color-bg:light-dark(#f7f7f8,#151516);
+--color-fg:light-dark(var(--color-gray980),var(--color-gray100));
+--color-fg3:var(--color-gray);
+--color-line:color-mix(in srgb, var(--color-fg) 22%, transparent);
+--hl:#ffff00;
+--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace}
+*{box-sizing:border-box}
+html{background-color:var(--color-bg);-webkit-font-smoothing:antialiased}
+::selection{background:var(--hl);color:#000}
+body{background-color:var(--color-bg);color:var(--color-fg);font-family:var(--font-mono);font-size:13px;line-height:22px;margin:0;padding:40px}
+a{color:inherit}
+a:hover{background:var(--hl);color:#000;text-decoration:none}
+.col{max-width:720px}
+.muted{color:var(--color-fg3)}
+h1{font-size:16px;font-weight:600;margin:0 0 6px}
+h2{font-size:13px;font-weight:600;margin:22px 0 4px}
+.face{border:1px solid var(--color-line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.face b{font-size:13px}
+.face p{margin:4px 0 0}
+.ja{display:block;color:var(--color-fg3);font-size:12px;margin-top:2px}</style>
+<script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
+</head>
+<body>
+<div class="col">
+<p class="muted"><a href="../">keifu</a> / recipes</p>
+<p><b>English</b> · <a href="index.ja.html">日本語</a></p>
+<h1># Recipes</h1>
+<p>A recipe is not a library. It is a document: one dataset, plus the heading,
+legend and notes that make it readable for a purpose. The grammar stays the
+same — <span class="muted">nodes / edges / day / group</span> — only the face changes.</p>
+<p>The first recipe is a family. The Hoshino family below is fictional:
+11 people, 15 relations, 3 generations. The same
+<a href="people-data.json">people-data.json</a> feeds every face.</p>
+
+<h2>## The faces</h2>
+<div class="face"><b><a href="people.html">People — three faces of one family</a></b><span class="ja">相関図・家系図・世代で再生</span>
+<p>One screen, three readings of the same family — a relationship map, a
+family tree, and a generation-by-generation playback. Switching the view
+never changes the data: 11 people, 15 relations, 3 generations, throughout.</p></div>
+<div class="face"><b><a href="print.html">Print figure (colour)</a></b><span class="ja">出版物の図版（カラー）</span>
+<p>A still figure for articles and CMS pages: title, caption, legend and
+source in one SVG (exportSVG). Nothing to operate — it is meant to be read,
+not touched.</p></div>
+<div class="face"><b><a href="print-mono.html">Print figure (mono)</a></b><span class="ja">出版物の図版（モノクロ）</span>
+<p>The same figure in the mono tone, for newspapers and print, where it
+must survive black-and-white reproduction.</p></div>
+<div class="face"><b><a href="keizu.html">Keizu — the formal genealogy</a></b><span class="ja">系図（本式）</span>
+<p>The formal Japanese genealogy style: name boxes with orthogonal
+connectors, marriage as a double horizontal line, a birth child as a single
+vertical line, an adopted child as a double one.</p></div>
+<div class="face"><b><a href="pedigree.html">Pedigree — the ancestor chart</a></b><span class="ja">ペディグリー（先祖図）</span>
+<p>The Western ancestor chart: the person on the left, ancestors doubling
+to the right, each carrying an Ahnentafel number (1 = the person,
+2 = father, 3 = mother, 2n / 2n+1 from there).</p></div>
+
+<h2>## Making your own</h2>
+<p>Write your data in the keifu format, pick the face that matches the
+purpose — reading on screen, printing, or following the formal conventions —
+and keep the heading, legend and notes with the data. That set is the recipe.</p>
+<p class="muted"><a href="../demo.html">Live demo</a> · <a href="../guide.html">Guide</a> · <a href="../sample-parts.html">Sample: parts catalogue</a></p>
+</div>
+</body>
+</html>

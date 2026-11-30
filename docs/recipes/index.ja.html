@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<title>keifu — レシピ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light dark;
+--color-gray:oklch(65% 0.01 286);
+--color-gray100:color-mix(in srgb, white 80%, var(--color-gray));
+--color-gray980:color-mix(in srgb, black 95%, var(--color-gray));
+--color-bg:light-dark(#f7f7f8,#151516);
+--color-fg:light-dark(var(--color-gray980),var(--color-gray100));
+--color-fg3:var(--color-gray);
+--color-line:color-mix(in srgb, var(--color-fg) 22%, transparent);
+--hl:#ffff00;
+--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace}
+*{box-sizing:border-box}
+html{background-color:var(--color-bg);-webkit-font-smoothing:antialiased}
+::selection{background:var(--hl);color:#000}
+body{background-color:var(--color-bg);color:var(--color-fg);font-family:var(--font-mono);font-size:13px;line-height:22px;margin:0;padding:40px}
+a{color:inherit}
+a:hover{background:var(--hl);color:#000;text-decoration:none}
+.col{max-width:720px}
+.muted{color:var(--color-fg3)}
+h1{font-size:16px;font-weight:600;margin:0 0 6px}
+h2{font-size:13px;font-weight:600;margin:22px 0 4px}
+.face{border:1px solid var(--color-line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.face b{font-size:13px}
+.face p{margin:4px 0 0}
+.ja{display:block;color:var(--color-fg3);font-size:12px;margin-top:2px}</style>
+<script>try{var m=localStorage.getItem("keifu-mode");if(m==="light"||m==="dark")document.documentElement.style.colorScheme=m;}catch(e){}</script>
+</head>
+<body>
+<div class="col">
+<p class="muted"><a href="../">keifu</a> / レシピ</p>
+<p><a href="index.html">English</a> · <b>日本語</b></p>
+<h1># レシピ</h1>
+<p>レシピはライブラリではありません。文書です。1つのデータに、目的に合わせて
+読めるようにするための見出し・凡例・注記を添えたものがレシピです。文法
+（<span class="muted">nodes / edges / day / group</span>）は変わらず、変わるのは顔だけです。</p>
+<p>最初のレシピは「家族」です。下の星野家は架空の家族で、11人・関係15本・
+3世代。<a href="people-data.json">people-data.json</a> という同じデータが、
+すべての顔の源になっています。</p>
+
+<h2>## 顔の一覧</h2>
+<div class="face"><b><a href="people.ja.html">相関図・家系図・世代で再生</a></b>
+<p>同じ家族を1画面で3通りに読む顔です。相関図、家系図、世代ごとの再生。
+ビューを替えてもデータは変わりません。11人・関係15本・3世代のままです。</p></div>
+<div class="face"><b><a href="print.ja.html">出版物の図版（カラー）</a></b>
+<p>記事や CMS に貼るための静止画です。題・キャプション・凡例・出典までが
+1つの SVG（exportSVG）に入っています。操作するものではなく、読むものです。</p></div>
+<div class="face"><b><a href="print-mono.ja.html">出版物の図版（モノクロ）</a></b>
+<p>同じ図版のモノクロ版です。新聞や印刷など、白黒で再現されても
+崩れないための顔です。</p></div>
+<div class="face"><b><a href="keizu.ja.html">系図（本式）</a></b>
+<p>日本の系図の正式な様式です。姓名枠と直交コネクタで組み、婚姻は横の
+二重線、実子は縦の一本線、養子は縦の二重線で表します。</p></div>
+<div class="face"><b><a href="pedigree.ja.html">ペディグリー（先祖図）</a></b>
+<p>西洋の先祖図です。本人を左に置き、先祖が右へ倍々に広がります。
+各人に Ahnentafel 番号（本人＝1、父＝2、母＝3、以降は 2n／2n+1）が付きます。</p></div>
+
+<h2>## 自分のレシピを作るには</h2>
+<p>データを keifu の形式で書き、目的に合う顔（画面で読む、印刷する、
+正式な様式に沿う）を選び、見出し・凡例・注記をデータと一緒に保つ。
+その一式がレシピです。</p>
+<p class="muted"><a href="../demo.html">ライブデモ</a> · <a href="../guide.html">ガイド</a> · <a href="../sample-parts.html">サンプル：部品カタログ</a></p>
+</div>
+</body>
+</html>

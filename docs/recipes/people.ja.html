@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><title>keifu recipe — people: one family, three faces</title>
+<style>
+  body { margin:0; background:#0d1117; color:#d7dce6; font:13px/1.6 ui-monospace, Menlo, monospace; }
+  header { padding:10px 14px 12px; border-bottom:1px solid #2a3040; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .row:first-child { margin-top:0; }
+  h1 { font-size:14px; margin:0; font-weight:normal; }
+  .sign { color:#8a93a5; }
+  .sign b { color:#d7dce6; font-weight:normal; }
+  button.preset { background:#171c28; color:#d7dce6; border:1px solid #39415a; border-radius:6px; padding:6px 14px; font:inherit; cursor:pointer; }
+  button.preset[aria-pressed="true"] { border-color:#ffff00; color:#ffff00; }
+  .selchip { border:1px solid #39415a; border-radius:999px; padding:3px 12px; color:#8a93a5; }
+  .selchip b { color:#ffff00; font-weight:normal; }
+  #app { position:relative; width:100vw; height:calc(100vh - 118px); }
+  #app svg.dissolve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+</style>
+<header>
+  <div class="row"><h1>人間関係サンプル（架空の星野家）</h1><span class="sign">— <b>11人</b> ・ 関係<b>15本</b> ・ <b>3世代</b>（ビューを替えても中身は同じ）</span></div>
+  <div class="row">
+    <button class="preset" id="pForce" aria-pressed="true">相関図</button>
+    <button class="preset" id="pHier" aria-pressed="false">家系図</button>
+    <button class="preset" id="pTime" aria-pressed="false">世代で再生</button>
+    <span class="selchip">選択中：<b id="selName">なし</b></span><span class="sign"><a href="./index.ja.html" style="color:inherit">← recipes</a> · data: <a href="people-data.json" style="color:inherit">people-data.json</a></span>
+  </div>
+</header>
+<div id="app"></div>
+<script src="../keifu.js"></script>
+<script>
+var PEOPLE = {"dates": ["第1世代", "第2世代", "第3世代"], "nodes": [{"id": "osamu", "label": "高橋修（師匠）", "group": "takahashi", "day": 0}, {"id": "genichiro", "label": "星野源一郎", "group": "hoshino", "day": 0}, {"id": "fumi", "label": "星野フミ", "group": "hoshino", "day": 0}, {"id": "kenta", "label": "星野健太", "group": "hoshino", "day": 1}, {"id": "misaki", "label": "星野美咲", "group": "hoshino", "day": 1}, {"id": "yuka", "label": "星野由香", "group": "hoshino", "day": 1}, {"id": "daisuke", "label": "佐藤大輔", "group": "sato", "day": 1}, {"id": "aoi", "label": "星野葵", "group": "hoshino", "day": 2}, {"id": "riku", "label": "星野陸", "group": "hoshino", "day": 2}, {"id": "sora", "label": "星野空", "group": "hoshino", "day": 2}, {"id": "rin", "label": "佐藤凛", "group": "sato", "day": 2}], "edges": [{"from": "osamu", "to": "genichiro", "type": "derive"}, {"from": "genichiro", "to": "kenta", "type": "derive"}, {"from": "fumi", "to": "kenta", "type": "derive"}, {"from": "genichiro", "to": "misaki", "type": "derive"}, {"from": "fumi", "to": "misaki", "type": "derive"}, {"from": "kenta", "to": "aoi", "type": "derive"}, {"from": "yuka", "to": "aoi", "type": "derive"}, {"from": "kenta", "to": "riku", "type": "derive"}, {"from": "yuka", "to": "riku", "type": "derive"}, {"from": "misaki", "to": "sora", "type": "derive"}, {"from": "daisuke", "to": "rin", "type": "derive"}, {"from": "genichiro", "to": "fumi"}, {"from": "kenta", "to": "yuka"}, {"from": "kenta", "to": "daisuke"}, {"from": "aoi", "to": "rin"}]};
+var LABELS = {}; PEOPLE.nodes.forEach(function(n){ LABELS[n.id] = n.label; });
+var app = document.getElementById("app");
+var selId = null;
+var h = keifu.mount(app, PEOPLE, { onSelect: function(id){ selId = id; showSel(); } });
+try { h.setTone("dark"); } catch (e) {}
+function showSel(){ document.getElementById("selName").textContent = selId ? LABELS[selId] : "なし"; }
+function softSwitch(fn){
+  var svg = app.querySelector("svg");
+  var clone = null;
+  if (svg) {
+    clone = svg.cloneNode(true);
+    clone.classList.add("dissolve");
+    app.appendChild(clone);
+  }
+  fn();
+  if (selId) { try { h.select(selId); } catch (e) {} }
+  if (clone) {
+    requestAnimationFrame(function(){
+      clone.style.transition = "opacity 450ms ease, transform 450ms ease";
+      clone.style.opacity = "0";
+      clone.style.transform = "scale(1.02)";
+      setTimeout(function(){ clone.remove(); }, 520);
+    });
+  }
+}
+function setPressed(id){
+  ["pForce","pHier","pTime"].forEach(function(b){ document.getElementById(b).setAttribute("aria-pressed", b === id ? "true" : "false"); });
+}
+function goPreset(name){
+  if (name === "force") { setPressed("pForce"); softSwitch(function(){ h.setLayout("force"); }); }
+  if (name === "hier")  { setPressed("pHier");  softSwitch(function(){ h.setLayout("hierarchy"); }); }
+  if (name === "time")  { setPressed("pTime");  softSwitch(function(){ h.setLayout("timeline"); });
+    setTimeout(function(){
+      var btns = app.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) { if (btns[i].textContent.indexOf("▶") >= 0) { btns[i].click(); break; } }
+    }, 60);
+  }
+}
+document.getElementById("pForce").addEventListener("click", function(){ goPreset("force"); });
+document.getElementById("pHier").addEventListener("click", function(){ goPreset("hier"); });
+document.getElementById("pTime").addEventListener("click", function(){ goPreset("time"); });
+var q = new URLSearchParams(location.search);
+var preset = q.get("preset") || "force";
+var sel = q.get("sel");
+if (sel && LABELS[sel]) { selId = sel; try { h.select(sel); } catch (e) {} showSel(); }
+if (preset === "hier") { setPressed("pHier"); h.setLayout("hierarchy"); }
+if (preset === "time") { setPressed("pTime"); h.setLayout("timeline"); }
+</script>

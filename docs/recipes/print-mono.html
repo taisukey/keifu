@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Genealogy chart — Three generations of the Hoshino family (fictional)</title>
+<style>
+  body { margin:0; background:#e8e6e1; color:#1a1a1a; font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif; }
+  .sheet { max-width:880px; margin:26px auto; background:#fdfcf9; padding:28px 34px 22px; box-shadow:0 1px 6px rgba(0,0,0,.18); }
+  figure { margin:0; }
+  .fighead { border-bottom:2.5px solid #1a1a1a; padding-bottom:8px; margin-bottom:4px; }
+  .fighead .no { font-size:12px; letter-spacing:.2em; }
+  h1 { font-size:21px; margin:2px 0 0; font-weight:600; letter-spacing:.06em; }
+  #fig svg { width:100%; height:auto; display:block; }
+  figcaption { border-top:1px solid #1a1a1a; margin-top:6px; padding-top:10px; font-size:13px; line-height:1.9; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:12px; margin-top:10px; padding:9px 12px; border:1px solid #999; }
+  .legend b { font-weight:600; }
+  .src { font-size:11px; color:#555; margin-top:8px; text-align:right; }
+  #stage { position:absolute; left:-9999px; top:0; width:920px; height:640px; }
+</style>
+<div class="sheet"><figure>
+  <div class="fighead"><div class="no">Figure</div><h1>Lineage of three generations of the Hoshino family</h1></div>
+  <div id="fig"></div>
+  <figcaption>The Hoshino family is a merchant house that rose in the late Edo period (this figure is a prototype of the style, and all family names, personal names and dates are fictional). Genichiro, the founder, studied under Osamu Takahashi and learned the foundations of the business, and when Kenta was the second head, the family formed a sworn alliance with the Sato family. By the third generation, the ties between the two families have been carried on in the friendship of their children.</figcaption>
+  <div class="legend"><span><b>Legend</b></span><span>┄ Dashed line＝blood relation / teacher and disciple</span><span>─ Solid line＝marriage / sworn alliance</span><span>Years of birth and death in parentheses</span><span>Colors are per family</span></div>
+  <div class="src">Source: sample data prepared for this prototype (fictional) / Drawing: keifu</div>
+</figure></div>
+<div id="stage"></div>
+<script src="../keifu.js"></script>
+<script>
+var PEOPLE = {"dates": ["First generation", "Second generation", "Third generation"], "nodes": [{"id": "osamu", "label": "Osamu Takahashi (1809–1881)", "group": "takahashi", "day": 0}, {"id": "genichiro", "label": "Genichiro Hoshino (1842–1910)", "group": "hoshino", "day": 0}, {"id": "fumi", "label": "Fumi Hoshino (1845–1922)", "group": "hoshino", "day": 0}, {"id": "kenta", "label": "Kenta Hoshino (1868–1935)", "group": "hoshino", "day": 1}, {"id": "misaki", "label": "Misaki Hoshino (1871–1940)", "group": "hoshino", "day": 1}, {"id": "yuka", "label": "Yuka Hoshino (1870–1944)", "group": "hoshino", "day": 1}, {"id": "daisuke", "label": "Daisuke Sato (1866–1931)", "group": "sato", "day": 1}, {"id": "aoi", "label": "Aoi Hoshino (1895–1970)", "group": "hoshino", "day": 2}, {"id": "riku", "label": "Riku Hoshino (1898–1975)", "group": "hoshino", "day": 2}, {"id": "sora", "label": "Sora Hoshino (1901–1982)", "group": "hoshino", "day": 2}, {"id": "rin", "label": "Rin Sato (1897–1979)", "group": "sato", "day": 2}], "edges": [{"from": "osamu", "to": "genichiro", "type": "derive", "label": "teacher and disciple"}, {"from": "genichiro", "to": "kenta", "type": "derive", "label": "eldest son"}, {"from": "fumi", "to": "kenta", "type": "derive", "label": "eldest son"}, {"from": "genichiro", "to": "misaki", "type": "derive", "label": "eldest daughter"}, {"from": "fumi", "to": "misaki", "type": "derive", "label": "eldest daughter"}, {"from": "kenta", "to": "aoi", "type": "derive", "label": "eldest daughter"}, {"from": "yuka", "to": "aoi", "type": "derive", "label": "eldest daughter"}, {"from": "kenta", "to": "riku", "type": "derive", "label": "eldest son"}, {"from": "yuka", "to": "riku", "type": "derive", "label": "eldest son"}, {"from": "daisuke", "to": "rin", "type": "derive", "label": "eldest daughter"}, {"from": "misaki", "to": "sora", "type": "derive"}, {"from": "genichiro", "to": "fumi", "label": "marriage"}, {"from": "kenta", "to": "yuka", "label": "marriage"}, {"from": "kenta", "to": "daisuke", "label": "sworn ally"}, {"from": "aoi", "to": "rin", "label": "friendship"}]};
+var h = keifu.mount(document.getElementById("stage"), PEOPLE, {});
+try { h.setTone("mono"); } catch (e) {}
+h.setLayout("hierarchy");
+try { h.fit(); } catch (e) {}
+document.getElementById("fig").innerHTML = h.exportSVG();
+</script>

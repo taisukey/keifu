@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>系図 — 星野三代（架空）</title>
+<style>
+  body { margin:0; background:#e8e6e1; color:#1a1a1a; font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif; }
+  .sheet { max-width:880px; margin:26px auto; background:#fdfcf9; padding:28px 34px 22px; box-shadow:0 1px 6px rgba(0,0,0,.18); }
+  figure { margin:0; }
+  .fighead { border-bottom:2.5px solid #1a1a1a; padding-bottom:8px; margin-bottom:4px; }
+  .fighead .no { font-size:12px; letter-spacing:.2em; }
+  h1 { font-size:21px; margin:2px 0 0; font-weight:600; letter-spacing:.06em; }
+  #fig svg { width:100%; height:auto; display:block; }
+  figcaption { border-top:1px solid #1a1a1a; margin-top:6px; padding-top:10px; font-size:13px; line-height:1.9; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:12px; margin-top:10px; padding:9px 12px; border:1px solid #999; }
+  .legend b { font-weight:600; }
+  .src { font-size:11px; color:#555; margin-top:8px; text-align:right; }
+  #stage { position:absolute; left:-9999px; top:0; width:920px; height:640px; }
+</style>
+<div class="sheet"><figure>
+  <div class="fighead"><div class="no">図版</div><h1>星野三代の系譜</h1></div>
+  <div id="fig"></div>
+  <figcaption>星野家は幕末に興った商家である（本図は様式の試作につき、家名・人名・年次はすべて架空）。初代源一郎は高橋修に師事して興業の礎を学び、二代健太の代に佐藤家と盟友の契りを結んだ。三代に至り、両家の交わりは子弟の友誼に受け継がれている。</figcaption>
+  <div class="legend"><span><b>凡例</b></span><span>┄ 破線＝血縁・師弟</span><span>─ 実線＝婚姻・盟友</span><span>（　）内は生没年</span><span>色分けは家ごと</span></div>
+  <div class="src">資料：試作用サンプルデータ（架空）／描画：keifu</div>
+</figure></div>
+<div id="stage"></div>
+<script src="../keifu.js"></script>
+<script>
+var PEOPLE = {"dates": ["一代", "二代", "三代"], "nodes": [{"id": "osamu", "label": "高橋修（1809–1881）", "group": "takahashi", "day": 0}, {"id": "genichiro", "label": "星野源一郎（1842–1910）", "group": "hoshino", "day": 0}, {"id": "fumi", "label": "星野フミ（1845–1922）", "group": "hoshino", "day": 0}, {"id": "kenta", "label": "星野健太（1868–1935）", "group": "hoshino", "day": 1}, {"id": "misaki", "label": "星野美咲（1871–1940）", "group": "hoshino", "day": 1}, {"id": "yuka", "label": "星野由香（1870–1944）", "group": "hoshino", "day": 1}, {"id": "daisuke", "label": "佐藤大輔（1866–1931）", "group": "sato", "day": 1}, {"id": "aoi", "label": "星野葵（1895–1970）", "group": "hoshino", "day": 2}, {"id": "riku", "label": "星野陸（1898–1975）", "group": "hoshino", "day": 2}, {"id": "sora", "label": "星野空（1901–1982）", "group": "hoshino", "day": 2}, {"id": "rin", "label": "佐藤凛（1897–1979）", "group": "sato", "day": 2}], "edges": [{"from": "osamu", "to": "genichiro", "type": "derive", "label": "師弟"}, {"from": "genichiro", "to": "kenta", "type": "derive", "label": "長男"}, {"from": "fumi", "to": "kenta", "type": "derive", "label": "長男"}, {"from": "genichiro", "to": "misaki", "type": "derive", "label": "長女"}, {"from": "fumi", "to": "misaki", "type": "derive", "label": "長女"}, {"from": "kenta", "to": "aoi", "type": "derive", "label": "長女"}, {"from": "yuka", "to": "aoi", "type": "derive", "label": "長女"}, {"from": "kenta", "to": "riku", "type": "derive", "label": "長男"}, {"from": "yuka", "to": "riku", "type": "derive", "label": "長男"}, {"from": "daisuke", "to": "rin", "type": "derive", "label": "長女"}, {"from": "misaki", "to": "sora", "type": "derive"}, {"from": "genichiro", "to": "fumi", "label": "婚姻"}, {"from": "kenta", "to": "yuka", "label": "婚姻"}, {"from": "kenta", "to": "daisuke", "label": "盟友"}, {"from": "aoi", "to": "rin", "label": "友誼"}]};
+var h = keifu.mount(document.getElementById("stage"), PEOPLE, {});
+try { h.setTone("std"); } catch (e) {}
+h.setLayout("hierarchy");
+try { h.fit(); } catch (e) {}
+document.getElementById("fig").innerHTML = h.exportSVG();
+</script>
