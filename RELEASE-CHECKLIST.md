@@ -37,6 +37,10 @@ keifu 自身がこの手順で公開された（GitHub → Pages → npm）。�
 - [ ] npm：`npm pack --dry-run` で中身を必ず目視。名前は類似判定に注意
       （レジストリ 404 でも publish 時に弾かれることがある：keifu vs defu）。
       publish の瞬間は作者本人の手元で行う（認証情報をチャットや他人の端末に打たせない）
+- [ ] GitHub Release：バージョンの Release を作り、npm へ上げたのと同じ
+      .tgz を添付する（クリックで落とせる第4の置き場）。GitHub Packages
+      には出さない——公開パッケージでもインストールに認証が要り、
+      npmjs より不親切になるため（2026-11-29 判断）
 
 ## 4. 公開後
 

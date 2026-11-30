@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.10.0. If you find a gap
+nobody has to guess. This document describes keifu 0.10.1. If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -41,7 +41,10 @@ that is not listed here, please open an issue.
   The cards and tree views carry the same information in linear form and
   are the recommended reading path.
 - **Zoom and pan are pointer-first.** Keyboard users can move the selection
-  and focus a node, but there is no keyboard zoom control.
+  and focus a node, but there is no keyboard zoom control. Where Pointer
+  Events are unavailable (Safari before iOS 13, for example), touch and
+  mouse input are bridged automatically, so dragging, tapping and pinching
+  keep working there.
 
 ## The demo site
 

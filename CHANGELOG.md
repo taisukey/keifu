@@ -4,6 +4,20 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.10.1 — 2026-11-30
+
+- Bug fix (found on an iPad 3, iOS 9 Safari): the whole file failed to
+  parse, so `keifu` never loaded. One helper (`depth`, used by the
+  hierarchy layout) was declared inside an `if` block, which strict-mode
+  parsers of that generation reject; it is now declared at function
+  scope. No behaviour change on modern browsers.
+- Older-browser input bridge: where Pointer Events are unavailable
+  (Safari before iOS 13), touch and mouse events are translated into
+  the pointer handlers, so nodes can be dragged, the background pans,
+  taps select, and two-finger pinch zooms. An `Object.values` fallback
+  is included for the pinch path. Where Pointer Events exist, nothing
+  changes.
+
 ## 0.10.0 — 2026-11-28
 
 - New entry point `keifu.fromTimeline(text)`: imports a plain-text

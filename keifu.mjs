@@ -33,6 +33,44 @@
 */
 
   "use strict";
+  // Legacy bridges (inert where the modern API exists): Object.values
+  // for pre-ES2017 engines, and touch/mouse translation for browsers
+  // without Pointer Events (e.g. Safari before iOS 13), so the graph
+  // stays draggable there instead of merely rendering.
+  if (!Object.values) {
+    Object.values = function (o) {
+      return Object.keys(o).map(function (k) { return o[k]; });
+    };
+  }
+  var HAS_POINTER = typeof window !== "undefined" && !!window.PointerEvent;
+  var LEGACY_TOUCH = !HAS_POINTER && typeof window !== "undefined" &&
+    ("ontouchstart" in window || (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0));
+  function synthEvent(src, pointerId, x, y) {
+    return {
+      pointerId: pointerId, clientX: x, clientY: y, target: src.target,
+      preventDefault: function () { if (src.preventDefault) src.preventDefault(); },
+      stopPropagation: function () { if (src.stopPropagation) src.stopPropagation(); }
+    };
+  }
+  function addPointer(el, type, fn) {
+    if (HAS_POINTER) { el.addEventListener("pointer" + type, fn); return; }
+    var target = (type === "move" || type === "up" || type === "cancel") ? window : el;
+    if (LEGACY_TOUCH) {
+      if (type === "enter" || type === "leave") return;
+      var touchType = { down: "touchstart", move: "touchmove", up: "touchend", cancel: "touchcancel" }[type];
+      target.addEventListener(touchType, function (e) {
+        var i, t;
+        for (i = 0; i < e.changedTouches.length; i++) {
+          t = e.changedTouches[i];
+          fn(synthEvent(e, t.identifier + 2, t.clientX, t.clientY));
+        }
+        if (type === "down" || type === "move") e.preventDefault();
+      }, { passive: false });
+    } else {
+      var mouseType = { down: "mousedown", move: "mousemove", up: "mouseup", cancel: "mouseup", enter: "mouseover", leave: "mouseout" }[type];
+      target.addEventListener(mouseType, function (e) { fn(synthEvent(e, 1, e.clientX, e.clientY)); });
+    }
+  }
   var NS = "http://www.w3.org/2000/svg";
   var DEFAULT_STRINGS = {
     graph: "Graph", cards: "Cards", tree: "Tree", fit: "Fit",
@@ -337,7 +375,7 @@
         applyView();
       }, { passive: false });
       var pan = null, pointers = Object.create(null), pinchD = 0;
-      svg.addEventListener("pointerdown", function (e) {
+      addPointer(svg, "down", function (e) {
         pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
         if (Object.keys(pointers).length === 2) {
           var ps = Object.values(pointers);
@@ -347,7 +385,7 @@
           pan = { x: e.clientX, y: e.clientY, vb: Object.assign({}, state.vb) };
         }
       });
-      svg.addEventListener("pointermove", function (e) {
+      addPointer(svg, "move", function (e) {
         if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
         var ids = Object.keys(pointers);
         if (ids.length === 2 && pinchD > 0) {
@@ -371,14 +409,12 @@
         applyView();
       });
       function endPointer(e) { delete pointers[e.pointerId]; if (!Object.keys(pointers).length) { pan = null; pinchD = 0; } }
-      svg.addEventListener("pointerup", endPointer);
-      svg.addEventListener("pointercancel", endPointer);
+      addPointer(svg, "up", endPointer);
+      addPointer(svg, "cancel", endPointer);
     }
 
     function computeLayout(vis) {
       var i, n;
-      if (state.layout === "hierarchy") {
-        var memo = Object.create(null);
         function depth(id, visiting) {
           if (memo[id] != null) return memo[id];
           if (visiting[id]) return -1;
@@ -392,6 +428,8 @@
           delete visiting[id];
           memo[id] = d; return d;
         }
+      if (state.layout === "hierarchy") {
+        var memo = Object.create(null);
         var levels = Object.create(null), maxD = 0;
         vis.forEach(function (nd) { var d = depth(nd.id, Object.create(null)); maxD = Math.max(maxD, d); (levels[d] = levels[d] || []).push(nd); });
         Object.keys(levels).forEach(function (dk) {
@@ -475,8 +513,8 @@
         svg.appendChild(g);
         nodeEls.push({ el: g, n: n });
         attachDrag(g, n, svg);
-        g.addEventListener("pointerenter", function () { if (opts.onHover) opts.onHover(n.id); });
-        g.addEventListener("pointerleave", function () { if (opts.onHover) opts.onHover(null); });
+        addPointer(g, "enter", function () { if (opts.onHover) opts.onHover(n.id); });
+        addPointer(g, "leave", function () { if (opts.onHover) opts.onHover(null); });
       });
       body.appendChild(svg);
       attachViewport(svg);
@@ -624,27 +662,27 @@
     }
     function attachDrag(g, n, svg) {
       var moved = 0, sx = 0, sy = 0;
-      g.addEventListener("pointerdown", function (e) {
+      addPointer(g, "down", function (e) {
         e.stopPropagation();
         state.alpha = Math.max(state.alpha, 0.6);
         n.drag = true; moved = 0; sx = e.clientX; sy = e.clientY;
         if (g.setPointerCapture) try { g.setPointerCapture(e.pointerId); } catch (err) {}
         kick();
       });
-      g.addEventListener("pointermove", function (e) {
+      addPointer(g, "move", function (e) {
         if (!n.drag) return;
         moved = Math.max(moved, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy));
         var loc = toSVG(svg, e.clientX, e.clientY);
         n.x = loc.x; n.y = loc.y;
         draw(); kick();
       });
-      g.addEventListener("pointerup", function () {
+      addPointer(g, "up", function () {
         n.drag = false;
         if (moved < 5) select(n.id, true);
         else if (opts.onDragEnd) opts.onDragEnd(n.id);
         kick();
       });
-      g.addEventListener("pointercancel", function () { n.drag = false; kick(); });
+      addPointer(g, "cancel", function () { n.drag = false; kick(); });
     }
     function focusNode() {
       var id = state.highlightId || state.selected;
@@ -1341,4 +1379,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline };
-export const version = "0.10.0";
+export const version = "0.10.1";
