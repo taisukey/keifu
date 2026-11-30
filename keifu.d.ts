@@ -81,6 +81,7 @@ export interface KeifuOptions {
     shared: string; superseded: string; play: string; pause: string;
     search: string; counts: string;
     layoutForce: string; layoutHierarchy: string; layoutTimeline: string;
+    depth: string; depthAll: string;
   }>;
   colors?: Record<string, string>;
   nodeStyle?: Record<string, KeifuNodeStyle>;

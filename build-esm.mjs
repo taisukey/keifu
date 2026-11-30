@@ -41,4 +41,10 @@ const pkg2 = pkg.replace(/"version":"[\d.]+"/, '"version":"' + version + '"');
 if (pkg2 === pkg && !pkg.includes('"version":"' + version + '"')) throw new Error("package.json version not found");
 writeFileSync(pkgPath, pkg2);
 copyFileSync(dir + "/keifu.js", dir + "/docs/keifu.js");
-console.log("package.json and docs/keifu.js synced to " + version);
+
+const a11yPath = dir + "/ACCESSIBILITY.md";
+const a11y = readFileSync(a11yPath, "utf8");
+const a11y2 = a11y.replace(/describes keifu [\d.]+/, "describes keifu " + version);
+if (a11y2 === a11y && !a11y.includes("describes keifu " + version)) throw new Error("ACCESSIBILITY.md version line not found");
+writeFileSync(a11yPath, a11y2);
+console.log("package.json, docs/keifu.js and ACCESSIBILITY.md synced to " + version);

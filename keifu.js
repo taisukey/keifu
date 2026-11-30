@@ -79,7 +79,8 @@
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
     search: "Search", counts: "{n} nodes · {e} edges · {d} days",
-    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time"
+    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time",
+    depth: "Depth", depthAll: "All"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
 
@@ -127,6 +128,7 @@
       ".kf-bar input[type=search]{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;min-width:110px}",
       ".kf-search-n{font-size:11px;color:var(--kf-muted,#777);min-width:14px}",
       ".kf-counts{font-size:11px;color:var(--kf-muted,#777);margin-left:6px}",
+      ".kf-bar select{font:inherit;padding:4px 6px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit}",
       ".kf .kf-thumb{width:60px;height:60px;display:block;margin:0 auto 6px}",
       ".kf-card.hit{border-color:var(--kf-accent,#2563eb);box-shadow:0 0 0 1px var(--kf-accent,#2563eb)}",
       ".kf-card.sel{border-color:var(--kf-accent,#2563eb);box-shadow:0 0 0 2px var(--kf-accent,#2563eb)}",
@@ -155,10 +157,11 @@
       vb: { x: 0, y: 0, w: W },
       filterFn: null, collapsed: Object.create(null), highlightId: null,
       layout: opts.layout || "force", alpha: 1, tone: opts.tone || "std",
-      themeColors: null, searchQ: "", morphLayout: null, morphRaf: null, scrollSel: false
+      themeColors: null, searchQ: "", morphLayout: null, morphRaf: null, scrollSel: false, depthMax: 0
     };
     var N = [], E = [], byId = Object.create(null), days = [];
     var colorCache = Object.create(null);
+    var depthMap = Object.create(null);
     var svgEl = null;
     var zoomInBtn = null, zoomOutBtn = null;
 
@@ -228,6 +231,9 @@
           if (!hid[e.to]) { hid[e.to] = 1; q.push(e.to); }
         });
       }
+      if (state.depthMax > 0) {
+        N.forEach(function (n) { if ((depthMap[n.id] || 0) > state.depthMax) hid[n.id] = 1; });
+      }
       return hid;
     }
     var _hid = {};
@@ -271,6 +277,16 @@
       if (state.selected && !byId[state.selected]) state.selected = null;
       if (state.highlightId && !byId[state.highlightId]) state.highlightId = null;
       Object.keys(state.collapsed).forEach(function (k) { if (!byId[k]) delete state.collapsed[k]; });
+      depthMap = Object.create(null);
+      var dq = [];
+      N.forEach(function (n) { if (!parentsOf(n.id).length) { depthMap[n.id] = 0; dq.push(n.id); } });
+      while (dq.length) {
+        var cur2 = dq.shift();
+        childrenOf(cur2).forEach(function (e) {
+          if (depthMap[e.to] === undefined) { depthMap[e.to] = depthMap[cur2] + 1; dq.push(e.to); }
+        });
+      }
+      N.forEach(function (n) { if (depthMap[n.id] === undefined) depthMap[n.id] = 0; });
       refreshVis();
       refreshCounts();
     }
@@ -305,14 +321,33 @@
     var countsEl = document.createElement("span");
     countsEl.className = "kf-counts";
     bar.appendChild(countsEl);
+    var depthSel = document.createElement("select");
+    depthSel.className = "kf-depth";
+    depthSel.setAttribute("aria-label", S.depth);
+    [[0, S.depth + ": " + S.depthAll], [1, S.depth + ": 1"], [2, S.depth + ": 2"],
+     [3, S.depth + ": 3"], [4, S.depth + ": 4"], [5, S.depth + ": 5"]].forEach(function (pair) {
+      var o = document.createElement("option");
+      o.value = pair[0]; o.textContent = pair[1];
+      depthSel.appendChild(o);
+    });
+    depthSel.addEventListener("change", function () {
+      state.depthMax = Number(depthSel.value);
+      renderBody();
+    });
+    bar.appendChild(depthSel);
     function refreshCounts() {
       if (!countsEl) return;
       countsEl.textContent = S.counts.replace("{n}", N.length).replace("{e}", E.length).replace("{d}", days.length);
     }
+    function hitNode(n, q) {
+      return n.label.toLowerCase().indexOf(q) >= 0 ||
+        String(n.id).toLowerCase().indexOf(q) >= 0 ||
+        (n.group != null && String(n.group).toLowerCase().indexOf(q) >= 0);
+    }
     function searchMatches() {
       var q = state.searchQ;
       if (!q) return [];
-      return N.filter(function (n) { return visNode(n) && n.label.toLowerCase().indexOf(q) >= 0; });
+      return N.filter(function (n) { return visNode(n) && hitNode(n, q); });
     }
     function applySearch() {
       searchCount.textContent = state.searchQ ? String(searchMatches().length) : "";
@@ -850,7 +885,7 @@
             return (e.from === sel.id && e.to === o.n.id) || (e.to === sel.id && e.from === o.n.id);
           });
         }
-        if (q && o.n.label.toLowerCase().indexOf(q) < 0) dim = true;
+        if (q && !hitNode(o.n, q)) dim = true;
         o.el.classList.toggle("dim", dim);
       });
       edgeEls.forEach(function (e) {
@@ -872,7 +907,7 @@
         groups[gname].forEach(function (n) {
           var b = document.createElement("button");
           b.type = "button";
-          b.className = "kf-card" + (state.searchQ && n.label.toLowerCase().indexOf(state.searchQ) >= 0 ? " hit" : "") + (n.id === state.selected ? " sel" : "");
+          b.className = "kf-card" + (state.searchQ && hitNode(n, state.searchQ) ? " hit" : "") + (n.id === state.selected ? " sel" : "");
           b.setAttribute("data-kf-id", n.id);
           b.innerHTML = "<b>" + esc(n.label) + "</b><span>" + esc(n.kind || "") +
             (n.meta && n.meta.role ? " — " + esc(n.meta.role) : "") +
@@ -1684,5 +1719,5 @@
     return out.join("\n") + "\n";
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.13.0" };
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.14.0" };
 })(typeof window !== "undefined" ? window : this);

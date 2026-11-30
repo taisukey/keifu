@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.13.0. If you find a gap
+nobody has to guess. This document describes keifu 0.14.0 If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -36,12 +36,16 @@ that is not listed here, please open an issue.
   auto-advancing.
 - **The selection survives switching.** It stays marked in Cards and Tree (and centred in the graph after a layout switch), so changing views never silently loses your place.
 - **Search is a plain text field.** The toolbar's search field dims
-  non-matching nodes (and outlines matching cards), announces the
+  non-matching nodes (and outlines matching cards; it matches labels,
+  ids and group names), announces the
   visible match count through a polite live region, focuses the first
   match on Enter and clears on Escape.
 
 ## Known gaps
 
+- **The Depth selector is a native select.** Capping the generations
+  shown (All, or 1–5 from the roots) is a plain `<select>` in the
+  toolbar, operable by keyboard and announced like any form control.
 - **Screen-reader support is best-effort.** Labels and controls are exposed
   as text, but the graph's spatial relationships are not described in words.
   The cards and tree views carry the same information in linear form and

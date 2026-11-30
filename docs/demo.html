@@ -127,6 +127,18 @@ html[data-mode="system"]{color-scheme:light dark}
 2026-11-28 v0.10.0 timeline text import @v0100</textarea></p>
 <p><button id="bTl">render from timeline text</button> <span class="muted" id="tlMsg"></span></p>
 <div class="box" id="tl"></div>
+<h2>## Driving the timeline from the host (setDay / play / pause)</h2>
+<p class="muted">The timeline is not only the built-in slider's: <b>setDay</b> jumps (snapping to the nearest registered day, <code>null</code> is the latest), and <b>play</b> / <b>pause</b> drive playback from the host. The readout is the mount's <code>onDayChange</code>.</p>
+<p>
+<button id="bDay0">day 0</button>
+<button id="bDay1">day 1</button>
+<button id="bDay2">day 2</button>
+<button id="bDayL">latest</button>
+<button id="bPlay">play</button>
+<button id="bPause">pause</button>
+<span id="dayMsg" class="muted"></span>
+</p>
+<div class="box" id="drive"></div>
 
 <p class="muted">← <a href="./">keifu</a> · <a href="edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://taisukey.github.io/chat-map/">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
@@ -335,18 +347,6 @@ function renderTl() {
 document.getElementById("bTl").onclick = renderTl;
 renderTl();
 </script>
-<h2>## Driving the timeline from the host (setDay / play / pause)</h2>
-<p class="muted">The timeline is not only the built-in slider's: <b>setDay</b> jumps (snapping to the nearest registered day, <code>null</code> is the latest), and <b>play</b> / <b>pause</b> drive playback from the host. The readout is the mount's <code>onDayChange</code>.</p>
-<p>
-<button id="bDay0">day 0</button>
-<button id="bDay1">day 1</button>
-<button id="bDay2">day 2</button>
-<button id="bDayL">latest</button>
-<button id="bPlay">play</button>
-<button id="bPause">pause</button>
-<span id="dayMsg" class="muted"></span>
-</p>
-<div id="drive"></div>
 <script>
 var driveHandle = keifu.mount(document.getElementById("drive"), {
   dates: ["2026-01-05", "2026-02-10", "2026-03-20"],

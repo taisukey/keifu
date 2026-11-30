@@ -4,6 +4,27 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.14.0 — 2026-12-01
+
+- Search widens: the toolbar search now matches node labels, ids and
+  group names (still a case-insensitive substring test), so part
+  numbers and family names find their nodes.
+- A Depth selector in the toolbar caps how many generations are shown
+  (All, or 1–5 down from the roots; nodes in cycles count as roots).
+  New strings `depth` / `depthAll`.
+- Guards move into the repo: `tests/` gains an ES5 grammar suite
+  (keifu.js must parse under an ES5 grammar, with no function
+  declarations inside bare blocks — the construct that once killed it
+  on old Safari) and a jsdom render smoke suite (mount, counts,
+  select, setDay, search, depth, view switching, exports, destroy).
+  CI installs the two test-only tools (acorn, jsdom) with --no-save;
+  the library itself stays zero-dependency.
+- `build-esm.mjs` also stamps the version line in ACCESSIBILITY.md,
+  closing the last hand-synced version string.
+- Documented honestly: a round-trip through the timeline notation
+  regenerates events from node labels (the notation has no place for
+  free-standing event text); README (EN/JA) says so now.
+
 ## 0.13.0 — 2026-12-01
 
 - Links ride every entrance now: Mermaid `click` statements and DOT
