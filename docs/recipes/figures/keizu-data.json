@@ -1,1 +1,313 @@
-{"births":[{"child":"kenta","kind":"birth","label":{"en":"eldest son","ja":"長男"},"parents":["genichiro","fumi"]},{"child":"misaki","kind":"birth","label":{"en":"eldest daughter","ja":"長女"},"parents":["genichiro","fumi"]},{"child":"aoi","kind":"birth","label":{"en":"eldest daughter","ja":"長女"},"parents":["kenta","yuka"]},{"child":"riku","kind":"birth","label":{"en":"eldest son","ja":"長男"},"parents":["kenta","yuka"]},{"child":"sora","kind":"adopted","label":{"en":"adopted child","ja":"養子"},"parents":["misaki"]},{"child":"rin","kind":"birth","label":{"en":"eldest daughter","ja":"長女"},"parents":["daisuke"]}],"comment":"Semantic data behind the keizu recipe figure, extracted from the published figure (2026-12-01) so the drawing is no longer the only record. The keizu layout in the pages is still hand-composed; this file is the input the static renderer will consume next. People overlap people-data.json (ids match). Fictional people.","couples":[{"a":"genichiro","b":"fumi","kind":"marriage"},{"a":"kenta","b":"yuka","kind":"marriage"}],"generations":{"en":["First generation","Second generation","Third generation"],"ja":["第1世代","第2世代","第3世代"]},"persons":[{"gen":0,"id":"osamu","name":{"en":"Osamu Takahashi","ja":"高橋修"},"role":{"en":"swordsmanship instructor","ja":"剣術師範"},"years":"1809–1881"},{"gen":0,"id":"genichiro","name":{"en":"Genichiro Hoshino","ja":"星野源一郎"},"role":{"en":"Founder / head of the house","ja":"初代・家督"},"years":"1842–1910"},{"gen":0,"id":"fumi","name":{"en":"Fumi Hoshino","ja":"星野フミ"},"role":{"en":"wife","ja":"妻"},"years":"1845–1922"},{"gen":1,"id":"kenta","name":{"en":"Kenta Hoshino","ja":"星野健太"},"role":{"en":"Eldest son / second head","ja":"長男・二代"},"years":"1868–1935"},{"gen":1,"id":"yuka","name":{"en":"Yuka Hoshino","ja":"星野由香"},"role":{"en":"wife","ja":"妻"},"years":"1870–1944"},{"gen":1,"id":"misaki","name":{"en":"Misaki Hoshino","ja":"星野美咲"},"role":{"en":"eldest daughter","ja":"長女"},"years":"1871–1940"},{"gen":1,"id":"daisuke","name":{"en":"Daisuke Sato","ja":"佐藤大輔"},"role":{"en":"head of the Sato family","ja":"佐藤家当主"},"years":"1866–1931"},{"gen":2,"id":"rin","name":{"en":"Rin Sato","ja":"佐藤凛"},"role":{"en":"eldest daughter","ja":"長女"},"years":"1897–1979"},{"gen":2,"id":"aoi","name":{"en":"Aoi Hoshino","ja":"星野葵"},"role":{"en":"eldest daughter","ja":"長女"},"years":"1895–1970"},{"gen":2,"id":"riku","name":{"en":"Riku Hoshino","ja":"星野陸"},"role":{"en":"Eldest son / third head","ja":"長男・三代"},"years":"1898–1975"},{"gen":2,"id":"sora","name":{"en":"Sora Hoshino","ja":"星野空"},"role":{"en":"adopted child","ja":"養子"},"years":"1901–1982"}],"relations":[{"a":"osamu","b":"genichiro","kind":"teacher-disciple","label":{"en":"teacher and disciple","ja":"師弟"}},{"a":"kenta","b":"daisuke","kind":"sworn-ally","label":{"en":"sworn ally","ja":"盟友"}},{"a":"aoi","b":"rin","kind":"friendship","label":{"en":"friendship","ja":"友人"}}]}
+{
+ "births": [
+  {
+   "child": "kenta",
+   "kind": "birth",
+   "label": {
+    "en": "eldest son",
+    "ja": "長男"
+   },
+   "parents": [
+    "genichiro",
+    "fumi"
+   ]
+  },
+  {
+   "child": "misaki",
+   "kind": "birth",
+   "label": {
+    "en": "eldest daughter",
+    "ja": "長女"
+   },
+   "parents": [
+    "genichiro",
+    "fumi"
+   ]
+  },
+  {
+   "child": "aoi",
+   "kind": "birth",
+   "label": {
+    "en": "eldest daughter",
+    "ja": "長女"
+   },
+   "parents": [
+    "kenta",
+    "yuka"
+   ]
+  },
+  {
+   "child": "riku",
+   "kind": "birth",
+   "label": {
+    "en": "eldest son",
+    "ja": "長男"
+   },
+   "parents": [
+    "kenta",
+    "yuka"
+   ]
+  },
+  {
+   "child": "sora",
+   "kind": "adopted",
+   "label": {
+    "en": "adopted child",
+    "ja": "養子"
+   },
+   "parents": [
+    "misaki"
+   ]
+  },
+  {
+   "child": "rin",
+   "kind": "birth",
+   "label": {
+    "en": "eldest daughter",
+    "ja": "長女"
+   },
+   "parents": [
+    "daisuke"
+   ]
+  }
+ ],
+ "comment": "Semantic data behind the keizu recipe figure, extracted from the published figure (2026-12-01) and consumed by render-figures.py since the same day: all geometry (marriage double lines, sibling bars, drops, labels) is generated; the box positions are recorded explicitly under layout.x with layout.order naming who sits where (the one hand-composed decision, kept as data — generation 1 sits wider so the teacher-disciple label fits its gap). Two wording fixes against the original extraction: JA generation labels are 初代/二代/三代 and the friendship label is 友誼, as published. People overlap people-data.json (ids match). Fictional people.",
+ "couples": [
+  {
+   "a": "genichiro",
+   "b": "fumi",
+   "kind": "marriage"
+  },
+  {
+   "a": "kenta",
+   "b": "yuka",
+   "kind": "marriage"
+  }
+ ],
+ "generations": {
+  "en": [
+   "First generation",
+   "Second generation",
+   "Third generation"
+  ],
+  "ja": [
+   "初代",
+   "二代",
+   "三代"
+  ]
+ },
+ "persons": [
+  {
+   "gen": 0,
+   "id": "osamu",
+   "name": {
+    "en": "Osamu Takahashi",
+    "ja": "高橋修"
+   },
+   "role": {
+    "en": "swordsmanship instructor",
+    "ja": "剣術師範"
+   },
+   "years": "1809–1881"
+  },
+  {
+   "gen": 0,
+   "id": "genichiro",
+   "name": {
+    "en": "Genichiro Hoshino",
+    "ja": "星野源一郎"
+   },
+   "role": {
+    "en": "Founder / head of the house",
+    "ja": "初代・家督"
+   },
+   "years": "1842–1910"
+  },
+  {
+   "gen": 0,
+   "id": "fumi",
+   "name": {
+    "en": "Fumi Hoshino",
+    "ja": "星野フミ"
+   },
+   "role": {
+    "en": "wife",
+    "ja": "妻"
+   },
+   "years": "1845–1922"
+  },
+  {
+   "gen": 1,
+   "id": "kenta",
+   "name": {
+    "en": "Kenta Hoshino",
+    "ja": "星野健太"
+   },
+   "role": {
+    "en": "Eldest son / second head",
+    "ja": "長男・二代"
+   },
+   "years": "1868–1935"
+  },
+  {
+   "gen": 1,
+   "id": "yuka",
+   "name": {
+    "en": "Yuka Hoshino",
+    "ja": "星野由香"
+   },
+   "role": {
+    "en": "wife",
+    "ja": "妻"
+   },
+   "years": "1870–1944"
+  },
+  {
+   "gen": 1,
+   "id": "misaki",
+   "name": {
+    "en": "Misaki Hoshino",
+    "ja": "星野美咲"
+   },
+   "role": {
+    "en": "eldest daughter",
+    "ja": "長女"
+   },
+   "years": "1871–1940"
+  },
+  {
+   "gen": 1,
+   "id": "daisuke",
+   "name": {
+    "en": "Daisuke Sato",
+    "ja": "佐藤大輔"
+   },
+   "role": {
+    "en": "head of the Sato family",
+    "ja": "佐藤家当主"
+   },
+   "years": "1866–1931"
+  },
+  {
+   "gen": 2,
+   "id": "rin",
+   "name": {
+    "en": "Rin Sato",
+    "ja": "佐藤凛"
+   },
+   "role": {
+    "en": "eldest daughter",
+    "ja": "長女"
+   },
+   "years": "1897–1979"
+  },
+  {
+   "gen": 2,
+   "id": "aoi",
+   "name": {
+    "en": "Aoi Hoshino",
+    "ja": "星野葵"
+   },
+   "role": {
+    "en": "eldest daughter",
+    "ja": "長女"
+   },
+   "years": "1895–1970"
+  },
+  {
+   "gen": 2,
+   "id": "riku",
+   "name": {
+    "en": "Riku Hoshino",
+    "ja": "星野陸"
+   },
+   "role": {
+    "en": "Eldest son / third head",
+    "ja": "長男・三代"
+   },
+   "years": "1898–1975"
+  },
+  {
+   "gen": 2,
+   "id": "sora",
+   "name": {
+    "en": "Sora Hoshino",
+    "ja": "星野空"
+   },
+   "role": {
+    "en": "adopted child",
+    "ja": "養子"
+   },
+   "years": "1901–1982"
+  }
+ ],
+ "relations": [
+  {
+   "a": "osamu",
+   "b": "genichiro",
+   "kind": "teacher-disciple",
+   "label": {
+    "en": "teacher and disciple",
+    "ja": "師弟"
+   }
+  },
+  {
+   "a": "kenta",
+   "b": "daisuke",
+   "kind": "sworn-ally",
+   "label": {
+    "en": "sworn ally",
+    "ja": "盟友"
+   }
+  },
+  {
+   "a": "aoi",
+   "b": "rin",
+   "kind": "friendship",
+   "label": {
+    "en": "friendship",
+    "ja": "友誼"
+   }
+  }
+ ],
+ "layout": {
+  "order": [
+   [
+    "osamu",
+    "genichiro",
+    "fumi"
+   ],
+   [
+    "daisuke",
+    "kenta",
+    "yuka",
+    "misaki"
+   ],
+   [
+    "rin",
+    "aoi",
+    "riku",
+    "sora"
+   ]
+  ],
+  "x": [
+   [
+    70,
+    322,
+    484
+   ],
+   [
+    70,
+    238,
+    400,
+    568
+   ],
+   [
+    70,
+    236,
+    402,
+    568
+   ]
+  ]
+ }
+}

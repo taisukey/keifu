@@ -31,6 +31,21 @@ npm install @taisukey/keifu
 
 Or copy `keifu.js` into your project and load it with a script tag — there is nothing else to install, and no build step.
 
+Or skip the download entirely and load it from a CDN:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js"></script>
+<div id="app"></div>
+<script>
+  keifu.mount(document.getElementById("app"), {
+    nodes: [{ id: "a", label: "Parent" }, { id: "b", label: "Child" }],
+    edges: [{ from: "a", to: "b", type: "derive" }]
+  });
+</script>
+```
+
+That is a complete page: one script tag, one mount call.
+
 ## Use
 
 ```js
