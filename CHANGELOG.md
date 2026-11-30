@@ -4,6 +4,18 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.10.2 — 2026-11-30
+
+- Legacy touch scroll yield (found on the same iPad 3): with the 0.10.1
+  input bridge, a touch starting on the graph's background was claimed
+  by the graph, so the host page could no longer be scrolled from the
+  graph area. A background touch is now a pan *candidate* until its
+  direction is clear: a vertical-dominant move yields the gesture to
+  the page (the page scrolls), a horizontal-dominant move claims it as
+  a pan, and a touch on a node claims its gesture from the start so
+  dragging still wins over scrolling. No change where Pointer Events
+  exist.
+
 ## 0.10.1 — 2026-11-30
 
 - Bug fix (found on an iPad 3, iOS 9 Safari): the whole file failed to

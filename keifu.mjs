@@ -64,7 +64,9 @@
           t = e.changedTouches[i];
           fn(synthEvent(e, t.identifier + 2, t.clientX, t.clientY));
         }
-        if (type === "down" || type === "move") e.preventDefault();
+        // No blanket preventDefault here: the handlers decide per
+        // gesture, so a vertical swipe on the graph's background can
+        // still scroll the host page (see attachViewport).
       }, { passive: false });
     } else {
       var mouseType = { down: "mousedown", move: "mousemove", up: "mouseup", cancel: "mouseup", enter: "mouseover", leave: "mouseout" }[type];
@@ -375,20 +377,42 @@
         applyView();
       }, { passive: false });
       var pan = null, pointers = Object.create(null), pinchD = 0;
+      // Legacy touch only: a background touch starts as a pan
+      // *candidate*. Until its direction is clear the page may still
+      // scroll; a vertical-dominant move yields the gesture to the
+      // page, a horizontal-dominant one claims it as a pan. (Native
+      // Pointer Events need none of this: touch-action:none in the
+      // stylesheet already gives the graph the gesture.)
+      var panCand = null, yielded = Object.create(null);
       addPointer(svg, "down", function (e) {
         pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
         if (Object.keys(pointers).length === 2) {
           var ps = Object.values(pointers);
           pinchD = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
-          pan = null;
+          pan = null; panCand = null;
         } else if (e.target === svg) {
-          pan = { x: e.clientX, y: e.clientY, vb: Object.assign({}, state.vb) };
+          if (LEGACY_TOUCH) panCand = { id: e.pointerId, x: e.clientX, y: e.clientY, vb: Object.assign({}, state.vb) };
+          else pan = { x: e.clientX, y: e.clientY, vb: Object.assign({}, state.vb) };
         }
       });
       addPointer(svg, "move", function (e) {
+        if (yielded[e.pointerId]) return;
         if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (panCand && e.pointerId === panCand.id) {
+          var cdx = e.clientX - panCand.x, cdy = e.clientY - panCand.y;
+          if (Math.abs(cdx) < 8 && Math.abs(cdy) < 8) return;
+          if (Math.abs(cdy) > Math.abs(cdx)) {
+            yielded[e.pointerId] = 1;
+            delete pointers[e.pointerId];
+            panCand = null;
+            return;
+          }
+          pan = { x: panCand.x, y: panCand.y, vb: panCand.vb };
+          panCand = null;
+        }
         var ids = Object.keys(pointers);
         if (ids.length === 2 && pinchD > 0) {
+          if (!HAS_POINTER) e.preventDefault();
           var ps2 = Object.values(pointers);
           var d = Math.hypot(ps2[0].x - ps2[1].x, ps2[0].y - ps2[1].y);
           var c = toSVG(svg, (ps2[0].x + ps2[1].x) / 2, (ps2[0].y + ps2[1].y) / 2);
@@ -402,13 +426,14 @@
           return;
         }
         if (!pan) return;
+        if (!HAS_POINTER) e.preventDefault();
         var rect = svg.getBoundingClientRect();
         var scale = state.vb.w / rect.width;
         state.vb.x = pan.vb.x - (e.clientX - pan.x) * scale;
         state.vb.y = pan.vb.y - (e.clientY - pan.y) * scale;
         applyView();
       });
-      function endPointer(e) { delete pointers[e.pointerId]; if (!Object.keys(pointers).length) { pan = null; pinchD = 0; } }
+      function endPointer(e) { delete pointers[e.pointerId]; delete yielded[e.pointerId]; if (panCand && panCand.id === e.pointerId) panCand = null; if (!Object.keys(pointers).length) { pan = null; pinchD = 0; } }
       addPointer(svg, "up", endPointer);
       addPointer(svg, "cancel", endPointer);
     }
@@ -664,6 +689,7 @@
       var moved = 0, sx = 0, sy = 0;
       addPointer(g, "down", function (e) {
         e.stopPropagation();
+        if (!HAS_POINTER) e.preventDefault(); // a node claims its gesture: drag wins over page scroll
         state.alpha = Math.max(state.alpha, 0.6);
         n.drag = true; moved = 0; sx = e.clientX; sy = e.clientY;
         if (g.setPointerCapture) try { g.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1379,4 +1405,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline };
-export const version = "0.10.1";
+export const version = "0.10.2";
