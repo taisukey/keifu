@@ -69,8 +69,10 @@ html[data-mode="system"]{color-scheme:light dark}
 <div class="box" id="view"></div>
 <h2>## 持ち帰る</h2>
 <p>
-<button class="btn" type="button" id="shareBtn">共有リンク</button><button class="btn" type="button" id="embedBtn">埋め込みコード</button><button class="btn" type="button" id="copyOut">コピー</button>
+<button class="btn" type="button" id="shareBtn">共有リンク</button><button class="btn" type="button" id="embedBtn">埋め込みコード</button><button class="btn" type="button" id="codepenBtn">CodePen で開く</button><button class="btn" type="button" id="copyOut">コピー</button>
 </p>
+<p class="muted">上のグラフをデータとして見ると — keifu が必要とするのは、この JSON だけです:</p>
+<pre id="dataOut"></pre>
 <pre id="out"></pre>
 <p class="muted" id="outMsg"></p>
 <footer>keifu プレイグラウンド · <a href="index.ja.html">keifu</a> · <a href="demo.ja.html">ライブデモ</a> · <a href="edit.ja.html">エディタ</a> · <a href="guide.ja.html">ガイド</a> · <a href="https://github.com/taisukey/keifu">GitHub</a>
@@ -174,6 +176,7 @@ function render() {
     return;
   }
   current = data;
+  document.getElementById("dataOut").textContent = JSON.stringify(data, null, 2);
   if (handle) handle.destroy();
   handle = keifu.mount(document.getElementById("view"), data, {});
   msgEl.textContent = NAMES[kind] + "として読み取りました: " + data.nodes.length + " 個のノード、" + data.edges.length + " 本のエッジ。下のグラフはライブです — ドラッグ、ズーム、表示の切り替えができます。";
@@ -245,6 +248,31 @@ document.getElementById("copyOut").onclick = function () {
   var t = outEl.textContent;
   if (!t) { outMsg.textContent = "まだコピーするものがありません — 先に埋め込みコードを押してください。"; return; }
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { outMsg.textContent = "コピーしました。"; }, function () { outMsg.textContent = "コピーできませんでした — 上のテキストを選択して手動でコピーしてください。"; });
+};
+
+document.getElementById("codepenBtn").onclick = function () {
+  if (!current) { outMsg.textContent = "まだ開けるものがありません — テキストを解析できません。"; return; }
+  var pen = {
+    title: "keifu — lineage graph",
+    html: '<div id="app"></div>',
+    js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + ');',
+    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js",
+    editors: "001",
+    layout: "left"
+  };
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = "https://codepen.io/pen/define";
+  form.target = "_blank";
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+  input.value = JSON.stringify(pen);
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+  outMsg.textContent = "CodePen を現在のグラフで開きます — アカウント不要。Pen は自分のセッションに作られます。";
 };
 
 var startText = null;

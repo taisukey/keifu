@@ -46,6 +46,8 @@ Or skip the download entirely and load it from a CDN:
 
 That is a complete page: one script tag, one mount call.
 
+No download at all: open the [Playground](https://taisukey.github.io/keifu/playground.html), shape your data, and press **open in CodePen** — the pen is created in your own session with the CDN build loaded, no account needed.
+
 ## Use
 
 ```js

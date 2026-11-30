@@ -69,8 +69,10 @@ html[data-mode="system"]{color-scheme:light dark}
 <div class="box" id="view"></div>
 <h2>## Take it away</h2>
 <p>
-<button class="btn" type="button" id="shareBtn">share link</button><button class="btn" type="button" id="embedBtn">embed code</button><button class="btn" type="button" id="copyOut">copy</button>
+<button class="btn" type="button" id="shareBtn">share link</button><button class="btn" type="button" id="embedBtn">embed code</button><button class="btn" type="button" id="codepenBtn">open in CodePen</button><button class="btn" type="button" id="copyOut">copy</button>
 </p>
+<p class="muted">The graph above, as data — this JSON is all keifu needs:</p>
+<pre id="dataOut"></pre>
 <pre id="out"></pre>
 <p class="muted" id="outMsg"></p>
 <footer>keifu playground · <a href="./">keifu</a> · <a href="demo.html">live demo</a> · <a href="edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://github.com/taisukey/keifu">GitHub</a>
@@ -174,6 +176,7 @@ function render() {
     return;
   }
   current = data;
+  document.getElementById("dataOut").textContent = JSON.stringify(data, null, 2);
   if (handle) handle.destroy();
   handle = keifu.mount(document.getElementById("view"), data, {});
   msgEl.textContent = "read as " + NAMES[kind] + ": " + data.nodes.length + " nodes, " + data.edges.length + " edges. The graph below is live \u2014 drag, zoom, switch views.";
@@ -245,6 +248,31 @@ document.getElementById("copyOut").onclick = function () {
   var t = outEl.textContent;
   if (!t) { outMsg.textContent = "nothing to copy yet \u2014 press embed code first."; return; }
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { outMsg.textContent = "copied."; }, function () { outMsg.textContent = "copy failed \u2014 select the text above and copy it by hand."; });
+};
+
+document.getElementById("codepenBtn").onclick = function () {
+  if (!current) { outMsg.textContent = "nothing to open yet — the text did not parse."; return; }
+  var pen = {
+    title: "keifu — lineage graph",
+    html: '<div id="app"></div>',
+    js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + ');',
+    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js",
+    editors: "001",
+    layout: "left"
+  };
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = "https://codepen.io/pen/define";
+  form.target = "_blank";
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+  input.value = JSON.stringify(pen);
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+  outMsg.textContent = "opening CodePen with the current graph — no account needed; the pen is created in your own session.";
 };
 
 var startText = null;
