@@ -76,6 +76,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var DEFAULT_STRINGS = {
     graph: "Graph", cards: "Cards", tree: "Tree", fit: "Fit",
+    zoomIn: "Zoom in", zoomOut: "Zoom out",
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚"
   };
@@ -92,6 +93,10 @@
       ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#2563eb);color:var(--kf-on-accent,#fff);border-color:transparent}",
       ".kf svg{display:block;width:100%;height:auto;touch-action:none}",
+      ".kf-stage{position:relative}",
+      ".kf-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:4px}",
+      ".kf-zoom button{font:inherit;width:28px;height:28px;line-height:1;padding:0;border:1px solid var(--kf-border,#8886);border-radius:6px;background:var(--kf-bg,#fff);color:inherit;cursor:pointer}",
+      ".kf-zoom button:disabled{opacity:.35;cursor:default}",
       ".kf-edge{stroke:var(--kf-edge,#999);stroke-width:1.2}",
       ".kf-edge.derive{stroke-dasharray:5 4}",
       ".kf-node{cursor:pointer}",
@@ -147,6 +152,7 @@
     var N = [], E = [], byId = Object.create(null), days = [];
     var colorCache = Object.create(null);
     var svgEl = null;
+    var zoomInBtn = null, zoomOutBtn = null;
 
     var GRAY_RAMP = ["#bbbbbb", "#999999", "#777777", "#555555", "#cccccc", "#888888"];
     function own(obj, key) {
@@ -355,6 +361,20 @@
       if (!svgEl) return;
       var h = state.vb.w * H / W;
       svgEl.setAttribute("viewBox", state.vb.x + " " + state.vb.y + " " + state.vb.w + " " + h);
+      if (zoomInBtn) {
+        zoomInBtn.disabled = state.vb.w <= W / 8 + 0.01;
+        zoomOutBtn.disabled = state.vb.w >= W * 2.5 - 0.01;
+      }
+    }
+    function zoomStep(f) {
+      var h = state.vb.w * H / W;
+      var cx = state.vb.x + state.vb.w / 2, cy = state.vb.y + h / 2;
+      var nw = Math.min(W * 2.5, Math.max(W / 8, state.vb.w * f));
+      var s = nw / state.vb.w;
+      state.vb.x = cx - (cx - state.vb.x) * s;
+      state.vb.y = cy - (cy - state.vb.y) * s;
+      state.vb.w = nw;
+      applyView();
     }
     function fit() {
       state.vb = { x: 0, y: 0, w: W };
@@ -541,7 +561,22 @@
         addPointer(g, "enter", function () { if (opts.onHover) opts.onHover(n.id); });
         addPointer(g, "leave", function () { if (opts.onHover) opts.onHover(null); });
       });
-      body.appendChild(svg);
+      var stage = document.createElement("div");
+      stage.className = "kf-stage";
+      stage.appendChild(svg);
+      var zoomBox = document.createElement("div");
+      zoomBox.className = "kf-zoom";
+      zoomInBtn = document.createElement("button");
+      zoomInBtn.type = "button"; zoomInBtn.textContent = "+";
+      zoomInBtn.setAttribute("aria-label", S.zoomIn);
+      zoomInBtn.addEventListener("click", function () { zoomStep(0.8); });
+      zoomOutBtn = document.createElement("button");
+      zoomOutBtn.type = "button"; zoomOutBtn.textContent = "−";
+      zoomOutBtn.setAttribute("aria-label", S.zoomOut);
+      zoomOutBtn.addEventListener("click", function () { zoomStep(1.25); });
+      zoomBox.appendChild(zoomInBtn); zoomBox.appendChild(zoomOutBtn);
+      stage.appendChild(zoomBox);
+      body.appendChild(stage);
       attachViewport(svg);
       applyView();
       applyDim();
@@ -1405,4 +1440,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline };
-export const version = "0.10.2";
+export const version = "0.11.0";

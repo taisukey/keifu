@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.10.2. If you find a gap
+nobody has to guess. This document describes keifu 0.11.0. If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -40,8 +40,12 @@ that is not listed here, please open an issue.
   as text, but the graph's spatial relationships are not described in words.
   The cards and tree views carry the same information in linear form and
   are the recommended reading path.
-- **Zoom and pan are pointer-first.** Keyboard users can move the selection
-  and focus a node, but there is no keyboard zoom control. Where Pointer
+- **Zoom has buttons; pan is pointer-first.** The graph view carries +
+  and − buttons (labelled "Zoom in" / "Zoom out") at its lower-right
+  corner; they are ordinary buttons, so keyboard and switch users can
+  zoom without a wheel or a pinch, and a button greys out at its limit.
+  Panning still needs a pointer. Keyboard users can move the selection
+  and focus a node. Where Pointer
   Events are unavailable (Safari before iOS 13, for example), touch and
   mouse input are bridged automatically, so dragging, tapping and pinching
   keep working there. On those touch devices a vertical swipe starting on

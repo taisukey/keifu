@@ -4,6 +4,17 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.11.0 — 2026-11-30
+
+- Zoom buttons in the graph view: a + / − pair at the lower-right corner
+  of the graph, styled by the theme variables like the rest of the
+  chrome. Each press zooms around the centre of the current view in a
+  ×0.8 / ×1.25 step, clamped to the same limits as the wheel and pinch
+  (1/8 to 2.5 times the full width), and a button disables itself at
+  its limit. The buttons are plain HTML buttons with "Zoom in" /
+  "Zoom out" labels, so zooming no longer requires a wheel, a pinch,
+  or any other pointer gesture.
+
 ## 0.10.2 — 2026-11-30
 
 - Legacy touch scroll yield (found on the same iPad 3): with the 0.10.1
