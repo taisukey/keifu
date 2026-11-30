@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.12.0. If you find a gap
+nobody has to guess. This document describes keifu 0.13.0. If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -34,6 +34,7 @@ that is not listed here, please open an issue.
   switches apply instantly instead of morphing, and the
   timeline's play button jumps straight to the last day instead of
   auto-advancing.
+- **The selection survives switching.** It stays marked in Cards and Tree (and centred in the graph after a layout switch), so changing views never silently loses your place.
 - **Search is a plain text field.** The toolbar's search field dims
   non-matching nodes (and outlines matching cards), announces the
   visible match count through a polite live region, focuses the first

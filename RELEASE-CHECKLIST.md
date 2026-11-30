@@ -20,6 +20,7 @@ keifu 自身がこの手順で公開された（GitHub → Pages → npm）。�
 ## 2. 検証（自分の目と機械の両方）
 
 - [ ] 構文チェック（`node --check` 等）
+- [ ] repo 内テスト（`node tests/run.js`）と CI の緑
 - [ ] 実ブラウザで実クリック検証し、JS エラー 0 を確認
 - [ ] 規模が要る部品はベンチで実測（自己申告の「速い」は書かない）
 - [ ] Copilot CLI の第二の目レビュー → 指摘を1件ずつ裁定 → 修正 → 再検証
@@ -42,6 +43,8 @@ keifu 自身がこの手順で公開された（GitHub → Pages → npm）。�
       以後の publish は GitHub 側でワークフローを手動実行するだけ。
       トークンを置かず、有効期限もない（2026-11-30 に keifu で配線）。
       登録が済むまでの予備路は、手元の publish スクリプト（whoami の門番つき）
+- [ ] 版数は1箇所だけ：keifu.js の版を上げ、`node build-esm.mjs` で
+      mjs／package.json／docs 写しへ伝播させる（手で揃えない）
 - [ ] GitHub Release：バージョンの Release を作り、npm へ上げたのと同じ
       .tgz を添付する（クリックで落とせる第4の置き場）。GitHub Packages
       には出さない——公開パッケージでもインストールに認証が要り、

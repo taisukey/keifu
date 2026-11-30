@@ -78,7 +78,8 @@
     zoomIn: "Zoom in", zoomOut: "Zoom out",
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
-    search: "Search"
+    search: "Search", counts: "{n} nodes · {e} edges · {d} days",
+    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
 
@@ -125,8 +126,11 @@
       ".kf input[type=range]{flex:1;min-width:120px}",
       ".kf-bar input[type=search]{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;min-width:110px}",
       ".kf-search-n{font-size:11px;color:var(--kf-muted,#777);min-width:14px}",
+      ".kf-counts{font-size:11px;color:var(--kf-muted,#777);margin-left:6px}",
       ".kf .kf-thumb{width:60px;height:60px;display:block;margin:0 auto 6px}",
       ".kf-card.hit{border-color:var(--kf-accent,#2563eb);box-shadow:0 0 0 1px var(--kf-accent,#2563eb)}",
+      ".kf-card.sel{border-color:var(--kf-accent,#2563eb);box-shadow:0 0 0 2px var(--kf-accent,#2563eb)}",
+      ".kf-trow.sel{background:rgba(127,127,127,.16);font-weight:600}",
       ".kf[data-tone='dark']{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf-border:#5558;--kf-edge:#8a8a8a;--kf-accent:#6ea8fe;--kf-on-accent:#06121f}",
       ".kf[data-tone='mono']{--kf-muted:#8a8a8a;--kf-accent:#d9b400}"
     ].join("\n");
@@ -151,7 +155,7 @@
       vb: { x: 0, y: 0, w: W },
       filterFn: null, collapsed: Object.create(null), highlightId: null,
       layout: opts.layout || "force", alpha: 1, tone: opts.tone || "std",
-      themeColors: null, searchQ: "", morphLayout: null, morphRaf: null
+      themeColors: null, searchQ: "", morphLayout: null, morphRaf: null, scrollSel: false
     };
     var N = [], E = [], byId = Object.create(null), days = [];
     var colorCache = Object.create(null);
@@ -268,6 +272,7 @@
       if (state.highlightId && !byId[state.highlightId]) state.highlightId = null;
       Object.keys(state.collapsed).forEach(function (k) { if (!byId[k]) delete state.collapsed[k]; });
       refreshVis();
+      refreshCounts();
     }
 
     var bar = document.createElement("div"); bar.className = "kf-bar"; root.appendChild(bar);
@@ -297,6 +302,13 @@
     searchCount.className = "kf-search-n";
     searchCount.setAttribute("aria-live", "polite");
     bar.appendChild(searchInput); bar.appendChild(searchCount);
+    var countsEl = document.createElement("span");
+    countsEl.className = "kf-counts";
+    bar.appendChild(countsEl);
+    function refreshCounts() {
+      if (!countsEl) return;
+      countsEl.textContent = S.counts.replace("{n}", N.length).replace("{e}", E.length).replace("{d}", days.length);
+    }
     function searchMatches() {
       var q = state.searchQ;
       if (!q) return [];
@@ -385,6 +397,7 @@
     function setView(v) {
       var changed = state.view !== v;
       state.view = v;
+      if (changed) state.scrollSel = true;
       Object.keys(viewBtns).forEach(function (k) { viewBtns[k].setAttribute("aria-pressed", k === v ? "true" : "false"); });
       renderBody();
       if (changed && opts.onViewChange) opts.onViewChange(v);
@@ -623,8 +636,10 @@
           vis.forEach(function (n) { prev[n.id] = { x: n.x, y: n.y }; });
         }
         computeLayout(vis);
+        var layChanged = state.morphLayout !== state.layout;
         state.morphLayout = state.layout;
-        if (prev) startMorph(vis, prev); else draw();
+        if (prev) startMorph(vis, prev);
+        else { draw(); if (layChanged && state.selected) centreOn(state.selected); }
       }
     }
     function startMorph(vis, prev) {
@@ -653,7 +668,7 @@
         });
         draw();
         if (t < 1) state.morphRaf = requestAnimationFrame(frame);
-        else state.morphRaf = null;
+        else { state.morphRaf = null; if (state.selected) centreOn(state.selected); }
       }
       state.morphRaf = requestAnimationFrame(frame);
     }
@@ -857,7 +872,8 @@
         groups[gname].forEach(function (n) {
           var b = document.createElement("button");
           b.type = "button";
-          b.className = "kf-card" + (state.searchQ && n.label.toLowerCase().indexOf(state.searchQ) >= 0 ? " hit" : "");
+          b.className = "kf-card" + (state.searchQ && n.label.toLowerCase().indexOf(state.searchQ) >= 0 ? " hit" : "") + (n.id === state.selected ? " sel" : "");
+          b.setAttribute("data-kf-id", n.id);
           b.innerHTML = "<b>" + esc(n.label) + "</b><span>" + esc(n.kind || "") +
             (n.meta && n.meta.role ? " — " + esc(n.meta.role) : "") +
             (n.superseded ? " · " + esc(S.superseded) : "") + "</span>";
@@ -880,6 +896,7 @@
         });
       });
       body.appendChild(wrap);
+      if (state.scrollSel) { state.scrollSel = false; scrollSelIntoView(); }
     }
 
     function renderTree() {
@@ -890,10 +907,11 @@
       var roots = N.filter(function (n) { return visNode(n) && !hasParent[n.id]; });
       roots.forEach(function (r) { wrap.appendChild(treeRow(r, [])); });
       body.appendChild(wrap);
+      if (state.scrollSel) { state.scrollSel = false; scrollSelIntoView(); }
     }
     function treeRow(n, path) {
       var box = document.createElement("div");
-      var row = document.createElement("div"); row.className = "kf-trow";
+      var row = document.createElement("div"); row.className = "kf-trow" + (n.id === state.selected ? " sel" : "");
       var allKids = childrenOf(n.id).map(function (e) { return byId[e.to]; }).filter(function (k) { return !!k; });
       var kids = allKids.filter(function (k) { return visNode(k); });
       var shared = parentsOf(n.id).length > 1;
@@ -975,6 +993,9 @@
     function select(id, fire) {
       state.selected = id;
       renderDetail(); applyDim();
+      var els = body.querySelectorAll("[data-kf-id]");
+      for (var i = 0; i < els.length; i++)
+        els[i].classList.toggle("sel", els[i].getAttribute("data-kf-id") === id);
       if (fire && opts.onSelect) opts.onSelect(id);
     }
     function renderBody() {
@@ -1005,6 +1026,20 @@
       state.vb.x = n.x - state.vb.w / 2;
       state.vb.y = n.y - h / 2;
       applyView();
+    }
+
+    function centreOn(id) {
+      var n = byId[id]; if (!n || !visNode(n)) return;
+      var h = state.vb.w * H / W;
+      state.vb.x = n.x - state.vb.w / 2;
+      state.vb.y = n.y - h / 2;
+      applyView();
+    }
+    function scrollSelIntoView() {
+      if (!state.selected) return;
+      var els = body.querySelectorAll("[data-kf-id]");
+      for (var i = 0; i < els.length; i++)
+        if (els[i].getAttribute("data-kf-id") === state.selected && els[i].scrollIntoView) { els[i].scrollIntoView({ block: "nearest" }); return; }
     }
 
     if (opts.theme) applyThemeVars(opts.theme);
@@ -1039,6 +1074,8 @@
         stopPlay();
         setDay(target, true);
       },
+      play: function () { if (!state.timer) togglePlay(); },
+      pause: function () { stopPlay(); },
       select: function (id) { select(id, false); },
       focus: function (id) { focusOn(id); },
       highlight: function (id) { state.highlightId = id; applyDim(); },
@@ -1082,6 +1119,7 @@
         function nodeLine(n) {
           var attrs = ["label=" + q(n.label || n.id)];
           if (n.kind === "root") attrs.push('style="bold"');
+          if (n.meta && n.meta.url) attrs.push("URL=" + q(n.meta.url));
           return "  " + q(n.id) + " [" + attrs.join(", ") + "];";
         }
         var out = ["digraph keifu {", "  rankdir=TB;"];
@@ -1110,6 +1148,8 @@
         out.push("}");
         return out.join("\n") + "\n";
       },
+      exportMermaid: function () { return buildMermaid(N, E); },
+      exportTimeline: function () { return buildTimeline(N, (data && data.dates) || null); },
       setTone: function (name) {
         if (["std", "dark", "mono"].indexOf(name) < 0) return;
         state.tone = name;
@@ -1136,8 +1176,10 @@
      A((label)), A>label]; quoted labels; chains (A --> B --> C);
      fan-out / fan-in with & (A --> B & C); edge labels in both forms
      (A -->|x| B and A -- x --> B); dotted links (-.->) become derive
-     edges; subgraphs become node groups. Other statements (classDef,
-     style, click, direction) are skipped, and a text with no flowchart
+     edges; subgraphs become node groups; click statements
+     (click A href "https://…") set the node's meta.url. Other
+     statements (classDef, style, direction) are skipped, and a text
+     with no flowchart
      header returns null. Written from the publicly documented Mermaid
      flowchart syntax; no library source used. */
   function fromMermaid(text) {
@@ -1234,7 +1276,10 @@
         prevList.forEach(function (a) {
           nextList.forEach(function (b) {
             var e = { from: a, to: b };
-            if (label) e.label = label;
+            if (label) {
+              var qm = /^×(\d+)$/.exec(label);
+              if (qm) e.qty = parseInt(qm[1], 10); else e.label = label;
+            }
             if (op.type) e.type = op.type;
             edges.push(e);
           });
@@ -1276,7 +1321,16 @@
           return;
         }
         if (stmt === "end") { groupStack.pop(); return; }
-        if (/^(classDef|class|style|linkStyle|click|direction)\b/.test(stmt)) return;
+        var ck = /^click\s+([A-Za-z0-9_][A-Za-z0-9_-]*)\s+(?:href\s+)?(?:"([^"]*)"|(\S+))/.exec(stmt);
+        if (ck) {
+          var cu = ck[2] != null ? ck[2] : ck[3];
+          /* Only a URL-shaped target becomes meta.url; the callback
+             form (click A call fn()) stays a skipped statement. */
+          if (/^(https?:)?\/\//.test(cu) || cu.charAt(0) === "/" || cu.charAt(0) === "#" || /^[^\s]+\.[^\s]+$/.test(cu))
+            reg(ck[1]).meta = { url: cu };
+          return;
+        }
+        if (/^(classDef|class|style|linkStyle|direction)\b/.test(stmt)) return;
         parseChain(stmt);
       })(stmt);
     });
@@ -1452,6 +1506,8 @@
         } else {
           if (attrs.label != null) first.label = attrs.label;
           if (styleHas(attrs.style, "bold")) first.kind = "root";
+          var u = attrs.url != null ? attrs.url : attrs.href;
+          if (u) first.meta = { url: u };
         }
       }
       return false; /* EOF before the closing brace */
@@ -1555,5 +1611,78 @@
     return { nodes: nodes, edges: edges, events: events, dates: dates };
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, version: "0.12.0" };
+  /* buildMermaid(nodes, edges) — the data-level Mermaid twin of the
+     handle's exportDOT: the full dataset as flowchart text. Groups
+     become subgraphs; qty > 1 and edge labels become edge labels;
+     derive edges are dotted; nodes with meta.url gain a click line
+     (which fromMermaid reads back). Ids that are not Mermaid-safe are
+     renamed (m1, m2, …) in the export only — labels carry identity. */
+  function buildMermaid(nodes, edges) {
+    function mq(t) { return '"' + String(t == null ? "" : t).replace(/"/g, "#quot;") + '"'; }
+    var used = Object.create(null), safe = Object.create(null), mi = 0;
+    nodes.forEach(function (n) { if (/^[A-Za-z][A-Za-z0-9_]*$/.test(n.id) && !used[n.id]) { safe[n.id] = n.id; used[n.id] = 1; } });
+    nodes.forEach(function (n) { if (!safe[n.id]) { do { mi++; } while (used["m" + mi]); safe[n.id] = "m" + mi; used["m" + mi] = 1; } });
+    function stmt(n) { return safe[n.id] + "[" + mq(n.label || n.id) + "]"; }
+    var out = ["flowchart TD"], groups = Object.create(null), order = [];
+    nodes.forEach(function (n) {
+      if (n.group) { if (!groups[n.group]) { groups[n.group] = []; order.push(n.group); } groups[n.group].push(n); }
+    });
+    nodes.forEach(function (n) { if (!n.group) out.push("  " + stmt(n)); });
+    order.forEach(function (g, gi) {
+      out.push("  subgraph g" + gi + "[" + mq(g) + "]");
+      groups[g].forEach(function (n) { out.push("    " + stmt(n)); });
+      out.push("  end");
+    });
+    edges.forEach(function (e) {
+      if (!safe[e.from] || !safe[e.to]) return;
+      var lab = e.label || "";
+      if (e.qty && e.qty > 1) lab = lab ? lab + " ×" + e.qty : "×" + e.qty;
+      lab = lab.replace(/\|/g, "/");
+      if (e.type === "derive") out.push("  " + safe[e.from] + (lab ? " -. " + lab + " .-> " : " -.-> ") + safe[e.to]);
+      else out.push("  " + safe[e.from] + " -->" + (lab ? "|" + lab + "| " : " ") + safe[e.to]);
+    });
+    nodes.forEach(function (n) { if (n.meta && n.meta.url) out.push("  click " + safe[n.id] + " href " + mq(n.meta.url)); });
+    return out.join("\n") + "\n";
+  }
+
+  /* buildTimeline(nodes, dates) — the dataset as timeline notation
+     that fromTimeline reads back: one dated entry per node, grouped
+     into sections (the ungrouped section first, so its entries are
+     not absorbed into a neighbour on re-import), each entry carrying
+     its @id and its meta.url. Strict like the importers: returns
+     null when the dataset cannot be expressed — no ISO date labels,
+     a node without a day, or an id the notation cannot carry.
+     Re-importing chains consecutive entries of a section with derive
+     edges and regenerates the events from the labels, so the edge
+     set and the events of the original are not preserved verbatim. */
+  function buildTimeline(nodes, dates) {
+    if (!dates || !dates.length) return null;
+    for (var i = 0; i < dates.length; i++) if (!/^\d{4}-\d{2}-\d{2}$/.test(dates[i])) return null;
+    var byGroup = Object.create(null), order = [];
+    function sec(name) {
+      if (!byGroup[name]) { byGroup[name] = { name: name, items: [] }; order.push(byGroup[name]); }
+      return byGroup[name];
+    }
+    for (var j = 0; j < nodes.length; j++) {
+      var n = nodes[j];
+      if (typeof n.day !== "number" || !dates[n.day]) return null;
+      if (!/^[A-Za-z0-9_-]+$/.test(n.id)) return null;
+      sec(n.group || "").items.push({ n: n, ix: j });
+    }
+    var out = [];
+    order.sort(function (a, b) { return (a.name === "" ? 0 : 1) - (b.name === "" ? 0 : 1); });
+    order.forEach(function (sc) {
+      if (sc.name) out.push("# " + sc.name);
+      sc.items.sort(function (a, b) { return a.n.day - b.n.day || a.ix - b.ix; });
+      sc.items.forEach(function (it) {
+        var nd = it.n;
+        var line = dates[nd.day] + " " + (nd.label || nd.id) + " @" + nd.id;
+        if (nd.meta && nd.meta.url) line += " " + nd.meta.url;
+        out.push(line);
+      });
+    });
+    return out.join("\n") + "\n";
+  }
+
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.13.0" };
 })(typeof window !== "undefined" ? window : this);

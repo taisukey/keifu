@@ -76,8 +76,11 @@ export interface KeifuOptions {
   theme?: KeifuTheme;
   strings?: Partial<{
     graph: string; cards: string; tree: string; fit: string;
+    zoomIn: string; zoomOut: string;
     composition: string; whereUsed: string;
     shared: string; superseded: string; play: string; pause: string;
+    search: string; counts: string;
+    layoutForce: string; layoutHierarchy: string; layoutTimeline: string;
   }>;
   colors?: Record<string, string>;
   nodeStyle?: Record<string, KeifuNodeStyle>;
@@ -96,6 +99,11 @@ export interface KeifuHandle {
   /** Set the current day (a day value from the data model). Snaps to the
    *  latest day not after the value; null means the latest day. */
   setDay(day: number | null): void;
+  /** Start timeline playback (the same motion as the play button;
+   *  under prefers-reduced-motion it jumps to the last day instead). */
+  play(): void;
+  /** Stop timeline playback. */
+  pause(): void;
   select(id: string): void;
   /** Select and centre the view on the node, expanding collapsed ancestors. */
   focus(id: string): void;
@@ -115,6 +123,12 @@ export interface KeifuHandle {
   exportSVG(): string | null;
   /** Data-level export of the full current dataset as a Graphviz DOT digraph. */
   exportDOT(): string;
+  /** Data-level export of the full current dataset as Mermaid flowchart text. */
+  exportMermaid(): string;
+  /** Data-level export of the full current dataset as timeline notation,
+   *  or null when the dataset cannot be expressed in it (no ISO date
+   *  labels, a node without a day, or an inexpressible id). */
+  exportTimeline(): string | null;
   destroy(): void;
 }
 
@@ -124,4 +138,8 @@ export declare function fromMermaid(text: string): KeifuData | null;
 export declare function fromDOT(text: string): KeifuData | null;
 /** Import a plain-text timeline notation (one "YYYY-MM-DD label" entry per line, "#" sections as groups) as keifu data (null when the text is outside the supported subset). */
 export declare function fromTimeline(text: string): KeifuData | null;
+/** The dataset as Mermaid flowchart text (the pure twin of the handle's exportMermaid). */
+export declare function toMermaid(nodes: KeifuNode[], edges: KeifuEdge[]): string;
+/** The dataset as timeline notation (the pure twin of the handle's exportTimeline). */
+export declare function toTimeline(nodes: KeifuNode[], dates: string[] | null): string | null;
 export declare const version: string;

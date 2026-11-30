@@ -1,6 +1,9 @@
-/* Generate keifu.mjs (ES module) from keifu.js (single-file UMD-style).
-   The implementation is identical; only the wrapper changes. */
-import { readFileSync, writeFileSync } from "node:fs";
+/* Generate keifu.mjs (ES module) from keifu.js (single-file UMD-style),
+   and keep the version's other homes in sync. The version has exactly
+   one source: the version field of the global.keifu line in keifu.js.
+   This script propagates it to keifu.mjs, package.json and the docs
+   copy (docs/keifu.js), so a release bumps one string and runs this. */
+import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,11 +17,16 @@ if (!src.startsWith("/*") || !src.includes(openTag) || !src.trimEnd().endsWith(c
 }
 src = src.replace(openTag, "");
 src = src.trimEnd().slice(0, -closeTag.length);
-src = src.replace(
-  /global\.keifu = \{ mount: mount, version: "([\d.]+)" \};/,
-  'export { mount };\nexport const version = "$1";'
+const m = src.match(
+  /global\.keifu = \{ mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "([\d.]+)" \};/
 );
-if (!src.includes("export { mount };")) throw new Error("export transform failed");
+if (!m) throw new Error("global.keifu line shape changed; update build-esm.mjs");
+const version = m[1];
+src = src.replace(
+  m[0],
+  'export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };\nexport const version = "' + version + '";'
+);
+if (!src.includes("export { mount, fromMermaid, fromDOT, fromTimeline")) throw new Error("export transform failed");
 if (src.includes("global.keifu")) throw new Error("global export leaked into the ESM output");
 src = src.replace(
   "/* keifu",
@@ -26,3 +34,11 @@ src = src.replace(
 );
 writeFileSync(dir + "/keifu.mjs", src);
 console.log("keifu.mjs written");
+
+const pkgPath = dir + "/package.json";
+const pkg = readFileSync(pkgPath, "utf8");
+const pkg2 = pkg.replace(/"version":"[\d.]+"/, '"version":"' + version + '"');
+if (pkg2 === pkg && !pkg.includes('"version":"' + version + '"')) throw new Error("package.json version not found");
+writeFileSync(pkgPath, pkg2);
+copyFileSync(dir + "/keifu.js", dir + "/docs/keifu.js");
+console.log("package.json and docs/keifu.js synced to " + version);

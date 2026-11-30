@@ -75,7 +75,7 @@ html[data-mode="system"]{color-scheme:light dark}
 <li>Header must be flowchart or graph. [label] is the node text; -.-> is a derive edge.</li>
 <li>The [label] is optional — a bare id (just <code>A</code>) shows the id itself as the text.</li>
 <li>subgraph groups its members.</li>
-<li>Styling statements (classDef, click, linkStyle) are skipped, not errors.</li>
+<li>A click statement with a link — <code>click A href "https://…"</code> — becomes the node's meta.url. Other styling statements (classDef, linkStyle) are skipped, not errors.</li>
 </ul>
 
 <h2>## DOT — Graphviz files</h2>
@@ -86,6 +86,7 @@ html[data-mode="system"]{color-scheme:light dark}
 }</pre>
 <ul>
 <li>digraph only. Clusters become groups; style="bold" marks the root; a ×N edge label becomes qty.</li>
+<li>A node's URL="…" (or href="…") attribute becomes its meta.url.</li>
 <li>Refused: undirected graphs, HTML-like labels, ports (a:b).</li>
 <li>Round-trips: keifu's own exportDOT() output parses back.</li>
 </ul>
@@ -99,6 +100,7 @@ html[data-mode="system"]{color-scheme:light dark}
 <li>One line per entry: YYYY-MM-DD, a space, a label. Real calendar dates only.</li>
 <li>A # heading opens a section; entries in a section chain as derive edges.</li>
 <li>A trailing @id fixes the node id. Without it, ids are assigned.</li>
+<li>An entry may end with a link — <code>2026-03-30 shipped @v1 https://example.com</code> — carried on the node as meta.url.</li>
 </ul>
 
 <h2>## Which one</h2>

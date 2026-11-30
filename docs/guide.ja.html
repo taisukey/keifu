@@ -75,7 +75,7 @@ html[data-mode="system"]{color-scheme:light dark}
 <li>ヘッダーは flowchart か graph。 [label] がノードのテキストで、-.-> は派生エッジ。</li>
 <li>[label] は省略できます——id だけ（<code>A</code> のように）書けば、id そのものがテキストになります。</li>
 <li>subgraph はそのメンバーをグループにまとめます。</li>
-<li>スタイル指定（classDef、click、linkStyle）はエラーではなくスキップされます。</li>
+<li>リンク付きの click 文（<code>click A href "https://…"</code>）はノードの meta.url になります。その他のスタイル指定（classDef、linkStyle）はエラーではなくスキップされます。</li>
 </ul>
 
 <h2>## DOT — Graphvizファイル</h2>
@@ -86,6 +86,7 @@ html[data-mode="system"]{color-scheme:light dark}
 }</pre>
 <ul>
 <li>digraph のみ。クラスターはグループになり、style="bold" はルートを示し、×N のエッジラベルは qty になります。</li>
+<li>ノードの URL="…"（または href="…"）属性は meta.url になります。</li>
 <li>拒否されるもの: 無向グラフ、HTML風ラベル、ポート（a:b）。</li>
 <li>往復可能: keifu 自身の exportDOT() の出力はそのまま読み直せます。</li>
 </ul>
@@ -99,6 +100,7 @@ html[data-mode="system"]{color-scheme:light dark}
 <li>1行に1件: YYYY-MM-DD、空白、ラベル。実在する暦の日付のみ。</li>
 <li># 見出しがセクションを開き、セクション内の項目は派生エッジでつながります。</li>
 <li>末尾の @id がノードidを固定します。なければidは自動で割り当てられます。</li>
+<li>行末にリンクを付けられます（<code>2026-03-30 shipped @v1 https://example.com</code>）。ノードの meta.url として運ばれます。</li>
 </ul>
 
 <h2>## どれを使うか</h2>

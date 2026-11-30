@@ -49,7 +49,7 @@ h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
 h.focus("prt");
 ```
 
-`mount` はハンドルを返します（`setData`／`setDay`（時間軸をホストから駆動）／`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`／`exportSVG()`／`exportDOT()` など）。ツールバーには検索欄があり、レイアウト切替はノードが滑って移ります。TypeScript の型定義（`keifu.d.ts`）も同梱しています。
+`mount` はハンドルを返します（`setData`／`setDay`（時間軸をホストから駆動）／`play`・`pause`（再生もホストから）／`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`／`exportSVG()`／`exportDOT()`／`exportMermaid()`／`exportTimeline()` など）。ツールバーには検索欄（一致はラベルの部分一致、大文字小文字を区別しない）と件数の看板（ノード・関係・日数、ビューを替えても不変）があり、レイアウト切替はノードが滑って移り、選択はビューやレイアウトを替えても残ります。テキスト書き出しは3形式とも往復でき（`keifu.toMermaid`／`keifu.toTimeline` が純粋関数版）、入口側も Mermaid の click 文と DOT の URL 属性が meta.url を運びます。TypeScript の型定義（`keifu.d.ts`）も同梱しています。
 
 ## テキストとの往復
 

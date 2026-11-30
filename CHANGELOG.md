@@ -4,6 +4,35 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.13.0 — 2026-12-01
+
+- Links ride every entrance now: Mermaid `click` statements and DOT
+  `URL=` / `href=` node attributes land on the node as `meta.url`, like
+  timeline entries already did. (A Mermaid click whose target is not
+  URL-shaped — the callback form — stays a skipped statement.)
+  exportDOT emits the `URL` attribute, so the DOT round-trip keeps
+  links too.
+- Text round-trips: `handle.exportMermaid()` / `exportTimeline()`,
+  with pure twins `keifu.toMermaid(nodes, edges)` and
+  `keifu.toTimeline(nodes, dates)`. The timeline export is strict —
+  `null` when the dataset cannot be expressed (no ISO date labels, a
+  node without a day, an inexpressible id) — and re-importing chains
+  sections and regenerates events, as documented on the builder.
+- Playback belongs to the host too: `handle.play()` / `pause()`.
+- The selection survives switching: it stays marked in Cards and Tree
+  (and is scrolled into view), and after a layout switch the graph
+  centres on it once the glide lands.
+- A counts signboard in the toolbar (`{n} nodes · {e} edges · {d}
+  days`, one `counts` string) — the numbers do not change across
+  views, so a view switch never looks like a data change.
+- Layout display names lean to purpose: new strings `layoutForce` /
+  `layoutHierarchy` / `layoutTimeline` (Spread / Tree / Time); the
+  API names are unchanged, and the demo's buttons use the new words.
+- The test suites moved into the repository (`tests/`, run with
+  `node tests/run.js`) with a CI workflow beside the publish one.
+- The version has one source — keifu.js. `node build-esm.mjs` now
+  propagates it to keifu.mjs, package.json and docs/keifu.js.
+
 ## 0.12.0 — 2026-12-01
 
 - Search: the toolbar gains a search field. Typing dims non-matching
