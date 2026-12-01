@@ -27,7 +27,9 @@ a:hover{background:var(--hl);color:#000;text-decoration:none}
 h1{font-size:16px;font-weight:600;margin:0 0 6px}
 h2{font-size:13px;font-weight:600;margin:22px 0 4px}
 .kf{--kf-border:var(--color-line);--kf-muted:var(--color-fg3)}
-button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-radius:999px;background:transparent;color:inherit;cursor:pointer;margin:0 4px 6px 0}
+button{font:inherit;padding:4px 10px;border:1px solid var(--color-line);border-radius:8px;background:transparent;color:inherit;cursor:pointer;margin:0 4px 6px 0}
+button:hover{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
 html[data-mode="dark"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13);color-scheme:dark}
 html[data-mode="system"]{color-scheme:light dark}
 @media (prefers-color-scheme:dark){html[data-mode="system"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13)}}
@@ -55,14 +57,17 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
 <button id="bLayF">レイアウト: 広がり</button>
 <button id="bLayH">レイアウト: 家系</button>
 <button id="bLayT">レイアウト: 時間</button>
-<button id="bSvg">SVG を書き出す</button>
+</p>
+<p class="muted">キーボード: グラフの枠をクリックしてから、矢印キーで選択を移動し、Enter で中央に寄せます。</p>
+<p class="muted" id="log">イベント: —</p>
+<div class="box" id="bom"></div>
+<p class="muted">ページの外へ持ち出す——ファイルのダウンロード、書き出しテキストの表示、リンクのコピー：</p>
+<p>
+<button id="bSvg">SVG を書き出す ↓</button>
 <button id="bDot">DOT を書き出す</button>
 <button id="bShare">共有リンク</button>
 </p>
 <pre id="dotOut" style="display:none;overflow:auto;border:1px solid var(--line,#ccc);padding:8px;font-size:11px;line-height:1.5"></pre>
-<p class="muted">キーボード: グラフの枠をクリックしてから、矢印キーで選択を移動し、Enter で中央に寄せます。</p>
-<p class="muted" id="log">イベント: —</p>
-<div class="box" id="bom"></div>
 <p class="muted">ホイールでズーム、背景をドラッグでパン、ノードにホバーすると onHover、ドラッグの終了で onDragEnd が発火します。</p>
 
 <h2>## 系譜（derive エッジ、置き換えられたドラフト、再生）</h2>
@@ -115,7 +120,7 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
   "pst" -> "clip" [label="×2"];
   "crank" -> "clip" [label="×2"];
 }</textarea></p>
-<p><button id="bDot">DOT から描画</button> <span class="muted" id="dotMsg"></span></p>
+<p><button id="bDotIn">DOT から描画</button> <span class="muted" id="dotMsg"></span></p>
 <div class="box" id="dot"></div>
 
 <h2>## タイムラインのテキストから（fromTimeline）</h2>
@@ -333,7 +338,7 @@ function renderDot() {
   dotHandle = keifu.mount(document.getElementById("dot"), data, {});
   msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ";
 }
-document.getElementById("bDot").onclick = renderDot;
+document.getElementById("bDotIn").onclick = renderDot;
 renderDot();
 </script>
 <script>
