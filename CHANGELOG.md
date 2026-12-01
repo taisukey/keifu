@@ -4,6 +4,13 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.16.0 — 2026-12-01
+
+- View switches slide: when the view changes (Graph / Cards / Tree), the
+  incoming view glides in from the right when moving forward and from the
+  left when moving back (240 ms). The animation is disabled under
+  `prefers-reduced-motion`.
+
 ## 0.15.0 — 2026-12-01
 
 - The built-in chrome wears ink now: the default `--kf-accent` is `#151516`

@@ -135,7 +135,12 @@
       ".kf-card.sel{border-color:var(--kf-accent,#151516);box-shadow:0 0 0 2px var(--kf-accent,#151516)}",
       ".kf-trow.sel{background:rgba(127,127,127,.16);font-weight:600}",
       ".kf[data-tone='dark']{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf-border:#5558;--kf-edge:#8a8a8a;--kf-accent:#e8e8ea;--kf-on-accent:#151516}",
-      ".kf[data-tone='mono']{--kf-muted:#8a8a8a;--kf-accent:#d9b400;--kf-on-accent:#151516}"
+      ".kf[data-tone='mono']{--kf-muted:#8a8a8a;--kf-accent:#d9b400;--kf-on-accent:#151516}",
+      "@keyframes kfSlideR{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}",
+      "@keyframes kfSlideL{from{transform:translateX(-26px);opacity:0}to{transform:none;opacity:1}}",
+      ".kf-slide-r{animation:kfSlideR .24s ease-out}",
+      ".kf-slide-l{animation:kfSlideL .24s ease-out}",
+      "@media (prefers-reduced-motion: reduce){.kf-slide-r,.kf-slide-l{animation:none}}"
     ].join("\n");
     document.head.appendChild(s);
   }
@@ -430,12 +435,19 @@
       eventsBox.innerHTML = data.events.filter(function (ev) { return (ev.day || 0) <= state.day; })
         .map(function (ev) { return "<div><b>" + esc(dayLabel(ev.day || 0)) + "</b>" + esc(ev.text) + "</div>"; }).join("");
     }
+    var VIEW_ORDER = { graph: 0, cards: 1, tree: 2 };
     function setView(v) {
       var changed = state.view !== v;
+      var dir = changed ? Math.sign(VIEW_ORDER[v] - VIEW_ORDER[state.view]) : 0;
       state.view = v;
       if (changed) state.scrollSel = true;
       Object.keys(viewBtns).forEach(function (k) { viewBtns[k].setAttribute("aria-pressed", k === v ? "true" : "false"); });
       renderBody();
+      if (changed && dir) {
+        body.classList.remove("kf-slide-r", "kf-slide-l");
+        void body.offsetWidth;
+        body.classList.add(dir > 0 ? "kf-slide-r" : "kf-slide-l");
+      }
       if (changed && opts.onViewChange) opts.onViewChange(v);
     }
 
@@ -1721,4 +1733,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.15.0";
+export const version = "0.16.0";

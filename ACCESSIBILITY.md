@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.15.0 If you find a gap
+nobody has to guess. This document describes keifu 0.16.0 If you find a gap
 that is not listed here, please open an issue.
 
 ## What works
@@ -31,7 +31,8 @@ that is not listed here, please open an issue.
   row across the re-render that expanding causes.
 - **Reduced motion is honoured.** With `prefers-reduced-motion: reduce`,
   the force layout settles instantly instead of animating, layout
-  switches apply instantly instead of morphing, and the
+  switches apply instantly instead of morphing, view switches appear
+  instantly instead of sliding, and the
   timeline's play button jumps straight to the last day instead of
   auto-advancing.
 - **The selection survives switching.** It stays marked in Cards and Tree (and centred in the graph after a layout switch), so changing views never silently loses your place.
