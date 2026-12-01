@@ -19,22 +19,34 @@
   <b>English</b> · <a href="README.ja.md">日本語</a>
 </p>
 
-keifu （系譜, "lineage") is a small viewer for network data. Give it nodes and edges as JSON and it draws them three ways — graph, cards and tree — in a single zero-dependency JavaScript file. When the data carries days, it also draws the lineage: a timeline with playback, derivation edges, and ghost display for the nodes that were superseded along the way. The graph zooms by wheel, pinch or the + / − buttons in its corner, and pans by dragging the background. A search field in the toolbar dims everything that does not match (a case-insensitive substring test on node labels, ids and group names); a Depth selector next to it caps how many generations are shown (All, or 1–5 down from the roots); switching layouts glides the nodes into place instead of jump-cutting. A counts line in the toolbar — nodes · edges · days — stays the same in every view, and the current selection stays marked (and centred, in the graph) across view and layout switches.
+keifu （系譜, "lineage"):
+
+- A small viewer for network data — pass nodes and edges as JSON, get three views: graph, cards, tree
+- One JavaScript file, zero dependencies, no build step
+- Data with days draws the lineage: timeline playback, derivation edges, ghost display for superseded nodes
+- Graph navigation: wheel, pinch or the + / − buttons to zoom; drag the background to pan
+- Toolbar search dims non-matches — substring match on labels, ids and group names, case-insensitive
+- Depth selector caps the generations shown: All, or 1–5 down from the roots
+- Layout switches glide into place instead of jump-cutting; the selection stays marked (and centred, in the graph) across view and layout switches
+- The counts line in the toolbar — nodes · edges · days — stays the same in every view
 
 **Live demo: [taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
 
 ## Install
 
-```sh
+Three ways in, no build step in any of them:
+
+- npm:
+
+  ```sh
 npm install @taisukey/keifu
 ```
 
-Or copy `keifu.js` into your project and load it with a script tag — there is nothing else to install, and no build step.
+- Copy `keifu.js` into your project and load it with a script tag — there is nothing else to install
+- Load it from a CDN:
 
-Or skip the download entirely and load it from a CDN:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js"></script>
+  ```html
+<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.16/keifu.js"></script>
 <div id="app"></div>
 <script>
   keifu.mount(document.getElementById("app"), {
@@ -46,7 +58,7 @@ Or skip the download entirely and load it from a CDN:
 
 That is a complete page: one script tag, one mount call.
 
-No download at all: open the [Playground](https://taisukey.github.io/keifu/playground.html), shape your data, and press **open in CodePen** — the pen is created in your own session with the CDN build loaded, no account needed.
+- No download at all: open the [Playground](https://taisukey.github.io/keifu/playground.html), shape your data, and press **open in CodePen** — the pen is created in your own session with the CDN build loaded, no account needed
 
 ## Use
 
@@ -66,14 +78,38 @@ h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
 h.focus("prt");
 ```
 
-The mount returns a handle: `setData` (positions of surviving nodes are kept), `setDay` (drive the timeline from the host; the value snaps to the latest day not after it, `null` means the latest day), `play` / `pause` (the same playback as the toolbar button), `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout`, `setTone` (`std` / `dark` / `mono`), `setTheme`, and the data-level exports `exportSVG()` / `exportDOT()` / `exportMermaid()` / `exportTimeline()` (the full dataset as DOT, Mermaid or timeline text; the timeline export returns `null` when the dataset cannot be expressed in the notation). A second entry point, `keifu.fromMermaid(text)`, imports the common subset of Mermaid flowchart syntax (shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups, `click` statements as node links in `meta.url`) as keifu data. A third, `keifu.fromDOT(text)`, imports the DOT subset that `exportDOT()` emits (clusters as groups, `×N` labels as quantities, dashed edges as derive edges, bold nodes as roots, `URL` attributes as node links), so DOT output round-trips; undirected graphs, HTML-like labels and port specifications are outside the subset and return `null`. A fourth, `keifu.fromTimeline(text)`, imports a plain-text timeline notation — one `YYYY-MM-DD label` entry per line, `#` headings as section groups, consecutive entries in a section chained as derive edges — and returns nodes, timeline events and the `dates` labels; an entry may end with `@id` to fix its node id and with a URL (after the `@id` when both are present), carried on the node as `meta.url`; invalid calendar dates, unrecognised lines and duplicate ids return `null`. The exports answer in kind: `keifu.toMermaid(nodes, edges)` and `keifu.toTimeline(nodes, dates)` are the pure twins of the handle's `exportMermaid()` / `exportTimeline()`, so text round-trips in all three formats. One honest limit: the timeline notation has no place for free-standing event text, so a round-trip through it regenerates events from the node labels — arbitrary edge sets and original event wording are not preserved (Mermaid and DOT keep their shapes exactly). Options include callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode` — used by the graph and, as a thumbnail, by the cards view — and `renderDetail`), a per-property `nodeStyle` dictionary, and host-supplied strings and colours. Layout display names lean to purpose (the `layoutForce` / `layoutHierarchy` / `layoutTimeline` strings, Spread / Tree / Time by default) while the API keeps the names `force` / `hierarchy` / `timeline`. TypeScript definitions are included (`keifu.d.ts`).
+The mount returns a handle:
+
+- `setData` — positions of surviving nodes are kept
+- `setDay(day)` — drive the timeline from the host; the value snaps to the latest day not after it, and `null` means the latest day
+- `play()` / `pause()` — the same playback as the toolbar button, driven from the host
+- `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`
+- `setLayout`, `setTone` (`std` / `dark` / `mono`), `setTheme`
+- Exports: `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()` — the full dataset as DOT, Mermaid or timeline text; the timeline export returns `null` when the dataset cannot be expressed in the notation
+
+Text comes in as well:
+
+- `keifu.fromMermaid(text)` — the common subset of Mermaid flowchart syntax: shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups, `click` statements as node links in `meta.url`
+- `keifu.fromDOT(text)` — the DOT subset that `exportDOT()` emits, so DOT round-trips: clusters as groups, `×N` labels as quantities, dashed edges as derive edges, bold nodes as roots, `URL` attributes as node links. Undirected graphs, HTML-like labels and port specifications are outside the subset and return `null`
+- `keifu.fromTimeline(text)` — a plain-text timeline notation, one `YYYY-MM-DD label` entry per line: `#` headings as section groups, consecutive entries in a section chained as derive edges. An entry may end with `@id` to fix its node id, and with a URL (after the `@id` when both are present) carried as `meta.url`. Invalid calendar dates, unrecognised lines and duplicate ids return `null`
+- `keifu.toMermaid(nodes, edges)` and `keifu.toTimeline(nodes, dates)` — the pure twins of the handle's `exportMermaid()` / `exportTimeline()`, so text round-trips in all three formats
+- One honest limit: the timeline notation has no place for free-standing event text, so a round-trip through it regenerates events from the node labels — arbitrary edge sets and original event wording are not preserved (Mermaid and DOT keep their shapes exactly)
+
+Options:
+
+- Callbacks: `onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`
+- Render hooks: `renderNode` (used by the graph and, as a thumbnail, by the cards view) and `renderDetail`
+- `nodeStyle` — a per-property dictionary; host-supplied strings and colours
+- Layout display names lean to purpose — the `layoutForce` / `layoutHierarchy` / `layoutTimeline` strings, Spread / Tree / Time by default — while the API keeps the names `force` / `hierarchy` / `timeline`
+- TypeScript definitions are included (`keifu.d.ts`)
 
 ## Theming
 
-The viewer's colours and font are a small, stable contract. A **theme** is an object `{vars, colors}` passed as `opts.theme` at mount time or applied later with `handle.setTheme(theme)` (`null` clears it):
+The viewer's colours and font are a small, stable contract:
 
-- `vars` — CSS custom properties from the table below. They are applied inline on the viewer root, so they outrank the tone presets. Keys may be written with or without the leading `--`.
-- `colors` — node colours by group/kind key (the same keys as `opts.colors`).
+- A **theme** is an object `{vars, colors}`, passed as `opts.theme` at mount time or applied later with `handle.setTheme(theme)`; `null` clears it
+- `vars` — CSS custom properties from the table below, applied inline on the viewer root, so they outrank the tone presets; keys may be written with or without the leading `--`
+- `colors` — node colours by group/kind key (the same keys as `opts.colors`)
 
 | Variable | Role | Default |
 |---|---|---|
@@ -86,7 +122,8 @@ The viewer's colours and font are a small, stable contract. A **theme** is an ob
 | `--kf-on-accent` | text on the accent colour | `#f7f7f8` |
 | `--kf-font` | font family | `ui-monospace, SFMono-Regular, Menlo, monospace` |
 
-Precedence, strongest first: theme vars → tone preset (`std` / `dark` / `mono`) → CSS variables set by the host page on the mount element or an ancestor → built-in defaults. For node colours: `nodeStyle` → theme `colors` → `opts.colors` → the built-in palette.
+- Precedence for vars, strongest first: theme vars → tone preset (`std` / `dark` / `mono`) → CSS variables set by the host page on the mount element or an ancestor → built-in defaults
+- Precedence for node colours: `nodeStyle` → theme `colors` → `opts.colors` → the built-in palette
 
 Two ready-made recipes (also wired to buttons in the [live demo](https://taisukey.github.io/keifu/demo.html)):
 
@@ -120,7 +157,9 @@ viewer.setTheme({
 
 ## Where it comes from
 
-keifu began as the viewer underneath [chat-map](https://github.com/taisukey/chat-map), a Muse skill that maps chat threads. It was extracted as a standalone component on 2026-11-26 so it can draw anything with nodes and edges — a bill of materials, a site tree, a family tree — and later moved into this repository of its own. chat-map keeps using it from here.
+- Began as the viewer underneath [chat-map](https://github.com/taisukey/chat-map), a Muse skill that maps chat threads
+- Extracted as a standalone component on 2026-11-26, and later moved into this repository of its own
+- Draws anything with nodes and edges — a bill of materials, a site tree, a family tree — and chat-map keeps using it from here
 
 ## License
 

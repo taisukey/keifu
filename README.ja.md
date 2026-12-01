@@ -19,17 +19,32 @@
   <a href="README.md">English</a> · <b>日本語</b>
 </p>
 
-keifu（系譜）は、ノードとエッジを JSON で渡すと、グラフ／カード／ツリーの3つの見方で描く小さなビューアです。依存ゼロの JavaScript 1ファイル。データに日付（`day`）があれば、系譜まで描きます——再生できるタイムライン、派生（derive）のエッジ、置き換えられたノードのゴースト表示です。グラフはホイール／ピンチ／右下の＋/−ボタンで拡大縮小、背景のドラッグで移動できます。ツールバーの検索はラベル・id・グループ名に一致し、深さセレクタで表示する世代数を絞れます。導入は npm、`keifu.js` のコピー、CDN の script タグ1行のどれでも——ビルド工程はありません。ダウンロードすら不要の入口もあります： [Playground](https://taisukey.github.io/keifu/playground.ja.html) でデータを整えて「CodePen で開く」を押せば、CDN 版を読み込んだ Pen が自分のセッションに作られます（アカウント不要）。
+keifu（系譜）：
+
+- ノードとエッジを JSON で渡すと、グラフ／カード／ツリーの3つの見方で描く小さなビューア
+- 依存ゼロの JavaScript 1ファイル、ビルド不要
+- 日付（`day`）があれば系譜まで描く：再生できるタイムライン、派生（derive）のエッジ、置き換えられたノードのゴースト表示
+- グラフはホイール／ピンチ／右下の＋/−ボタンで拡大縮小、背景のドラッグで移動
+- ツールバーの検索はラベル・id・グループ名への部分一致（大文字小文字を区別しない）で、一致しないものを薄くする
+- 深さセレクタで、根から表示する世代数を絞れる（すべて／1〜5）
+- レイアウト切替はノードが滑って移り、選択はビューやレイアウトを替えても残る（グラフでは中央に寄る）
+- 件数の看板（ノード・関係・日数）は全ビューで不変
+- ダウンロードすら不要の入口もある：[Playground](https://taisukey.github.io/keifu/playground.ja.html) でデータを整えて「CodePen で開く」を押せば、CDN 版を読み込んだ Pen が自分のセッションに作られる（アカウント不要）
 
 **ライブデモ：[taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — デモページでは API の全部をボタンから試せます。コードを書かずに触れます。
 
 ## インストール
 
-```sh
+入口は3つ、どれもビルド不要：
+
+- npm：
+
+  ```sh
 npm install @taisukey/keifu
 ```
 
-`keifu.js` を自分のプロジェクトへコピーして `<script>` で読み込むだけでも使えます。他にインストールするものはなく、ビルドも不要です。
+- `keifu.js` を自分のプロジェクトへコピーして `<script>` で読み込む。他にインストールするものはない
+- CDN から読み込む（英語版 README に完全なページの例あり）
 
 ## 使い方
 
@@ -49,7 +64,14 @@ h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
 h.focus("prt");
 ```
 
-`mount` はハンドルを返します（`setData`／`setDay`（時間軸をホストから駆動）／`play`・`pause`（再生もホストから）／`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`／`exportSVG()`／`exportDOT()`／`exportMermaid()`／`exportTimeline()` など）。ツールバーには検索欄（一致はラベル・id・グループ名の部分一致、大文字小文字を区別しない）と件数の看板（ノード・関係・日数、ビューを替えても不変）、根から何世代まで見せるかの深さセレクタ（すべて／1〜5）があり、レイアウト切替はノードが滑って移り、選択はビューやレイアウトを替えても残ります。テキスト書き出しは3形式とも往復でき（`keifu.toMermaid`／`keifu.toTimeline` が純粋関数版）、入口側も Mermaid の click 文と DOT の URL 属性が meta.url を運びます。正直な制限が1つ：タイムライン記法には独立したイベント文の置き場がないため、往復ではイベントがノードのラベルから再生成され、任意の辺の組やイベントの原文は保持されません（Mermaid と DOT は形をそのまま保ちます）。TypeScript の型定義（`keifu.d.ts`）も同梱しています。
+`mount` はハンドルを返します：
+
+- データと時間軸：`setData`／`setDay`（時間軸をホストから駆動）／`play`・`pause`（再生もホストから）
+- 選択と表示：`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`
+- 書き出し：`exportSVG()`／`exportDOT()`／`exportMermaid()`／`exportTimeline()`
+- テキスト書き出しは3形式とも往復できる（`keifu.toMermaid`／`keifu.toTimeline` が純粋関数版）。入口側も Mermaid の click 文と DOT の URL 属性が `meta.url` を運ぶ
+- 正直な制限が1つ：タイムライン記法には独立したイベント文の置き場がないため、往復ではイベントがノードのラベルから再生成され、任意の辺の組やイベントの原文は保持されない（Mermaid と DOT は形をそのまま保つ）
+- TypeScript の型定義（`keifu.d.ts`）も同梱
 
 ## テキストとの往復
 
@@ -59,11 +81,15 @@ h.focus("prt");
 
 ## テーマ
 
-色とフォントは `--kf-*` の CSS 変数による小さな契約で、`setTheme({vars, colors})` で差し替えられます。色調プリセットは `std`／`dark`／`mono` の3種。詳しくは英語版 README の Theming の節をどうぞ。
+- 色とフォントは `--kf-*` の CSS 変数による小さな契約で、`setTheme({vars, colors})` で差し替えられる
+- 色調プリセットは `std`／`dark`／`mono` の3種
+- 詳しくは英語版 README の Theming の節をどうぞ
 
 ## 出自
 
-keifu は、Muse のチャット地図スキル [chat-map](https://github.com/taisukey/chat-map) のビューアとして生まれ、2026-11-26 に単体コンポーネントとして独立し、その後このリポジトリへ移りました。ノードとエッジで表せるものなら何でも描けます——部品表、サイトの木、家系図。
+- Muse のチャット地図スキル [chat-map](https://github.com/taisukey/chat-map) のビューアとして生まれた
+- 2026-11-26 に単体コンポーネントとして独立し、その後このリポジトリへ移った
+- ノードとエッジで表せるものなら何でも描ける——部品表、サイトの木、家系図
 
 ## ライセンス
 
