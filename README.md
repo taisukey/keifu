@@ -82,8 +82,8 @@ The viewer's colours and font are a small, stable contract. A **theme** is an ob
 | `--kf-muted` | secondary text | `#777` |
 | `--kf-border` | borders and dividers | `#8886` |
 | `--kf-edge` | edge lines | `#999` |
-| `--kf-accent` | active buttons and highlights | `#2563eb` |
-| `--kf-on-accent` | text on the accent colour | `#fff` |
+| `--kf-accent` | active buttons and highlights | `#151516` |
+| `--kf-on-accent` | text on the accent colour | `#f7f7f8` |
 | `--kf-font` | font family | `ui-monospace, SFMono-Regular, Menlo, monospace` |
 
 Precedence, strongest first: theme vars → tone preset (`std` / `dark` / `mono`) → CSS variables set by the host page on the mount element or an ancestor → built-in defaults. For node colours: `nodeStyle` → theme `colors` → `opts.colors` → the built-in palette.

@@ -4,6 +4,19 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.15.0 — 2026-12-01
+
+- The built-in chrome wears ink now: the default `--kf-accent` is `#151516`
+  (was `#2563eb`) and `--kf-on-accent` is `#f7f7f8`, so pressed toolbar
+  buttons, selection rings and card highlights are ink-on-paper unless the
+  host page sets its own accent. Node colours (the data palette) are
+  unchanged.
+- The day slider now takes `accent-color` from `--kf-accent` instead of the
+  browser's default blue.
+- Dark tone: the accent is paper `#e8e8ea` with ink text (was light blue).
+- Mono tone: pressed buttons now pair the yellow accent with ink text
+  (`--kf-on-accent:#151516`) for legible contrast.
+
 ## 0.14.0 — 2026-12-01
 
 - Search widens: the toolbar search now matches node labels, ids and
