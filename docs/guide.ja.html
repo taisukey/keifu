@@ -45,6 +45,8 @@ footer{margin-top:44px;color:var(--color-fg3);border-top:1px solid var(--color-l
 html[data-mode="dark"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13);color-scheme:dark}
 html[data-mode="system"]{color-scheme:light dark}
 @media (prefers-color-scheme:dark){html[data-mode="system"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13)}}
+html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf-border:#5558;--kf-edge:#8a8a8a;--kf-accent:#e8e8ea;--kf-on-accent:#151516}
+@media (prefers-color-scheme:dark){html[data-mode="system"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf-border:#5558;--kf-edge:#8a8a8a;--kf-accent:#e8e8ea;--kf-on-accent:#151516}}
 </style>
 <script>try{var m=localStorage.getItem("keifu-mode");if(m!=="light"&&m!=="dark")m="system";document.documentElement.setAttribute("data-mode",m);}catch(e){document.documentElement.setAttribute("data-mode","system");}</script>
 </head>
