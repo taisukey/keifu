@@ -4,6 +4,13 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.17.1 — 2026-12-03
+
+- Layers layout internals: two helper functions declared inside a block
+  were rewritten as variable-assigned function expressions, so the file
+  keeps passing the project's ES5-grammar guard (older parsers reject
+  block-level function declarations). No behaviour change.
+
 ## 0.17.0 — 2026-12-03
 
 - New graph layout, Layers: nodes are arranged in columns by group

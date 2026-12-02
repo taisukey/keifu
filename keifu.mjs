@@ -596,7 +596,7 @@
           cols[colOf[g]].push(nd);
         });
         var idx = Object.create(null);
-        function reindex() { cols.forEach(function (col) { col.forEach(function (nd, j) { idx[nd.id] = j; }); }); }
+        var reindex = function () { cols.forEach(function (col) { col.forEach(function (nd, j) { idx[nd.id] = j; }); }); };
         reindex();
         var nbrs = Object.create(null);
         vis.forEach(function (nd) { nbrs[nd.id] = []; });
@@ -604,12 +604,12 @@
           if (!byId[e.from] || !byId[e.to] || !visNode(byId[e.from]) || !visNode(byId[e.to])) return;
           nbrs[e.from].push(e.to); nbrs[e.to].push(e.from);
         });
-        function keyOf(nd) {
+        var keyOf = function (nd) {
           var ns = nbrs[nd.id]; if (!ns.length) return idx[nd.id];
           var s = 0;
           ns.forEach(function (id) { var c = cols[colOf[byId[id].group || ""]]; s += c.length > 1 ? idx[id] / (c.length - 1) : 0.5; });
           return s / ns.length;
-        }
+        };
         for (var sweep = 0; sweep < 4; sweep++) {
           var order2 = sweep % 2 ? cols.slice().reverse() : cols;
           order2.forEach(function (col) {
@@ -1804,4 +1804,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.17.0";
+export const version = "0.17.1";
