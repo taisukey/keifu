@@ -80,7 +80,7 @@
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
     search: "Search", counts: "{n} nodes · {e} edges · {d} days",
-    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time",
+    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time", layoutLayered: "Layers",
     depth: "Depth", depthAll: "All"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
@@ -93,6 +93,7 @@
       ".kf{font-size:13px;line-height:1.5;font-family:var(--kf-font,ui-monospace,SFMono-Regular,Menlo,monospace);font-weight:normal;font-style:normal;font-variant:normal;color:var(--kf-fg,inherit);background:var(--kf-bg,transparent)}",
       ".kf *{box-sizing:border-box}",
       ".kf-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}",
+      ".kf-laygrp{display:inline-flex;gap:6px;flex-wrap:wrap}",
       ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#151516);color:var(--kf-on-accent,#f7f7f8);border-color:transparent}",
       ".kf svg{display:block;width:100%;height:auto;touch-action:none}",
@@ -306,6 +307,17 @@
       b.addEventListener("click", function () { setView(pair[0]); });
       viewBtns[pair[0]] = b; bar.appendChild(b);
     });
+    var layBtns = {};
+    var layGrp = document.createElement("span"); layGrp.className = "kf-laygrp";
+    [["force", S.layoutForce], ["hierarchy", S.layoutHierarchy], ["timeline", S.layoutTimeline], ["layered", S.layoutLayered]].forEach(function (pair) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = pair[1];
+      b.setAttribute("aria-pressed", state.layout === pair[0] ? "true" : "false");
+      b.addEventListener("click", function () { applyLayout(pair[0]); });
+      layBtns[pair[0]] = b; layGrp.appendChild(b);
+    });
+    layGrp.style.display = state.view === "graph" ? "" : "none";
+    bar.appendChild(layGrp);
     var fitBtn = document.createElement("button");
     fitBtn.type = "button"; fitBtn.textContent = S.fit;
     fitBtn.addEventListener("click", function () { fit(); });
@@ -436,12 +448,19 @@
         .map(function (ev) { return "<div><b>" + esc(dayLabel(ev.day || 0)) + "</b>" + esc(ev.text) + "</div>"; }).join("");
     }
     var VIEW_ORDER = { graph: 0, cards: 1, tree: 2 };
+    function applyLayout(name) {
+      if (["force", "hierarchy", "timeline", "layered"].indexOf(name) < 0) return;
+      state.layout = name;
+      Object.keys(layBtns).forEach(function (k) { layBtns[k].setAttribute("aria-pressed", k === name ? "true" : "false"); });
+      if (state.view === "graph") renderBody();
+    }
     function setView(v) {
       var changed = state.view !== v;
       var dir = changed ? Math.sign(VIEW_ORDER[v] - VIEW_ORDER[state.view]) : 0;
       state.view = v;
       if (changed) state.scrollSel = true;
       Object.keys(viewBtns).forEach(function (k) { viewBtns[k].setAttribute("aria-pressed", k === v ? "true" : "false"); });
+      layGrp.style.display = v === "graph" ? "" : "none";
       renderBody();
       if (changed && dir) {
         body.classList.remove("kf-slide-r", "kf-slide-l");
@@ -567,7 +586,45 @@
           delete visiting[id];
           memo[id] = d; return d;
         }
-      if (state.layout === "hierarchy") {
+      if (state.layout === "layered") {
+        /* PROTOTYPE (workshop only): columns by group in first-appearance
+           order, barycenter sweeps to reduce edge crossings. */
+        var cols = [], colOf = Object.create(null);
+        vis.forEach(function (nd) {
+          var g = nd.group || "";
+          if (colOf[g] == null) { colOf[g] = cols.length; cols.push([]); }
+          cols[colOf[g]].push(nd);
+        });
+        var idx = Object.create(null);
+        function reindex() { cols.forEach(function (col) { col.forEach(function (nd, j) { idx[nd.id] = j; }); }); }
+        reindex();
+        var nbrs = Object.create(null);
+        vis.forEach(function (nd) { nbrs[nd.id] = []; });
+        E.forEach(function (e) {
+          if (!byId[e.from] || !byId[e.to] || !visNode(byId[e.from]) || !visNode(byId[e.to])) return;
+          nbrs[e.from].push(e.to); nbrs[e.to].push(e.from);
+        });
+        function keyOf(nd) {
+          var ns = nbrs[nd.id]; if (!ns.length) return idx[nd.id];
+          var s = 0;
+          ns.forEach(function (id) { var c = cols[colOf[byId[id].group || ""]]; s += c.length > 1 ? idx[id] / (c.length - 1) : 0.5; });
+          return s / ns.length;
+        }
+        for (var sweep = 0; sweep < 4; sweep++) {
+          var order2 = sweep % 2 ? cols.slice().reverse() : cols;
+          order2.forEach(function (col) {
+            col.sort(function (a, b) { return keyOf(a) - keyOf(b); });
+            reindex();
+          });
+        }
+        cols.forEach(function (col, ci) {
+          var x = cols.length <= 1 ? W / 2 : 70 + ci * (W - 140) / (cols.length - 1);
+          col.forEach(function (nd, j) {
+            nd.x = x; nd.y = (j + 0.5) * H / col.length;
+            nd.vx = 0; nd.vy = 0;
+          });
+        });
+      } else if (state.layout === "hierarchy") {
         var memo = Object.create(null);
         var levels = Object.create(null), maxD = 0;
         vis.forEach(function (nd) { var d = depth(nd.id, Object.create(null)); maxD = Math.max(maxD, d); (levels[d] = levels[d] || []).push(nd); });
@@ -599,6 +656,11 @@
     var edgeEls = [], nodeEls = [];
     function renderGraph() {
       if (state.morphRaf) { cancelAnimationFrame(state.morphRaf); state.morphRaf = null; }
+      var kfLastGroup = null;
+      if (state.layout === "layered") {
+        var kfSeen = Object.create(null);
+        N.forEach(function (n) { if (!visNode(n)) return; var g = n.group || ""; if (!kfSeen[g]) { kfSeen[g] = 1; kfLastGroup = g; } });
+      }
       body.innerHTML = "";
       var svg = document.createElementNS(NS, "svg");
       svgEl = svg;
@@ -646,8 +708,21 @@
           shape.setAttribute("fill", colorOf(n));
           shape.setAttribute("class", "kf-dot");
           var t = document.createElementNS(NS, "text");
-          t.textContent = n.label;
-          t.setAttribute("y", r + 13);
+          if (state.layout === "layered") {
+            var isCirc = shape.nodeName.toLowerCase() === "circle";
+            var effR = isCirc ? Math.min(r, 9) : r;
+            if (isCirc) shape.setAttribute("r", effR);
+            t.textContent = n.label.length > 18 ? n.label.slice(0, 17) + "…" : n.label;
+            if ((n.group || "") === kfLastGroup) {
+              t.setAttribute("x", -(effR + 6)); t.style.textAnchor = "end";
+            } else {
+              t.setAttribute("x", effR + 6); t.style.textAnchor = "start";
+            }
+            t.setAttribute("y", 4); t.style.fontSize = "10px";
+          } else {
+            t.textContent = n.label;
+            t.setAttribute("y", r + 13);
+          }
           g.appendChild(shape); g.appendChild(t);
         }
         svg.appendChild(g);
@@ -1209,11 +1284,7 @@
         applyThemeVars(theme || null);
         renderBody();
       },
-      setLayout: function (name) {
-        if (["force", "hierarchy", "timeline"].indexOf(name) < 0) return;
-        state.layout = name;
-        if (state.view === "graph") renderBody();
-      },
+      setLayout: function (name) { applyLayout(name); },
       destroy: function () { stopPlay(); if (state.raf) cancelAnimationFrame(state.raf); if (state.morphRaf) cancelAnimationFrame(state.morphRaf); root.remove(); }
     };
   }
@@ -1733,4 +1804,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.16.0";
+export const version = "0.17.0";

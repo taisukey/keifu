@@ -4,6 +4,19 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.17.0 — 2026-12-03
+
+- New graph layout, Layers: nodes are arranged in columns by group
+  (first-appearance order), and each column's order is relaxed toward
+  its neighbours so edges cross less. In this layout, labels sit beside
+  the dot; labels longer than 18 characters are shortened with an
+  ellipsis (the full text stays in the detail panel and search), and
+  the last column's labels sit to the left of their dots so nothing
+  leaves the stage.
+- The toolbar now has layout buttons (Spread / Tree / Time / Layers),
+  shown in the graph view, so hosts no longer build their own. The
+  demo page's own layout buttons were removed.
+
 ## 0.16.0 — 2026-12-01
 
 - View switches slide: when the view changes (Graph / Cards / Tree), the

@@ -60,7 +60,7 @@ export interface KeifuRenderHelpers {
 }
 
 export type KeifuView = "graph" | "cards" | "tree";
-export type KeifuLayout = "force" | "hierarchy" | "timeline";
+export type KeifuLayout = "force" | "hierarchy" | "timeline" | "layered";
 export type KeifuTone = "std" | "dark" | "mono";
 
 /** A theme: CSS custom properties (--kf-*) plus node colours by group/kind key. */
@@ -80,7 +80,7 @@ export interface KeifuOptions {
     composition: string; whereUsed: string;
     shared: string; superseded: string; play: string; pause: string;
     search: string; counts: string;
-    layoutForce: string; layoutHierarchy: string; layoutTimeline: string;
+    layoutForce: string; layoutHierarchy: string; layoutTimeline: string; layoutLayered: string;
     depth: string; depthAll: string;
   }>;
   colors?: Record<string, string>;

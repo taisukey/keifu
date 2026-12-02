@@ -54,9 +54,6 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
 <button id="bUnfilter">filter(null)</button>
 <button id="bCollapse">collapse(ENG-000)</button>
 <button id="bExpand">expand(ENG-000)</button>
-<button id="bLayF">layout: Spread</button>
-<button id="bLayH">layout: Tree</button>
-<button id="bLayT">layout: Time</button>
 </p>
 <p class="muted">Keyboard: click the graph frame, then arrow keys move the selection and Enter centres it.</p>
 <p class="muted" id="log">events: —</p>
@@ -211,9 +208,6 @@ document.getElementById("bFilter").onclick = function () { bom.filter(function (
 document.getElementById("bUnfilter").onclick = function () { bom.filter(null); };
 document.getElementById("bCollapse").onclick = function () { bom.collapse("eng"); };
 document.getElementById("bExpand").onclick = function () { bom.expand("eng"); };
-document.getElementById("bLayF").onclick = function () { bom.setLayout("force"); };
-document.getElementById("bLayH").onclick = function () { bom.setLayout("hierarchy"); };
-document.getElementById("bLayT").onclick = function () { bom.setLayout("timeline"); };
 document.getElementById("bSvg").onclick = function () {
   var s = bom.exportSVG();
   if (!s) return;
