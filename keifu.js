@@ -148,7 +148,7 @@
     document.head.appendChild(s);
   }
 
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
   function mount(el, data, opts) {
     injectCSS();
@@ -1831,5 +1831,5 @@
     return out.join("\n") + "\n";
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.18.3" };
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.18.4" };
 })(typeof window !== "undefined" ? window : this);

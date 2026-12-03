@@ -1,7 +1,7 @@
 # Accessibility
 
 What keifu does — and does not — do about accessibility, stated plainly so
-nobody has to guess. This document describes keifu 0.18.3 If you find a gap
+nobody has to guess. This document describes keifu 0.18.4 If you find a gap
 that is not listed here, please open an issue.
 
 ## What works

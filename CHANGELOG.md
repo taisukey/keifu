@@ -4,6 +4,19 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.18.4 — 2026-12-03
+
+- Hardening, no behaviour change: the internal HTML escaper now also
+  escapes double and single quotes, so values stay safe if a future
+  call site ever places them inside an attribute.
+- Tests: two new suites — one byte-compares `docs/keifu.js` against
+  `keifu.js` so the Pages copy cannot drift, and one type-checks the
+  hand-written `keifu.d.ts` against a sample consumer (runs where a
+  TypeScript compiler is available, SKIPs otherwise; CI installs it).
+- Docs: the README now states the `renderDetail` contract plainly —
+  returning an Element is recommended; a returned string is inserted
+  as HTML, so the host escapes untrusted values.
+
 ## 0.18.3 — 2026-12-03
 
 - On narrow screens the layout button group may now wrap within

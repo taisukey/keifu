@@ -149,7 +149,7 @@
     document.head.appendChild(s);
   }
 
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
   function mount(el, data, opts) {
     injectCSS();
@@ -1833,4 +1833,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.18.3";
+export const version = "0.18.4";

@@ -99,6 +99,7 @@ Options:
 
 - Callbacks: `onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`
 - Render hooks: `renderNode` (used by the graph and, as a thumbnail, by the cards view) and `renderDetail`
+- `renderDetail` may return an Element (recommended) or a string; a string is inserted as HTML, so escape any untrusted values before including them
 - `nodeStyle` — a per-property dictionary; host-supplied strings and colours
 - Layout display names lean to purpose — the `layoutForce` / `layoutHierarchy` / `layoutTimeline` strings, Spread / Tree / Time by default — while the API keeps the names `force` / `hierarchy` / `timeline`
 - TypeScript definitions are included (`keifu.d.ts`)
