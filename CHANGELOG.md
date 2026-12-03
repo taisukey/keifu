@@ -4,6 +4,15 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.18.3 — 2026-12-03
+
+- On narrow screens the layout button group may now wrap within
+  itself: below 560 px the group breaks between buttons, so the last
+  button (Placed) no longer runs off the right edge of the stage on
+  phones. Wider screens are unchanged — the group stays on one line,
+  and the iPad face verified for 0.18.2 is untouched. Found by a
+  real-device check on iPhone.
+
 ## 0.18.2 — 2026-12-03
 
 - The day slider no longer pushes the date out of the stage: the

@@ -94,6 +94,7 @@
       ".kf *{box-sizing:border-box}",
       ".kf-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}",
       ".kf-laygrp{display:inline-flex;gap:6px;flex-wrap:nowrap;flex:none}",
+      "@media (max-width:560px){.kf-laygrp{flex-wrap:wrap;max-width:100%}}",
       ".kf-date{white-space:nowrap;flex:none}",
       ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer;flex:none}",
       ".kf-bar select{flex:none}",
@@ -1832,4 +1833,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.18.2";
+export const version = "0.18.3";
