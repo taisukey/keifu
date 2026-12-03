@@ -127,7 +127,7 @@
       ".kf-events{margin-top:8px;font-size:12px}",
       ".kf-events div{padding:2px 0}",
       ".kf-events b{margin-right:8px}",
-      ".kf input[type=range]{flex:1;min-width:120px;accent-color:var(--kf-accent,#151516)}",
+      ".kf input[type=range]{width:170px;flex:none;accent-color:var(--kf-accent,#151516)}",
       ".kf-bar input[type=search]{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;min-width:110px}",
       ".kf-search-n{font-size:11px;color:var(--kf-muted,#777);min-width:14px}",
       ".kf-counts{font-size:11px;color:var(--kf-muted,#777);margin-left:6px}",
@@ -1830,5 +1830,5 @@
     return out.join("\n") + "\n";
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.18.1" };
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.18.2" };
 })(typeof window !== "undefined" ? window : this);

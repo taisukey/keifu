@@ -4,6 +4,15 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.18.2 — 2026-12-03
+
+- The day slider no longer pushes the date out of the stage: the
+  slider is a fixed-width, non-shrinking bar item (170 px) instead of
+  a flexible one. Legacy flex engines (iPad 3) treated the growing
+  slider as always fitting, so the row never wrapped and the date
+  spilled past the stage edge; with an honest width the bar wraps
+  between whole items. No other change.
+
 ## 0.18.1 — 2026-12-03
 
 - Toolbar buttons and the depth select no longer shrink: on legacy
