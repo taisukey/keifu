@@ -4,6 +4,14 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.18.1 — 2026-12-03
+
+- Toolbar buttons and the depth select no longer shrink: on legacy
+  flex engines (iPad 3) the labels of the view buttons and the Fit
+  button were clipped ("Gr", "Ca", "Fi") once the layout group stopped
+  giving way. Bar items now keep their size and the bar wraps between
+  whole items instead.
+
 ## 0.18.0 — 2026-12-03
 
 - New graph layout, Placed: nodes that carry coordinates in

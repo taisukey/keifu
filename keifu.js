@@ -94,7 +94,8 @@
       ".kf-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}",
       ".kf-laygrp{display:inline-flex;gap:6px;flex-wrap:nowrap;flex:none}",
       ".kf-date{white-space:nowrap;flex:none}",
-      ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
+      ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer;flex:none}",
+      ".kf-bar select{flex:none}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#151516);color:var(--kf-on-accent,#f7f7f8);border-color:transparent}",
       ".kf svg{display:block;width:100%;height:auto;touch-action:none}",
       ".kf-stage{position:relative}",
@@ -1829,5 +1830,5 @@
     return out.join("\n") + "\n";
   }
 
-  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.18.0" };
+  global.keifu = { mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.18.1" };
 })(typeof window !== "undefined" ? window : this);
