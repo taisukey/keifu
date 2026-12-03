@@ -122,5 +122,45 @@ check("depth All restores the whole chain",
   div2.querySelectorAll(".kf-node").length === 4);
 h2.destroy();
 
-console.log(failed ? "test-smoke: " + failed + " FAILED" : "test-smoke: all passed");
-process.exit(failed ? 1 : 0);
+/* Placed layout: meta.pos coordinates land on the stage (y up). */
+var div3 = document.createElement("div");
+document.body.appendChild(div3);
+var h3 = keifu.mount(div3, {
+  nodes: [
+    { id: "pa", label: "Origin", meta: { pos: [0, 0] } },
+    { id: "pb", label: "East", meta: { pos: [10, 0] } },
+    { id: "pc", label: "North", meta: { pos: [0, 10] } },
+    { id: "pd", label: "NoPos" }
+  ],
+  edges: [{ from: "pa", to: "pb" }, { from: "pa", to: "pc" }]
+}, { layout: "placed" });
+var layBtns = div3.querySelectorAll(".kf-laygrp button");
+check("layout group has 5 buttons", layBtns.length === 5);
+var placedBtn = null;
+layBtns.forEach(function (b) { if (b.textContent === "Placed") placedBtn = b; });
+check("Placed button is present and pressed",
+  !!placedBtn && placedBtn.getAttribute("aria-pressed") === "true");
+
+setTimeout(function () {
+  var posOf = function (label) {
+    var found = null;
+    div3.querySelectorAll(".kf-node").forEach(function (g) {
+      if (g.textContent.indexOf(label) >= 0) {
+        var m = /translate\(([-\d.]+),([-\d.]+)\)/.exec(g.getAttribute("transform") || "");
+        if (m) found = { x: parseFloat(m[1]), y: parseFloat(m[2]) };
+      }
+    });
+    return found;
+  };
+  var pa = posOf("Origin"), pb = posOf("East"), pc = posOf("North"), pd = posOf("NoPos");
+  check("placed renders all 4 nodes", div3.querySelectorAll(".kf-node").length === 4);
+  check("placed x follows pos x", !!pa && !!pb && pb.x > pa.x);
+  check("placed y is flipped (pos y up)", !!pa && !!pc && pc.y < pa.y);
+  check("placed min corner sits at the stage margin",
+    !!pa && Math.abs(pa.x - 60) < 0.01 && Math.abs(pc.y - 46) < 0.01);
+  check("node without pos still gets a position", !!pd);
+  h3.destroy();
+
+  console.log(failed ? "test-smoke: " + failed + " FAILED" : "test-smoke: all passed");
+  process.exit(failed ? 1 : 0);
+}, 700);

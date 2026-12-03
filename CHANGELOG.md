@@ -4,6 +4,17 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.18.0 — 2026-12-03
+
+- New graph layout, Placed: nodes that carry coordinates in
+  `meta.pos` (`[x, y]`, y pointing up) are drawn at those coordinates,
+  normalised into the stage; nodes without coordinates are arranged on
+  a circle. The toolbar's layout buttons are now Spread / Tree / Time /
+  Layers / Placed.
+- Toolbar polish: the layout button group no longer splits across
+  lines (it moves to the next line as one piece), and the date beside
+  the day slider no longer breaks in the middle.
+
 ## 0.17.1 — 2026-12-03
 
 - Layers layout internals: two helper functions declared inside a block

@@ -18,7 +18,7 @@
      opts: {strings:{...}, colors:{kindOrGroup: cssColor},
             onSelect(id), onHover(id|null), onDragEnd(id),
             onViewChange(view), onDayChange(day), view:"graph",
-            layout:"force"|"hierarchy"|"timeline",
+            layout:"force"|"hierarchy"|"timeline"|"layered"|"placed",
             tone:"std"|"dark"|"mono",
             nodeStyle:{kindOrGroup:{color,radius,shape}},
             renderNode(node,{color,radius,svgNS}) -> SVGElement,
@@ -80,7 +80,7 @@
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
     search: "Search", counts: "{n} nodes · {e} edges · {d} days",
-    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time", layoutLayered: "Layers",
+    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time", layoutLayered: "Layers", layoutPlaced: "Placed",
     depth: "Depth", depthAll: "All"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
@@ -93,7 +93,8 @@
       ".kf{font-size:13px;line-height:1.5;font-family:var(--kf-font,ui-monospace,SFMono-Regular,Menlo,monospace);font-weight:normal;font-style:normal;font-variant:normal;color:var(--kf-fg,inherit);background:var(--kf-bg,transparent)}",
       ".kf *{box-sizing:border-box}",
       ".kf-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}",
-      ".kf-laygrp{display:inline-flex;gap:6px;flex-wrap:wrap}",
+      ".kf-laygrp{display:inline-flex;gap:6px;flex-wrap:nowrap;flex:none}",
+      ".kf-date{white-space:nowrap;flex:none}",
       ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#151516);color:var(--kf-on-accent,#f7f7f8);border-color:transparent}",
       ".kf svg{display:block;width:100%;height:auto;touch-action:none}",
@@ -309,7 +310,7 @@
     });
     var layBtns = {};
     var layGrp = document.createElement("span"); layGrp.className = "kf-laygrp";
-    [["force", S.layoutForce], ["hierarchy", S.layoutHierarchy], ["timeline", S.layoutTimeline], ["layered", S.layoutLayered]].forEach(function (pair) {
+    [["force", S.layoutForce], ["hierarchy", S.layoutHierarchy], ["timeline", S.layoutTimeline], ["layered", S.layoutLayered], ["placed", S.layoutPlaced]].forEach(function (pair) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = pair[1];
       b.setAttribute("aria-pressed", state.layout === pair[0] ? "true" : "false");
@@ -326,7 +327,7 @@
     playBtn.addEventListener("click", togglePlay);
     var slider = document.createElement("input"); slider.type = "range"; slider.min = 0; slider.step = 1;
     slider.addEventListener("input", function () { stopPlay(); setDay(days[Number(slider.value)], true); });
-    var dateEl = document.createElement("span");
+    var dateEl = document.createElement("span"); dateEl.className = "kf-date";
     bar.appendChild(playBtn); bar.appendChild(slider); bar.appendChild(dateEl);
     var searchInput = document.createElement("input");
     searchInput.type = "search"; searchInput.className = "kf-search";
@@ -449,7 +450,7 @@
     }
     var VIEW_ORDER = { graph: 0, cards: 1, tree: 2 };
     function applyLayout(name) {
-      if (["force", "hierarchy", "timeline", "layered"].indexOf(name) < 0) return;
+      if (["force", "hierarchy", "timeline", "layered", "placed"].indexOf(name) < 0) return;
       state.layout = name;
       Object.keys(layBtns).forEach(function (k) { layBtns[k].setAttribute("aria-pressed", k === name ? "true" : "false"); });
       if (state.view === "graph") renderBody();
@@ -587,8 +588,8 @@
           memo[id] = d; return d;
         }
       if (state.layout === "layered") {
-        /* PROTOTYPE (workshop only): columns by group in first-appearance
-           order, barycenter sweeps to reduce edge crossings. */
+        /* Columns by group in first-appearance order, barycenter
+           sweeps to reduce edge crossings. */
         var cols = [], colOf = Object.create(null);
         vis.forEach(function (nd) {
           var g = nd.group || "";
@@ -649,6 +650,32 @@
             nd.x = x; nd.y = (j + 0.5) * H / col.length;
             nd.vx = 0; nd.vy = 0;
           });
+        });
+      } else if (state.layout === "placed") {
+        /* Nodes with meta.pos [x, y] are placed by those coordinates
+           (y up, normalised into the stage); the rest go on a circle. */
+        var placed = [], unplaced = [];
+        vis.forEach(function (nd) {
+          if (nd.meta && nd.meta.pos && nd.meta.pos.length >= 2) placed.push(nd); else unplaced.push(nd);
+        });
+        if (placed.length) {
+          var mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity;
+          placed.forEach(function (nd) {
+            mnx = Math.min(mnx, nd.meta.pos[0]); mxx = Math.max(mxx, nd.meta.pos[0]);
+            mny = Math.min(mny, nd.meta.pos[1]); mxy = Math.max(mxy, nd.meta.pos[1]);
+          });
+          var sx = mxx > mnx ? (W - 120) / (mxx - mnx) : 0, sy = mxy > mny ? (H - 92) / (mxy - mny) : 0;
+          placed.forEach(function (nd) {
+            nd.x = sx ? 60 + (nd.meta.pos[0] - mnx) * sx : W / 2;
+            nd.y = sy ? 46 + (mxy - nd.meta.pos[1]) * sy : H / 2;
+            nd.vx = 0; nd.vy = 0;
+          });
+        }
+        unplaced.forEach(function (nd, j) {
+          var a = unplaced.length <= 1 ? -Math.PI / 2 : (j / unplaced.length) * Math.PI * 2 - Math.PI / 2;
+          nd.x = W / 2 + Math.cos(a) * Math.min(W, H) * 0.3;
+          nd.y = H / 2 + Math.sin(a) * Math.min(W, H) * 0.3;
+          nd.vx = 0; nd.vy = 0;
         });
       }
     }
@@ -1804,4 +1831,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.17.1";
+export const version = "0.18.0";
