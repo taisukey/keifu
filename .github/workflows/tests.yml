@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save acorn@8 jsdom@25
+      - run: npm install --no-save acorn@8 jsdom@25 typescript@5
       - run: node tests/run.js
