@@ -4,6 +4,16 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.19.1 — 2026-12-05
+
+- Label collision pass: in the layouts whose labels sit centred under
+  their dots (Spread, Hierarchy, Time, Placed), two neighbouring labels
+  at the same height could print over each other. Labels are now
+  stepped down one line at a time (up to three) until they clear the
+  labels already placed, once the picture comes to rest. Nothing moves
+  while an animation is running, and the offset is recomputed from the
+  base position on every pass, so re-renders never accumulate it.
+
 ## 0.19.0 — 2026-12-05
 
 - Diff mode: `setDiff(from, to)` highlights what changed in the window

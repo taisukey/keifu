@@ -766,6 +766,7 @@
         var dc = state.diff ? diffClass[n.id] : null;
         g.setAttribute("class", "kf-node" + (n.superseded ? " ghost" : "") + (dc ? " df-" + dc : ""));
         var r = radiusOf(n), inner = null;
+        var labelEl = null;
         if (opts.renderNode) {
           try { inner = opts.renderNode(n, { color: colorOf(n), radius: r, svgNS: NS }); } catch (err) { inner = null; }
         }
@@ -802,6 +803,7 @@
           } else {
             t.textContent = n.label;
             t.setAttribute("y", r + 13);
+            labelEl = t;
           }
           g.appendChild(shape); g.appendChild(t);
           if (dc && dc !== "same") {
@@ -814,7 +816,7 @@
           }
         }
         svg.appendChild(g);
-        nodeEls.push({ el: g, n: n });
+        nodeEls.push({ el: g, n: n, label: labelEl });
         attachDrag(g, n, svg);
         addPointer(g, "enter", function () { if (opts.onHover) opts.onHover(n.id); });
         addPointer(g, "leave", function () { if (opts.onHover) opts.onHover(null); });
@@ -879,9 +881,48 @@
         });
         draw();
         if (t < 1) state.morphRaf = requestAnimationFrame(frame);
-        else { state.morphRaf = null; if (state.selected) centreOn(state.selected); }
+        else { state.morphRaf = null; resolveLabels(); if (state.selected) centreOn(state.selected); }
       }
       state.morphRaf = requestAnimationFrame(frame);
+    }
+    function labelWidth(s) {
+      /* Estimated advance width at the 11px label size: wide glyphs
+         (CJK etc.) count a full em, the rest about 0.56em. Deliberately
+         a touch generous so borderline pairs still get separated. */
+      var w = 0;
+      for (var i = 0; i < s.length; i++) w += s.charCodeAt(i) > 0xFF ? 11 : 6.2;
+      return w;
+    }
+    function resolveLabels() {
+      /* Label collision pass (0.19.1): in the layouts whose labels sit
+         centred under their dots, two neighbours at the same height can
+         print over each other. Estimate each label's box from its text,
+         walk top-to-bottom, and step a label down one line (13px, up to
+         3 steps) while it overlaps an already-placed label. Runs when
+         the picture is at rest — after a layout settles, at a morph's
+         end, and on plain draws — never mid-animation. Idempotent: the
+         offset is recomputed from the base position every time. */
+      var items = [];
+      nodeEls.forEach(function (o) {
+        if (!o.label) return;
+        items.push({ o: o, base: radiusOf(o.n) + 13, w: labelWidth(o.n.label || "") });
+      });
+      items.sort(function (a, b) { return (a.o.n.y - b.o.n.y) || (a.o.n.x - b.o.n.x); });
+      var placed = [];
+      items.forEach(function (it) {
+        var shift = 0, tries = 0;
+        var hits = function () {
+          var x0 = it.o.n.x - it.w / 2, x1 = it.o.n.x + it.w / 2, y = it.o.n.y + it.base + shift;
+          for (var i = 0; i < placed.length; i++) {
+            var q = placed[i];
+            if (x0 < q.x1 && x1 > q.x0 && Math.abs(y - q.y) < 12) return true;
+          }
+          return false;
+        };
+        while (hits() && tries < 3) { shift += 13; tries++; }
+        it.o.label.setAttribute("y", it.base + shift);
+        placed.push({ x0: it.o.n.x - it.w / 2, x1: it.o.n.x + it.w / 2, y: it.o.n.y + it.base + shift });
+      });
     }
     function draw() {
       edgeEls.forEach(function (e) {
@@ -892,6 +933,7 @@
       nodeEls.forEach(function (o) {
         o.el.setAttribute("transform", "translate(" + o.n.x + "," + o.n.y + ")");
       });
+      if (!state.raf && !state.morphRaf) resolveLabels();
     }
     function bhRepulsion(vis) {
       var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -999,7 +1041,7 @@
         if (motionReduced()) { state.raf = null; settleSync(); } /* preference turned on mid-animation: stop animating */
         else { state.raf = requestAnimationFrame(tick); }
       }
-      else { state.raf = null; }
+      else { state.raf = null; if (!state.syncing) resolveLabels(); }
     }
     function motionReduced() {
       return typeof window !== "undefined" && !!window.matchMedia &&
@@ -1906,4 +1948,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.19.0";
+export const version = "0.19.1";
