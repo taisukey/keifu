@@ -77,7 +77,7 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
 </p>
 <p class="muted">上のグラフをデータとして見ると — keifu が必要とするのは、この JSON だけです:</p>
 <pre id="dataOut"></pre>
-<pre id="out"></pre>
+<pre id="out" hidden></pre>
 <p class="muted" id="outMsg"></p>
 <footer>keifu プレイグラウンド · <a href="index.ja.html">keifu</a> · <a href="demo.ja.html">ライブデモ</a> · <a href="edit.ja.html">エディタ</a> · <a href="guide.ja.html">ガイド</a> · <a href="https://github.com/taisukey/keifu">GitHub</a>
 このページにも Cookie やトラッキングはありません。</footer>
@@ -337,6 +337,7 @@ document.getElementById("shareBtn").onclick = function () {
 };
 document.getElementById("embedBtn").onclick = function () {
   if (!current) { outMsg.textContent = "まだ埋め込めるものがありません — テキストを解析できません。"; return; }
+  outEl.hidden = false;
   outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js"><\/script>\n'
     + '<div id="keifu-app"></div>\n'
     + '<script>\n  keifu.mount(document.getElementById("keifu-app"), '

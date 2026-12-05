@@ -77,7 +77,7 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
 </p>
 <p class="muted">The graph above, as data — this JSON is all keifu needs:</p>
 <pre id="dataOut"></pre>
-<pre id="out"></pre>
+<pre id="out" hidden></pre>
 <p class="muted" id="outMsg"></p>
 <footer>keifu playground · <a href="./">keifu</a> · <a href="demo.html">live demo</a> · <a href="edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://github.com/taisukey/keifu">GitHub</a>
 No cookies, no tracking on this page either.</footer>
@@ -337,6 +337,7 @@ document.getElementById("shareBtn").onclick = function () {
 };
 document.getElementById("embedBtn").onclick = function () {
   if (!current) { outMsg.textContent = "nothing to embed yet \u2014 the text does not parse."; return; }
+  outEl.hidden = false;
   outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js"><\/script>\n'
     + '<div id="keifu-app"></div>\n'
     + '<script>\n  keifu.mount(document.getElementById("keifu-app"), '
