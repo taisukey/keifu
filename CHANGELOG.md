@@ -4,6 +4,24 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.19.0 — 2026-12-05
+
+- Diff mode: `setDiff(from, to)` highlights what changed in the window
+  (from, to] — new nodes, replaced nodes (a successor arriving via a
+  derive edge) and gone nodes light up while the rest sink back.
+  `diffSummary()` returns the counts and `diffDetail()` the per-node
+  classes, and the mount option `diff: [from, to]` applies a diff from
+  the first paint, for hosts that render statically and never call
+  `setDiff`.
+- A node that left without a successor can carry the day it left in
+  `meta.out`. A superseded node with neither a successor nor `meta.out`
+  left on an unknown day: it counts as gone only when the window
+  covers every day it could have left on, and as a fourth class,
+  "unknown", otherwise. When a node is both born and replaced inside
+  one window, "new" wins.
+- Types: the diff methods, the `diff` mount option and the
+  `KeifuDiffClass` type are in `keifu.d.ts`.
+
 ## 0.18.5 — 2026-12-05
 
 - The hierarchy layout's display name is now "Hierarchy" (was "Tree").

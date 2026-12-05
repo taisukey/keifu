@@ -112,6 +112,19 @@
       ".kf-node.dim,.kf-edge.dim{opacity:.15}",
       ".kf-node.ghost{opacity:.35}",
       ".kf-node.ghost .kf-dot{stroke-dasharray:3 3}",
+      ".kf-node.df-same{opacity:.22}",
+      ".kf-node.df-new .kf-dot{stroke:#059669;stroke-width:3.5}",
+      ".kf-node.df-rep .kf-dot{stroke:#d97706;stroke-width:3.5}",
+      ".kf-node.df-gone{opacity:.55}",
+      ".kf-node.df-gone .kf-dot{stroke:#dc2626;stroke-width:2.5}",
+      ".kf-node.df-gone text{text-decoration:line-through}",
+      ".kf-node.df-unknown{opacity:.55}",
+      ".kf-node.df-unknown .kf-dot{stroke:#8a8a8f;stroke-width:2.5;stroke-dasharray:4 3}",
+      ".kf-node.df-new .kf-dot,.kf-node.df-rep .kf-dot,.kf-node.df-gone .kf-dot,.kf-node.df-unknown .kf-dot,.kf-node.df-same .kf-dot{fill:#dcdce0}",
+      ".kf-edge.df-same{opacity:.15}",
+      ".kf-edge.df-new{stroke:#059669;stroke-width:2.4}",
+      ".kf-edge.df-gone{stroke:#dc2626;stroke-dasharray:4 4;opacity:.65}",
+      ".kf-edge.df-unknown{opacity:.35}",
       ".kf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}",
       ".kf-card{border:1px solid var(--kf-border,#8886);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;background:transparent;color:inherit;font:inherit}",
       ".kf-card b{display:block;font-size:13px}",
@@ -163,6 +176,7 @@
     var W = 640, H = 420;
     var state = {
       view: opts.view || "graph", day: Infinity, selected: null,
+      diff: (opts.diff && typeof opts.diff[0] === "number" && typeof opts.diff[1] === "number" && isFinite(opts.diff[0]) && isFinite(opts.diff[1])) ? { from: opts.diff[0], to: opts.diff[1] } : null,
       timer: null, raf: null,
       vb: { x: 0, y: 0, w: W },
       filterFn: null, collapsed: Object.create(null), highlightId: null,
@@ -683,7 +697,34 @@
     }
 
     var edgeEls = [], nodeEls = [];
+    var diffClass = {};
+    function computeDiff() {
+      diffClass = {};
+      if (!state.diff) return;
+      var lo = Math.min(state.diff.from, state.diff.to), hi = Math.max(state.diff.from, state.diff.to);
+      var inWin = function (d) { return d != null && d > lo && d <= hi; };
+      N.forEach(function (n) {
+        if (n.day > hi) { diffClass[n.id] = "future"; return; }
+        if (inWin(n.day)) { diffClass[n.id] = "new"; return; }
+        var hasSucc = false, succInWin = false;
+        E.forEach(function (e) {
+          if (e.type === "derive" && e.from === n.id) {
+            hasSucc = true;
+            if (inWin(e.day)) succInWin = true;
+          }
+        });
+        if (succInWin) { diffClass[n.id] = "rep"; return; }
+        var out = n.meta && n.meta.out;
+        if (!hasSucc && out != null && inWin(out)) { diffClass[n.id] = "gone"; return; }
+        if (!hasSucc && out == null && n.superseded) {
+          diffClass[n.id] = (days.length && lo <= n.day && hi >= days[days.length - 1]) ? "gone" : "unknown";
+          return;
+        }
+        diffClass[n.id] = "same";
+      });
+    }
     function renderGraph() {
+      computeDiff();
       if (state.morphRaf) { cancelAnimationFrame(state.morphRaf); state.morphRaf = null; }
       var kfLastGroup = null;
       if (state.layout === "layered") {
@@ -698,7 +739,16 @@
       E.forEach(function (e) {
         if (!visEdge(e)) return;
         var ln = document.createElementNS(NS, "line");
-        ln.setAttribute("class", "kf-edge" + (e.type === "derive" ? " derive" : ""));
+        var eCls = "kf-edge" + (e.type === "derive" ? " derive" : "");
+        if (state.diff) {
+          var lo2 = Math.min(state.diff.from, state.diff.to), hi2 = Math.max(state.diff.from, state.diff.to);
+          var ca = diffClass[e.from], cb = diffClass[e.to];
+          if (e.day != null && e.day > lo2 && e.day <= hi2) eCls += " df-new";
+          else if (ca === "gone" || cb === "gone") eCls += " df-gone";
+          else if (ca === "unknown" || cb === "unknown") eCls += " df-unknown";
+          else if (ca === "same" && cb === "same") eCls += " df-same";
+        }
+        ln.setAttribute("class", eCls);
         svg.appendChild(ln);
         var item = { el: ln, a: byId[e.from], b: byId[e.to], label: null };
         if (e.qty != null || e.label) {
@@ -713,7 +763,8 @@
       N.forEach(function (n) {
         if (!visNode(n)) return;
         var g = document.createElementNS(NS, "g");
-        g.setAttribute("class", "kf-node" + (n.superseded ? " ghost" : ""));
+        var dc = state.diff ? diffClass[n.id] : null;
+        g.setAttribute("class", "kf-node" + (n.superseded ? " ghost" : "") + (dc ? " df-" + dc : ""));
         var r = radiusOf(n), inner = null;
         if (opts.renderNode) {
           try { inner = opts.renderNode(n, { color: colorOf(n), radius: r, svgNS: NS }); } catch (err) { inner = null; }
@@ -753,6 +804,14 @@
             t.setAttribute("y", r + 13);
           }
           g.appendChild(shape); g.appendChild(t);
+          if (dc && dc !== "same") {
+            var bd = document.createElementNS(NS, "text");
+            bd.setAttribute("x", r + 3); bd.setAttribute("y", -r - 1);
+            bd.setAttribute("font-size", "13"); bd.setAttribute("font-weight", "700");
+            bd.setAttribute("fill", dc === "new" ? "#059669" : dc === "rep" ? "#d97706" : dc === "unknown" ? "#8a8a8f" : "#dc2626");
+            bd.textContent = dc === "new" ? "+" : dc === "rep" ? "\u21bb" : dc === "unknown" ? "?" : "\u2212";
+            g.appendChild(bd);
+          }
         }
         svg.appendChild(g);
         nodeEls.push({ el: g, n: n });
@@ -1209,6 +1268,20 @@
         slider.max = Math.max(0, days.length - 1); slider.value = Math.max(0, days.length - 1);
         if (days.length) dateEl.textContent = dayLabel(state.day);
         renderBody(); renderEvents();
+      },
+      setDiff: function (from, to) {
+        state.diff = (typeof from === "number" && typeof to === "number" && isFinite(from) && isFinite(to)) ? { from: from, to: to } : null;
+        if (state.view === "graph") renderGraph();
+      },
+      diffSummary: function () {
+        var s = { "new": 0, rep: 0, gone: 0, same: 0, unknown: 0 };
+        Object.keys(diffClass).forEach(function (k) { if (s[diffClass[k]] != null) s[diffClass[k]]++; });
+        return s;
+      },
+      diffDetail: function () {
+        var c = {};
+        Object.keys(diffClass).forEach(function (k) { c[k] = diffClass[k]; });
+        return c;
       },
       setDay: function (d) {
         /* Host-side day control: accepts a day value from the data model.
@@ -1833,4 +1906,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.18.5";
+export const version = "0.19.0";

@@ -24,6 +24,7 @@ keifu（系譜）：
 - ノードとエッジを JSON で渡すと、グラフ／カード／ツリーの3つの見方で描く小さなビューア
 - 依存ゼロの JavaScript 1ファイル、ビルド不要
 - 日付（`day`）があれば系譜まで描く：再生できるタイムライン、派生（derive）のエッジ、置き換えられたノードのゴースト表示
+- 差分モードは2つの日付を比べる：あいだで変わった部分（追加・差替・廃止・時期不明）だけが光り、それ以外は薄く沈む
 - グラフはホイール／ピンチ／右下の＋/−ボタンで拡大縮小、背景のドラッグで移動
 - ツールバーの検索はラベル・id・グループ名への部分一致（大文字小文字を区別しない）で、一致しないものを薄くする
 - 深さセレクタで、根から表示する世代数を絞れる（すべて／1〜5）
@@ -67,6 +68,7 @@ h.focus("prt");
 `mount` はハンドルを返します：
 
 - データと時間軸：`setData`／`setDay`（時間軸をホストから駆動）／`play`・`pause`（再生もホストから）
+- 差分：`setDiff(from, to)`／`diffSummary()`／`diffDetail()`（窓は (from, to]。後継なく抜けたノードは抜けた日を `meta.out` に書ける。mount の `diff: [from, to]` で最初の描画から差分にもできる）
 - 選択と表示：`select`／`focus`／`filter`／`expand`／`collapse`／`setLayout`／`setTone`／`setTheme`
 - 書き出し：`exportSVG()`／`exportDOT()`／`exportMermaid()`／`exportTimeline()`
 - テキスト書き出しは3形式とも往復できる（`keifu.toMermaid`／`keifu.toTimeline` が純粋関数版）。入口側も Mermaid の click 文と DOT の URL 属性が `meta.url` を運ぶ

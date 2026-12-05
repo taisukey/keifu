@@ -60,6 +60,8 @@ export interface KeifuRenderHelpers {
 }
 
 export type KeifuView = "graph" | "cards" | "tree";
+/** Diff classification of a node for the window passed to setDiff. */
+export type KeifuDiffClass = "new" | "rep" | "gone" | "same" | "unknown" | "future";
 export type KeifuLayout = "force" | "hierarchy" | "timeline" | "layered" | "placed";
 export type KeifuTone = "std" | "dark" | "mono";
 
@@ -72,6 +74,9 @@ export interface KeifuTheme {
 export interface KeifuOptions {
   view?: KeifuView;
   layout?: KeifuLayout;
+  /** Initial diff window [from, to], applied from the first paint
+   *  (for hosts that render statically and never call setDiff). */
+  diff?: [number, number];
   tone?: KeifuTone;
   theme?: KeifuTheme;
   strings?: Partial<{
@@ -100,6 +105,25 @@ export interface KeifuHandle {
   /** Set the current day (a day value from the data model). Snaps to the
    *  latest day not after the value; null means the latest day. */
   setDay(day: number | null): void;
+  /** Compare two days and highlight what changed in the window
+   *  (from, to]: new nodes, replaced nodes (a successor arriving via a
+   *  derive edge — the edge's day is the day the successor took over)
+   *  and gone nodes light up; the rest sink. When a node is both born
+   *  and replaced inside the window, "new" wins. A node that left
+   *  without a successor is dated by meta.out (when a successor
+   *  exists, the derive edge's day governs and meta.out is not
+   *  consulted). A superseded node with neither a successor nor
+   *  meta.out left on an unknown day: it is "gone" only when the
+   *  window covers every day it could have left on, and "unknown"
+   *  otherwise. Pass null (or non-finite numbers) to clear.
+   *  Graph view only. */
+  setDiff(from: number | null, to?: number | null): void;
+  /** Counts of the current diff classification (all zero when no
+   *  diff is active). "future" nodes are not counted. */
+  diffSummary(): { new: number; rep: number; gone: number; same: number; unknown: number };
+  /** The current diff classification by node id (empty when no diff
+   *  is active). */
+  diffDetail(): Record<string, KeifuDiffClass>;
   /** Start timeline playback (the same motion as the play button;
    *  under prefers-reduced-motion it jumps to the last day instead). */
   play(): void;

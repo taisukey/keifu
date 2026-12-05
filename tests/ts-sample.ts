@@ -13,6 +13,7 @@ const data: KeifuData = {
 const el = document.getElementById("app")!;
 const handle: KeifuHandle = mount(el, data, {
   layout: "hierarchy",
+  diff: [0, 1],
   tone: "mono",
   nodeStyle: { part: { shape: "rect", radius: 14 } },
   onSelect: (id: string) => console.log("selected", id),
@@ -21,6 +22,11 @@ const handle: KeifuHandle = mount(el, data, {
 });
 
 handle.focus("b");
+handle.setDiff(0, 1);
+const diffCounts = handle.diffSummary();
+const diffById = handle.diffDetail();
+console.log(diffCounts.gone, Object.keys(diffById).length);
+handle.setDiff(null);
 handle.setLayout("timeline");
 handle.setLayout("placed");
 handle.filter((n) => n.kind !== "part");
