@@ -58,6 +58,7 @@ keifu 自身がこの手順で公開された（GitHub → Pages → npm）。�
 ## 4. 公開後
 
 - [ ] 同期記録（snapshot sync record）にコミット SHA と対象パスを残す
+- [ ] 工房ミラー（`~/workspace/chat-map-next/keifu/` の keifu.js／keifu.mjs／keifu.d.ts）を正本へ同期する（試作の土台が版ずれしないように。2026-12-05 監査第5ラウンドで追加）
 - [ ] 記録の締め（手元のノートやダッシュボードへの反映）は作者の選択で
 
 ## 止めどころ
