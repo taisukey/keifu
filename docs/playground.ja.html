@@ -40,6 +40,7 @@ button.btn{font:inherit;background:none;color:inherit;cursor:pointer}
 .lockup .typed{color:var(--color-fg3);font-weight:400}
 @media (prefers-reduced-motion: reduce){.lockup .cursor{animation:none}}
 button.btn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+select{font:inherit;background:transparent;color:inherit;border:1px solid var(--color-line);padding:5px 6px;margin:0 4px}
 body.dragover{outline:3px dashed var(--color-fg);outline-offset:-8px}
 textarea{width:100%;font:inherit;font-size:12px;line-height:1.6;background:transparent;color:inherit;border:1px solid var(--color-line);padding:8px}
 pre{overflow:auto;border:1px solid var(--color-line-soft);padding:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -60,15 +61,16 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"></span></span></div>
 <p class="muted" style="margin-top:14px"><a href="https://studiotico.com/">studiotico.com</a> によるオープンソースライブラリ</p>
 <h1># keifu プレイグラウンド</h1>
-<p>keifu が読める形なら何でも貼り付けてください — タイムライン、Mermaid、GraphViz（DOT）、JSON、CSV — 入力するそばからグラフが描き直されます。ファイルをこのページのどこへでもドロップしても読み込めます（.json / .mmd / .dot / .gv / .csv / .txt）。読み込みはローカルで完結し、アップロードはされません。しっくりきたら持ち帰りましょう: テキストをそのまま運ぶ共有リンクか、自分のページに貼る埋め込みコードです。</p>
+<p>keifu が読める形なら何でも貼り付けてください — タイムライン、Mermaid、GraphViz（DOT）、JSON、CSV — 入力するそばからグラフが描き直されます。ファイルをこのページのどこへでもドロップしても読み込めます（.json / .mmd / .dot / .gv / .csv / .txt）。読み込みはローカルで完結し、アップロードはされません。しっくりきたら持ち帰りましょう: テキストをそのまま運ぶ共有リンクか、自分のページに貼る埋め込みコードです。データに day があれば、グラフ下の比較行で、2つの日のあいだに変わった部分だけを光らせられます。</p>
 <p>
-<button class="btn" type="button" id="presetParts">部品リスト（JSON）</button><button class="btn" type="button" id="presetFamily">家系図（Mermaid）</button><button class="btn" type="button" id="presetVersions">版の系譜（タイムライン）</button><button class="btn" type="button" id="presetBlank">白紙から</button><button class="btn" type="button" id="modeBtn">mode: system</button>
+<button class="btn" type="button" id="presetParts">部品リスト（JSON）</button><button class="btn" type="button" id="presetFamily">家系図（Mermaid）</button><button class="btn" type="button" id="presetVersions">版の系譜（タイムライン）</button><button class="btn" type="button" id="presetStory">改訂の物語（JSON）</button><button class="btn" type="button" id="presetBlank">白紙から</button><button class="btn" type="button" id="modeBtn">mode: system</button>
 </p>
 <p><a href="playground.html">English</a> · <b>日本語</b></p>
 <p><textarea id="src" rows="11" spellcheck="false"></textarea></p>
 <p><button class="btn" type="button" id="fileBtn">ファイルを読み込む</button><input type="file" id="fileIn" accept=".json,.csv,.dot,.gv,.mmd,.txt" hidden><span class="muted">対応ファイル： JSON、Mermaid、GraphViz（DOT）、タイムライン、CSV（<b>from,to</b> 列。label / qty / type は任意）。ドラッグ&amp;ドロップはページ全体で有効です。</span></p>
 <p><span class="muted" id="msg" aria-live="polite"></span></p>
 <div class="box" id="view"></div>
+<p id="diffRow" hidden><span class="muted">日を比べる</span><select id="diffFrom" aria-label="from"></select>→<select id="diffTo" aria-label="to"></select><button class="btn" type="button" id="diffBtn" aria-pressed="false">比べる</button> <span class="muted" id="diffMsg" aria-live="polite"></span></p>
 <h2>## 持ち帰る</h2>
 <p>
 <button class="btn" type="button" id="shareBtn">共有リンク</button><button class="btn" type="button" id="embedBtn">埋め込みコード</button><button class="btn" type="button" id="codepenBtn">CodePen で開く</button><button class="btn" type="button" id="copyOut">コピー</button>
@@ -101,6 +103,44 @@ var PRESETS = {
   }, null, 2),
   family: "flowchart TD\n  subgraph hoshino\n    GEN[Genichiro Hoshino] -.-> KEN[Kenta Hoshino]\n    GEN -.-> MIS[Misaki Hoshino]\n    KEN -.-> AOI[Aoi Hoshino]\n    KEN -.-> RIK[Riku Hoshino]\n    MIS -.-> SOR[Sora Hoshino]\n  end",
   versions: "# keifu releases\n2026-11-26 v0.5.0 first npm release @v050\n2026-11-27 v0.7.0 Mermaid import @v070\n2026-11-28 v0.9.0 DOT import @v090\n2026-11-28 v0.10.0 timeline import @v0100\n2026-12-01 v0.12.0 search and setDay @v0120\n2026-12-01 v0.14.0 depth selector @v0140",
+  story: JSON.stringify({
+    dates: ["初版", "改訂1", "改訂2"],
+    nodes: [
+      { id: "eng", label: "エンジンASSY", group: "組立", day: 0, kind: "root" },
+      { id: "cyl", label: "シリンダー", group: "吸排気", day: 0 },
+      { id: "head", label: "ヘッド", group: "吸排気", day: 0 },
+      { id: "crk", label: "クランク", group: "回転系", day: 0 },
+      { id: "pst", label: "ピストン φ52", group: "回転系", day: 0, superseded: true, meta: { out: 1 } },
+      { id: "pst2", label: "ピストン φ52.5", group: "回転系", day: 1 },
+      { id: "rng", label: "リングセット", group: "回転系", day: 0 },
+      { id: "pin", label: "ピストンピン", group: "回転系", day: 0, superseded: true, meta: { out: 2 } },
+      { id: "pin2", label: "軽量ピン", group: "回転系", day: 2 },
+      { id: "cir", label: "サークリップ", group: "回転系", day: 0 },
+      { id: "rod", label: "コンロッド", group: "回転系", day: 1 },
+      { id: "gsk", label: "ガスケット", group: "補器", day: 0, superseded: true, meta: { out: 1 } },
+      { id: "osl", label: "オイルシール", group: "補器", day: 0, superseded: true }
+    ],
+    edges: [
+      { from: "eng", to: "cyl", qty: 1, day: 0 },
+      { from: "eng", to: "head", qty: 1, day: 0 },
+      { from: "eng", to: "crk", qty: 1, day: 0 },
+      { from: "eng", to: "gsk", qty: 1, day: 0 },
+      { from: "eng", to: "osl", qty: 2, day: 0 },
+      { from: "cyl", to: "pst", qty: 1, day: 0 },
+      { from: "cyl", to: "pst2", qty: 1, day: 1 },
+      { from: "pst", to: "pst2", type: "derive", day: 1 },
+      { from: "pst", to: "rng", qty: 1, day: 0 },
+      { from: "pst2", to: "rng", qty: 1, day: 1 },
+      { from: "pst", to: "pin", qty: 1, day: 0 },
+      { from: "pst2", to: "pin", qty: 1, day: 1 },
+      { from: "pst2", to: "pin2", qty: 1, day: 2 },
+      { from: "pin", to: "pin2", type: "derive", day: 2 },
+      { from: "pin", to: "cir", qty: 2, day: 0 },
+      { from: "pin2", to: "cir", qty: 2, day: 2 },
+      { from: "crk", to: "rod", qty: 1, day: 1 },
+      { from: "rod", to: "pin", qty: 1, day: 1 }
+    ]
+  }, null, 2),
   blank: "# my lineage\n2026-01-01 first step @a\n2026-02-01 second step @b"
 };
 var NAMES = { json: "JSON", mermaid: "Mermaid", dot: "DOT", timeline: "タイムライン", csv: "CSV" };
@@ -181,6 +221,7 @@ function render() {
   document.getElementById("dataOut").textContent = JSON.stringify(data, null, 2);
   if (handle) handle.destroy();
   handle = keifu.mount(document.getElementById("view"), data, {});
+  setupDiff(data);
   msgEl.textContent = NAMES[kind] + "として読み取りました: " + data.nodes.length + " 個のノード、" + data.edges.length + " 本のエッジ。下のグラフはライブです — ドラッグ、ズーム、表示の切り替えができます。";
 }
 srcEl.addEventListener("input", function () {
@@ -188,6 +229,7 @@ srcEl.addEventListener("input", function () {
   timer = setTimeout(render, 250);
 });
 function loadPreset(name) {
+  if (name === "story") pendingDiff = true;
   srcEl.value = PRESETS[name];
   outEl.textContent = ""; outMsg.textContent = "";
   render();
@@ -195,7 +237,62 @@ function loadPreset(name) {
 document.getElementById("presetParts").onclick = function () { loadPreset("parts"); };
 document.getElementById("presetFamily").onclick = function () { loadPreset("family"); };
 document.getElementById("presetVersions").onclick = function () { loadPreset("versions"); };
+document.getElementById("presetStory").onclick = function () { loadPreset("story"); };
 document.getElementById("presetBlank").onclick = function () { loadPreset("blank"); };
+
+var diffWin = null, pendingDiff = false;
+var diffRow = document.getElementById("diffRow"), diffFromEl = document.getElementById("diffFrom"),
+    diffToEl = document.getElementById("diffTo"), diffBtn = document.getElementById("diffBtn"),
+    diffMsg = document.getElementById("diffMsg");
+function dayList(data) {
+  var seen = {}, out = [];
+  data.nodes.forEach(function (n) { if (typeof n.day === "number" && !seen[n.day]) { seen[n.day] = 1; out.push(n.day); } });
+  return out.sort(function (a, b) { return a - b; });
+}
+function fillDays(sel, data, days, val) {
+  sel.innerHTML = "";
+  days.forEach(function (d) {
+    var o = document.createElement("option");
+    o.value = String(d);
+    o.textContent = (data.dates && data.dates[d]) ? d + " (" + data.dates[d] + ")" : String(d);
+    sel.appendChild(o);
+  });
+  sel.value = String(val);
+}
+function applyDiff() {
+  if (!handle) return;
+  var from = Number(diffFromEl.value), to = Number(diffToEl.value);
+  diffWin = [from, to];
+  handle.setDay(to);
+  handle.setDiff(from, to);
+  diffBtn.setAttribute("aria-pressed", "true");
+  var s = handle.diffSummary();
+  diffMsg.textContent = "追加 " + s["new"] + " ・ 差替 " + s.rep + " ・ 廃止 " + s.gone + " ・ 時期不明 " + s.unknown + " ・ 変更なし " + s.same;
+}
+function clearDiff() {
+  diffWin = null;
+  if (handle) { handle.setDiff(null); handle.setDay(null); }
+  diffBtn.setAttribute("aria-pressed", "false");
+  diffMsg.textContent = "";
+}
+function setupDiff(data) {
+  var days = dayList(data);
+  if (days.length < 2) { diffRow.hidden = true; diffWin = null; diffMsg.textContent = ""; return; }
+  diffRow.hidden = false;
+  var keep = (diffWin && days.indexOf(diffWin[0]) >= 0 && days.indexOf(diffWin[1]) >= 0) ? diffWin : null;
+  fillDays(diffFromEl, data, days, keep ? keep[0] : days[0]);
+  fillDays(diffToEl, data, days, keep ? keep[1] : days[days.length - 1]);
+  if (pendingDiff) {
+    pendingDiff = false;
+    diffFromEl.value = String(days[0]);
+    diffToEl.value = String(days[days.length - 1]);
+    applyDiff();
+  } else if (keep) applyDiff();
+  else { diffWin = null; diffBtn.setAttribute("aria-pressed", "false"); diffMsg.textContent = ""; }
+}
+diffBtn.onclick = function () { if (diffWin) clearDiff(); else applyDiff(); };
+diffFromEl.onchange = function () { if (diffWin) applyDiff(); };
+diffToEl.onchange = function () { if (diffWin) applyDiff(); };
 
 function b64urlEncode(text) {
   var bytes = new TextEncoder().encode(text);
@@ -240,10 +337,10 @@ document.getElementById("shareBtn").onclick = function () {
 };
 document.getElementById("embedBtn").onclick = function () {
   if (!current) { outMsg.textContent = "まだ埋め込めるものがありません — テキストを解析できません。"; return; }
-  outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js"><\/script>\n'
+  outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js"><\/script>\n'
     + '<div id="keifu-app"></div>\n'
     + '<script>\n  keifu.mount(document.getElementById("keifu-app"), '
-    + JSON.stringify(current) + ');\n<\/script>';
+    + JSON.stringify(current) + (diffWin ? ", " + JSON.stringify({ diff: diffWin }) : "") + ');\n<\/script>';
   outMsg.textContent = "完全な埋め込みコードです: script タグ 1 つ、mount 呼び出し 1 つ、データはインライン。どのページにも貼り付けられます。";
 };
 document.getElementById("copyOut").onclick = function () {
@@ -257,8 +354,8 @@ document.getElementById("codepenBtn").onclick = function () {
   var pen = {
     title: "keifu — lineage graph",
     html: '<div id="app"></div>',
-    js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + ');',
-    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js",
+    js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + (diffWin ? ", " + JSON.stringify({ diff: diffWin }) : "") + ');',
+    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js",
     editors: "001",
     layout: "left"
   };

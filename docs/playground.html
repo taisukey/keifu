@@ -40,6 +40,7 @@ button.btn{font:inherit;background:none;color:inherit;cursor:pointer}
 .lockup .typed{color:var(--color-fg3);font-weight:400}
 @media (prefers-reduced-motion: reduce){.lockup .cursor{animation:none}}
 button.btn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+select{font:inherit;background:transparent;color:inherit;border:1px solid var(--color-line);padding:5px 6px;margin:0 4px}
 body.dragover{outline:3px dashed var(--color-fg);outline-offset:-8px}
 textarea{width:100%;font:inherit;font-size:12px;line-height:1.6;background:transparent;color:inherit;border:1px solid var(--color-line);padding:8px}
 pre{overflow:auto;border:1px solid var(--color-line-soft);padding:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -60,15 +61,16 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"></span></span></div>
 <p class="muted" style="margin-top:14px">An open-source library from <a href="https://studiotico.com/">studiotico.com</a></p>
 <h1># keifu playground</h1>
-<p>Paste data in any shape keifu reads — timeline text, Mermaid, GraphViz (DOT), JSON or CSV — and the graph redraws as you type. Or drop a file anywhere on this page (.json / .mmd / .dot / .gv / .csv / .txt); it is read locally, never uploaded. When it looks right, take it away: a share link that carries your text, or the embed code for your own page.</p>
+<p>Paste data in any shape keifu reads — timeline text, Mermaid, GraphViz (DOT), JSON or CSV — and the graph redraws as you type. Or drop a file anywhere on this page (.json / .mmd / .dot / .gv / .csv / .txt); it is read locally, never uploaded. When it looks right, take it away: a share link that carries your text, or the embed code for your own page. If the data carries days, the compare row under the graph lights up only what changed between two days.</p>
 <p>
-<button class="btn" type="button" id="presetParts">Parts list (JSON)</button><button class="btn" type="button" id="presetFamily">Family tree (Mermaid)</button><button class="btn" type="button" id="presetVersions">Version lineage (timeline)</button><button class="btn" type="button" id="presetBlank">Blank start</button><button class="btn" type="button" id="modeBtn">mode: system</button>
+<button class="btn" type="button" id="presetParts">Parts list (JSON)</button><button class="btn" type="button" id="presetFamily">Family tree (Mermaid)</button><button class="btn" type="button" id="presetVersions">Version lineage (timeline)</button><button class="btn" type="button" id="presetStory">Revision story (JSON)</button><button class="btn" type="button" id="presetBlank">Blank start</button><button class="btn" type="button" id="modeBtn">mode: system</button>
 </p>
 <p><b>English</b> · <a href="playground.ja.html">日本語</a></p>
 <p><textarea id="src" rows="11" spellcheck="false"></textarea></p>
 <p><button class="btn" type="button" id="fileBtn">load a file</button><input type="file" id="fileIn" accept=".json,.csv,.dot,.gv,.mmd,.txt" hidden><span class="muted">Accepted files: JSON, Mermaid, GraphViz (DOT), timeline text, CSV with <b>from,to</b> columns (label / qty / type optional). Drag &amp; drop works anywhere on this page.</span></p>
 <p><span class="muted" id="msg" aria-live="polite"></span></p>
 <div class="box" id="view"></div>
+<p id="diffRow" hidden><span class="muted">Compare days</span><select id="diffFrom" aria-label="from"></select>→<select id="diffTo" aria-label="to"></select><button class="btn" type="button" id="diffBtn" aria-pressed="false">compare</button> <span class="muted" id="diffMsg" aria-live="polite"></span></p>
 <h2>## Take it away</h2>
 <p>
 <button class="btn" type="button" id="shareBtn">share link</button><button class="btn" type="button" id="embedBtn">embed code</button><button class="btn" type="button" id="codepenBtn">open in CodePen</button><button class="btn" type="button" id="copyOut">copy</button>
@@ -101,6 +103,44 @@ var PRESETS = {
   }, null, 2),
   family: "flowchart TD\n  subgraph hoshino\n    GEN[Genichiro Hoshino] -.-> KEN[Kenta Hoshino]\n    GEN -.-> MIS[Misaki Hoshino]\n    KEN -.-> AOI[Aoi Hoshino]\n    KEN -.-> RIK[Riku Hoshino]\n    MIS -.-> SOR[Sora Hoshino]\n  end",
   versions: "# keifu releases\n2026-11-26 v0.5.0 first npm release @v050\n2026-11-27 v0.7.0 Mermaid import @v070\n2026-11-28 v0.9.0 DOT import @v090\n2026-11-28 v0.10.0 timeline import @v0100\n2026-12-01 v0.12.0 search and setDay @v0120\n2026-12-01 v0.14.0 depth selector @v0140",
+  story: JSON.stringify({
+    dates: ["Initial", "Revision 1", "Revision 2"],
+    nodes: [
+      { id: "eng", label: "Engine assembly", group: "assembly", day: 0, kind: "root" },
+      { id: "cyl", label: "Cylinder", group: "top end", day: 0 },
+      { id: "head", label: "Head", group: "top end", day: 0 },
+      { id: "crk", label: "Crankshaft", group: "rotating", day: 0 },
+      { id: "pst", label: "Piston φ52", group: "rotating", day: 0, superseded: true, meta: { out: 1 } },
+      { id: "pst2", label: "Piston φ52.5", group: "rotating", day: 1 },
+      { id: "rng", label: "Ring set", group: "rotating", day: 0 },
+      { id: "pin", label: "Piston pin", group: "rotating", day: 0, superseded: true, meta: { out: 2 } },
+      { id: "pin2", label: "Lightweight pin", group: "rotating", day: 2 },
+      { id: "cir", label: "Circlip", group: "rotating", day: 0 },
+      { id: "rod", label: "Connecting rod", group: "rotating", day: 1 },
+      { id: "gsk", label: "Gasket", group: "sealing", day: 0, superseded: true, meta: { out: 1 } },
+      { id: "osl", label: "Oil seal", group: "sealing", day: 0, superseded: true }
+    ],
+    edges: [
+      { from: "eng", to: "cyl", qty: 1, day: 0 },
+      { from: "eng", to: "head", qty: 1, day: 0 },
+      { from: "eng", to: "crk", qty: 1, day: 0 },
+      { from: "eng", to: "gsk", qty: 1, day: 0 },
+      { from: "eng", to: "osl", qty: 2, day: 0 },
+      { from: "cyl", to: "pst", qty: 1, day: 0 },
+      { from: "cyl", to: "pst2", qty: 1, day: 1 },
+      { from: "pst", to: "pst2", type: "derive", day: 1 },
+      { from: "pst", to: "rng", qty: 1, day: 0 },
+      { from: "pst2", to: "rng", qty: 1, day: 1 },
+      { from: "pst", to: "pin", qty: 1, day: 0 },
+      { from: "pst2", to: "pin", qty: 1, day: 1 },
+      { from: "pst2", to: "pin2", qty: 1, day: 2 },
+      { from: "pin", to: "pin2", type: "derive", day: 2 },
+      { from: "pin", to: "cir", qty: 2, day: 0 },
+      { from: "pin2", to: "cir", qty: 2, day: 2 },
+      { from: "crk", to: "rod", qty: 1, day: 1 },
+      { from: "rod", to: "pin", qty: 1, day: 1 }
+    ]
+  }, null, 2),
   blank: "# my lineage\n2026-01-01 first step @a\n2026-02-01 second step @b"
 };
 var NAMES = { json: "JSON", mermaid: "Mermaid", dot: "DOT", timeline: "timeline text", csv: "CSV" };
@@ -181,6 +221,7 @@ function render() {
   document.getElementById("dataOut").textContent = JSON.stringify(data, null, 2);
   if (handle) handle.destroy();
   handle = keifu.mount(document.getElementById("view"), data, {});
+  setupDiff(data);
   msgEl.textContent = "read as " + NAMES[kind] + ": " + data.nodes.length + " nodes, " + data.edges.length + " edges. The graph below is live \u2014 drag, zoom, switch views.";
 }
 srcEl.addEventListener("input", function () {
@@ -188,6 +229,7 @@ srcEl.addEventListener("input", function () {
   timer = setTimeout(render, 250);
 });
 function loadPreset(name) {
+  if (name === "story") pendingDiff = true;
   srcEl.value = PRESETS[name];
   outEl.textContent = ""; outMsg.textContent = "";
   render();
@@ -195,7 +237,62 @@ function loadPreset(name) {
 document.getElementById("presetParts").onclick = function () { loadPreset("parts"); };
 document.getElementById("presetFamily").onclick = function () { loadPreset("family"); };
 document.getElementById("presetVersions").onclick = function () { loadPreset("versions"); };
+document.getElementById("presetStory").onclick = function () { loadPreset("story"); };
 document.getElementById("presetBlank").onclick = function () { loadPreset("blank"); };
+
+var diffWin = null, pendingDiff = false;
+var diffRow = document.getElementById("diffRow"), diffFromEl = document.getElementById("diffFrom"),
+    diffToEl = document.getElementById("diffTo"), diffBtn = document.getElementById("diffBtn"),
+    diffMsg = document.getElementById("diffMsg");
+function dayList(data) {
+  var seen = {}, out = [];
+  data.nodes.forEach(function (n) { if (typeof n.day === "number" && !seen[n.day]) { seen[n.day] = 1; out.push(n.day); } });
+  return out.sort(function (a, b) { return a - b; });
+}
+function fillDays(sel, data, days, val) {
+  sel.innerHTML = "";
+  days.forEach(function (d) {
+    var o = document.createElement("option");
+    o.value = String(d);
+    o.textContent = (data.dates && data.dates[d]) ? d + " (" + data.dates[d] + ")" : String(d);
+    sel.appendChild(o);
+  });
+  sel.value = String(val);
+}
+function applyDiff() {
+  if (!handle) return;
+  var from = Number(diffFromEl.value), to = Number(diffToEl.value);
+  diffWin = [from, to];
+  handle.setDay(to);
+  handle.setDiff(from, to);
+  diffBtn.setAttribute("aria-pressed", "true");
+  var s = handle.diffSummary();
+  diffMsg.textContent = "new " + s["new"] + " \u00b7 replaced " + s.rep + " \u00b7 gone " + s.gone + " \u00b7 unknown " + s.unknown + " \u00b7 unchanged " + s.same;
+}
+function clearDiff() {
+  diffWin = null;
+  if (handle) { handle.setDiff(null); handle.setDay(null); }
+  diffBtn.setAttribute("aria-pressed", "false");
+  diffMsg.textContent = "";
+}
+function setupDiff(data) {
+  var days = dayList(data);
+  if (days.length < 2) { diffRow.hidden = true; diffWin = null; diffMsg.textContent = ""; return; }
+  diffRow.hidden = false;
+  var keep = (diffWin && days.indexOf(diffWin[0]) >= 0 && days.indexOf(diffWin[1]) >= 0) ? diffWin : null;
+  fillDays(diffFromEl, data, days, keep ? keep[0] : days[0]);
+  fillDays(diffToEl, data, days, keep ? keep[1] : days[days.length - 1]);
+  if (pendingDiff) {
+    pendingDiff = false;
+    diffFromEl.value = String(days[0]);
+    diffToEl.value = String(days[days.length - 1]);
+    applyDiff();
+  } else if (keep) applyDiff();
+  else { diffWin = null; diffBtn.setAttribute("aria-pressed", "false"); diffMsg.textContent = ""; }
+}
+diffBtn.onclick = function () { if (diffWin) clearDiff(); else applyDiff(); };
+diffFromEl.onchange = function () { if (diffWin) applyDiff(); };
+diffToEl.onchange = function () { if (diffWin) applyDiff(); };
 
 function b64urlEncode(text) {
   var bytes = new TextEncoder().encode(text);
@@ -240,10 +337,10 @@ document.getElementById("shareBtn").onclick = function () {
 };
 document.getElementById("embedBtn").onclick = function () {
   if (!current) { outMsg.textContent = "nothing to embed yet \u2014 the text does not parse."; return; }
-  outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js"><\/script>\n'
+  outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js"><\/script>\n'
     + '<div id="keifu-app"></div>\n'
     + '<script>\n  keifu.mount(document.getElementById("keifu-app"), '
-    + JSON.stringify(current) + ');\n<\/script>';
+    + JSON.stringify(current) + (diffWin ? ", " + JSON.stringify({ diff: diffWin }) : "") + ');\n<\/script>';
   outMsg.textContent = "a complete embed: one script tag, one mount call, your data inlined. Paste it into any page.";
 };
 document.getElementById("copyOut").onclick = function () {
@@ -257,8 +354,8 @@ document.getElementById("codepenBtn").onclick = function () {
   var pen = {
     title: "keifu — lineage graph",
     html: '<div id="app"></div>',
-    js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + ');',
-    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.14/keifu.js",
+    js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + (diffWin ? ", " + JSON.stringify({ diff: diffWin }) : "") + ');',
+    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js",
     editors: "001",
     layout: "left"
   };
