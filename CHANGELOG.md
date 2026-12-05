@@ -4,6 +4,15 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.18.5 — 2026-12-05
+
+- The hierarchy layout's display name is now "Hierarchy" (was "Tree").
+  The toolbar showed "Tree" twice — once for the Tree view and once for
+  the layout — and the two meanings collided on one bar. Only the
+  display string changed: the API name `hierarchy` and the
+  `layoutHierarchy` string key are unchanged, and hosts that override
+  the string are unaffected.
+
 ## 0.18.4 — 2026-12-03
 
 - Hardening, no behaviour change: the internal HTML escaper now also

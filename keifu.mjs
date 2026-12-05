@@ -80,7 +80,7 @@
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
     search: "Search", counts: "{n} nodes · {e} edges · {d} days",
-    layoutForce: "Spread", layoutHierarchy: "Tree", layoutTimeline: "Time", layoutLayered: "Layers", layoutPlaced: "Placed",
+    layoutForce: "Spread", layoutHierarchy: "Hierarchy", layoutTimeline: "Time", layoutLayered: "Layers", layoutPlaced: "Placed",
     depth: "Depth", depthAll: "All"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
@@ -1833,4 +1833,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.18.4";
+export const version = "0.18.5";
