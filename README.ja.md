@@ -41,8 +41,8 @@ keifu（系譜）：
 - npm：
 
   ```sh
-npm install @taisukey/keifu
-```
+  npm install @taisukey/keifu
+  ```
 
 - `keifu.js` を自分のプロジェクトへコピーして `<script>` で読み込む。他にインストールするものはない
 - CDN から読み込む（英語版 README に完全なページの例あり）
