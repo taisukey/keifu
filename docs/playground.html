@@ -72,6 +72,7 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
 <div class="box" id="view"></div>
 <p id="diffRow" hidden><span class="muted">Compare days</span><select id="diffFrom" aria-label="from"></select>→<select id="diffTo" aria-label="to"></select><button class="btn" type="button" id="diffBtn" aria-pressed="false">compare</button> <span class="muted" id="diffMsg" aria-live="polite"></span></p>
 <h2>## Take it away</h2>
+<p id="takeLine"><b id="takeName"></b><span id="takeRest"></span></p>
 <p>
 <button class="btn" type="button" id="shareBtn">share link</button><button class="btn" type="button" id="embedBtn">embed code</button><button class="btn" type="button" id="codepenBtn">open in CodePen</button><button class="btn" type="button" id="copyOut">copy</button>
 </p>
@@ -215,6 +216,7 @@ function render() {
   var data = parseAs(kind, srcEl.value);
   if (!data) {
     msgEl.textContent = "could not read that as " + NAMES[kind] + " \u2014 the last good picture stays. Notation rules: the guide.";
+    updateTake(true);
     return;
   }
   current = data;
@@ -223,12 +225,30 @@ function render() {
   handle = keifu.mount(document.getElementById("view"), data, {});
   setupDiff(data);
   msgEl.textContent = "read as " + NAMES[kind] + ": " + data.nodes.length + " nodes, " + data.edges.length + " edges. The graph below is live \u2014 drag, zoom, switch views.";
+  updateTake(false);
 }
 srcEl.addEventListener("input", function () {
+  presetName = null;
   if (timer) clearTimeout(timer);
   timer = setTimeout(render, 250);
 });
+var presetName = null;
+var PRESET_NAMES = { parts: "Parts list (JSON)", family: "Family tree (Mermaid)", versions: "Version lineage (timeline)", story: "Revision story (JSON)", blank: "Blank start" };
+function dayLabel(d) { return (current && current.dates && current.dates[d]) ? current.dates[d] : String(d); }
+function updateTake(failed) {
+  var nameEl = document.getElementById("takeName"), restEl = document.getElementById("takeRest");
+  if (!current) { nameEl.textContent = ""; restEl.textContent = ""; return; }
+  nameEl.textContent = "Current data: " + (presetName || "Custom text");
+  var rest = " — " + current.nodes.length + " nodes · " + current.edges.length + " edges";
+  if (failed) rest += " (the text could not be read, so exports still use this data)";
+  else if (diffWin && handle) {
+    var s = handle.diffSummary();
+    rest += " · compare window: " + dayLabel(diffWin[0]) + " → " + dayLabel(diffWin[1]) + " (" + "new " + s["new"] + " · " + "replaced " + s.rep + " · " + "gone " + s.gone + " · " + "unknown " + s.unknown + " · " + "unchanged " + s.same + ")";
+  }
+  restEl.textContent = rest;
+}
 function loadPreset(name) {
+  presetName = PRESET_NAMES[name] || null;
   if (name === "story") pendingDiff = true;
   srcEl.value = PRESETS[name];
   outEl.textContent = ""; outMsg.textContent = "";
@@ -268,12 +288,14 @@ function applyDiff() {
   diffBtn.setAttribute("aria-pressed", "true");
   var s = handle.diffSummary();
   diffMsg.textContent = "new " + s["new"] + " \u00b7 replaced " + s.rep + " \u00b7 gone " + s.gone + " \u00b7 unknown " + s.unknown + " \u00b7 unchanged " + s.same;
+  updateTake(false);
 }
 function clearDiff() {
   diffWin = null;
   if (handle) { handle.setDiff(null); handle.setDay(null); }
   diffBtn.setAttribute("aria-pressed", "false");
   diffMsg.textContent = "";
+  updateTake(false);
 }
 function setupDiff(data) {
   var days = dayList(data);
@@ -311,6 +333,7 @@ function loadFile(file) {
   file.text().then(function (text) {
     srcEl.value = text;
     kindHint = hint;
+    presetName = null;
     render();
     outMsg.textContent = "loaded " + file.name + " — read locally, nothing uploaded.";
   }, function () { outMsg.textContent = "that file could not be read."; });
@@ -388,6 +411,7 @@ if (startText === null) {
   }
 }
 srcEl.value = startText !== null ? startText : PRESETS.parts;
+presetName = startText !== null ? null : PRESET_NAMES.parts;
 render();
 </script>
 

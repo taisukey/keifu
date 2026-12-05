@@ -72,6 +72,7 @@ html[data-mode="dark"] .kf[data-tone="std"]{--kf-fg:#eee;--kf-muted:#9a9a9a;--kf
 <div class="box" id="view"></div>
 <p id="diffRow" hidden><span class="muted">日を比べる</span><select id="diffFrom" aria-label="from"></select>→<select id="diffTo" aria-label="to"></select><button class="btn" type="button" id="diffBtn" aria-pressed="false">比べる</button> <span class="muted" id="diffMsg" aria-live="polite"></span></p>
 <h2>## 持ち帰る</h2>
+<p id="takeLine"><b id="takeName"></b><span id="takeRest"></span></p>
 <p>
 <button class="btn" type="button" id="shareBtn">共有リンク</button><button class="btn" type="button" id="embedBtn">埋め込みコード</button><button class="btn" type="button" id="codepenBtn">CodePen で開く</button><button class="btn" type="button" id="copyOut">コピー</button>
 </p>
@@ -215,6 +216,7 @@ function render() {
   var data = parseAs(kind, srcEl.value);
   if (!data) {
     msgEl.textContent = "これを" + NAMES[kind] + "として読み取れませんでした — 直前の描画をそのまま表示しています。記法のルール: ガイド。";
+    updateTake(true);
     return;
   }
   current = data;
@@ -223,12 +225,30 @@ function render() {
   handle = keifu.mount(document.getElementById("view"), data, {});
   setupDiff(data);
   msgEl.textContent = NAMES[kind] + "として読み取りました: " + data.nodes.length + " 個のノード、" + data.edges.length + " 本のエッジ。下のグラフはライブです — ドラッグ、ズーム、表示の切り替えができます。";
+  updateTake(false);
 }
 srcEl.addEventListener("input", function () {
+  presetName = null;
   if (timer) clearTimeout(timer);
   timer = setTimeout(render, 250);
 });
+var presetName = null;
+var PRESET_NAMES = { parts: "部品リスト（JSON）", family: "家系図（Mermaid）", versions: "版の系譜（タイムライン）", story: "改訂の物語（JSON）", blank: "白紙から" };
+function dayLabel(d) { return (current && current.dates && current.dates[d]) ? current.dates[d] : String(d); }
+function updateTake(failed) {
+  var nameEl = document.getElementById("takeName"), restEl = document.getElementById("takeRest");
+  if (!current) { nameEl.textContent = ""; restEl.textContent = ""; return; }
+  nameEl.textContent = "現在のデータ：" + (presetName || "手入力のデータ");
+  var rest = " — " + current.nodes.length + " 個のノード ・ " + current.edges.length + " 本のエッジ";
+  if (failed) rest += "（テキストを読み取れなかったため、持ち出しはこのデータのままです）";
+  else if (diffWin && handle) {
+    var s = handle.diffSummary();
+    rest += " ／ 比べる窓：" + dayLabel(diffWin[0]) + " → " + dayLabel(diffWin[1]) + "（" + "追加 " + s["new"] + " ・ " + "差替 " + s.rep + " ・ " + "廃止 " + s.gone + " ・ " + "時期不明 " + s.unknown + " ・ " + "変更なし " + s.same + "）";
+  }
+  restEl.textContent = rest;
+}
 function loadPreset(name) {
+  presetName = PRESET_NAMES[name] || null;
   if (name === "story") pendingDiff = true;
   srcEl.value = PRESETS[name];
   outEl.textContent = ""; outMsg.textContent = "";
@@ -268,12 +288,14 @@ function applyDiff() {
   diffBtn.setAttribute("aria-pressed", "true");
   var s = handle.diffSummary();
   diffMsg.textContent = "追加 " + s["new"] + " ・ 差替 " + s.rep + " ・ 廃止 " + s.gone + " ・ 時期不明 " + s.unknown + " ・ 変更なし " + s.same;
+  updateTake(false);
 }
 function clearDiff() {
   diffWin = null;
   if (handle) { handle.setDiff(null); handle.setDay(null); }
   diffBtn.setAttribute("aria-pressed", "false");
   diffMsg.textContent = "";
+  updateTake(false);
 }
 function setupDiff(data) {
   var days = dayList(data);
@@ -311,6 +333,7 @@ function loadFile(file) {
   file.text().then(function (text) {
     srcEl.value = text;
     kindHint = hint;
+    presetName = null;
     render();
     outMsg.textContent = file.name + " を読み込みました — ローカルで読み、アップロードはしていません。";
   }, function () { outMsg.textContent = "そのファイルは読めませんでした。"; });
@@ -388,6 +411,7 @@ if (startText === null) {
   }
 }
 srcEl.value = startText !== null ? startText : PRESETS.parts;
+presetName = startText !== null ? null : PRESET_NAMES.parts;
 render();
 </script>
 
