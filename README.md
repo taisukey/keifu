@@ -84,7 +84,7 @@ The mount returns a handle:
 - `setData` — positions of surviving nodes are kept
 - `setDay(day)` — drive the timeline from the host; the value snaps to the latest day not after it, and `null` means the latest day
 - `play()` / `pause()` — the same playback as the toolbar button, driven from the host
-- `setDiff(from, to)` / `diffSummary()` / `diffDetail()` — highlight what changed in the window (from, to]; a node that left without a successor can carry the day in `meta.out`, and the mount option `diff: [from, to]` applies a diff from the first paint
+- `setDiff(from, to)` / `diffSummary()` / `diffDetail()` — highlight what changed in the window (from, to]. A node that left without a successor can carry the day it left in `meta.out`. The mount option `diff: [from, to]` applies a diff from the first paint
 - `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`
 - `setLayout`, `setTone` (`std` / `dark` / `mono`), `setTheme`
 - Exports: `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()` — the full dataset as DOT, Mermaid or timeline text; the timeline export returns `null` when the dataset cannot be expressed in the notation

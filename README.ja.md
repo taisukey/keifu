@@ -83,9 +83,55 @@ h.focus("prt");
 
 ## テーマ
 
-- 色とフォントは `--kf-*` の CSS 変数による小さな契約で、`setTheme({vars, colors})` で差し替えられる
-- 色調プリセットは `std`／`dark`／`mono` の3種
-- 詳しくは英語版 README の Theming の節をどうぞ
+ビューアの色とフォントは、小さく安定した契約です：
+
+- **テーマ**は `{vars, colors}` というオブジェクトで、`mount` のときに `opts.theme` で渡すか、後から `handle.setTheme(theme)` で適用します。`null` で解除
+- `vars` — 下の表の CSS カスタムプロパティ。ビューアのルートにインラインで当たるため、色調プリセットより強く効きます。キーは先頭の `--` を付けても付けなくてもよい
+- `colors` — グループ／種類（kind）のキーで引くノードの色（`opts.colors` と同じキー）
+
+| 変数 | 役割 | 既定値 |
+|---|---|---|
+| `--kf-bg` | ビューアの背景 | transparent |
+| `--kf-fg` | 文字の色 | inherited |
+| `--kf-muted` | 二次的な文字 | `#777` |
+| `--kf-border` | 枠線と区切り | `#8886` |
+| `--kf-edge` | エッジの線 | `#999` |
+| `--kf-accent` | 有効なボタンとハイライト | `#151516` |
+| `--kf-on-accent` | アクセント色の上の文字 | `#f7f7f8` |
+| `--kf-font` | フォント | `ui-monospace, SFMono-Regular, Menlo, monospace` |
+
+- vars の優先順位（強い順）：テーマの vars → 色調プリセット（`std`／`dark`／`mono`）→ ホストのページがマウント先やその祖先に置いた CSS 変数 → 組み込みの既定値
+- ノード色の優先順位：`nodeStyle` → テーマの `colors` → `opts.colors` → 組み込みのパレット
+
+出来合いのレシピが2つあります（[ライブデモ](https://taisukey.github.io/keifu/demo.html)のボタンにもつながっています）：
+
+```js
+// Blueprint — 紺のボード、淡い線、信号の黄色
+viewer.setTheme({
+  vars: {"--kf-bg":"#16324f","--kf-fg":"#e8f1f8","--kf-muted":"#9db8cc",
+         "--kf-border":"#7fb2d955","--kf-edge":"#7fb2d9",
+         "--kf-accent":"#ffd23f","--kf-on-accent":"#16324f"},
+  colors: {bom:"#ffd23f"}
+});
+
+// Paper — 暖かい紙、墨の文字、朱のアクセント
+viewer.setTheme({
+  vars: {"--kf-bg":"#f6f1e7","--kf-fg":"#2b2620","--kf-muted":"#8a7f6d",
+         "--kf-border":"#8a7f6d66","--kf-edge":"#8a7f6d",
+         "--kf-accent":"#c73e1d","--kf-on-accent":"#fff8ec"},
+  colors: {bom:"#c73e1d"}
+});
+```
+
+## ファイル
+
+- `keifu.js` — 本体（UMD、`<script>` タグでそのまま使える）
+- `keifu.mjs` — ES モジュール版（`build-esm.mjs` が `keifu.js` から生成）
+- `keifu.d.ts` — TypeScript の型定義
+- `ACCESSIBILITY.md` — アクセシビリティについて、この部品がやること・やらないこと
+- `CHANGELOG.md` — 版ごとの変更
+- `RELEASE-CHECKLIST.md` — このプロジェクト自身の最初のリリース周期から蒸留した、リリースの型（日本語）
+- `docs/` — taisukey.github.io/keifu で配信されるデモサイト
 
 ## 出自
 
