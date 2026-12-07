@@ -22,6 +22,7 @@ keifu 自身がこの手順で公開された（GitHub → Pages → npm）。�
 - [ ] 構文チェック（`node --check` 等）
 - [ ] repo 内テスト（`node tests/run.js`）と CI の緑
 - [ ] 実ブラウザで実クリック検証し、JS エラー 0 を確認
+- [ ] ページ検査 `check_pages.py`（工房の `~/workspace/chat-map-next/keifu/`、Playwright venv で実行）：docs の代表ページで「見えているのに空の枠」が無いこと。検査は旧状態で赤くなることを合格条件にする（2026-12-07 監査第6ラウンド Q1 で追加）
 - [ ] 規模が要る部品はベンチで実測（自己申告の「速い」は書かない）
 - [ ] Copilot CLI の第二の目レビュー → 指摘を1件ずつ裁定 → 修正 → 再検証
 

@@ -4,6 +4,23 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.19.3 — 2026-12-07
+
+- Ingest reporting: a qty that does not coerce to a finite number is
+  still dropped from the edge (0.19.2), but no longer silently — the
+  drop is recorded with its original value, and the host can read the
+  record back with the new `issues()` handle method (entries of the
+  form `{kind: "qty", from, to, value}`). `setData` starts a fresh
+  record. New test suite: test-ingest.
+
+## 0.19.2 — 2026-12-07
+
+- Security fix (CodeQL js/html-constructed-from-input): edge qty is
+  coerced to a finite number at ingest and escaped again at the
+  detail-panel sink, so a crafted dataset can no longer smuggle
+  markup into the rendered views through a string qty. Numeric
+  strings ("3") still show as ×3. New test suite: test-security.
+
 ## 0.19.1 — 2026-12-05
 
 - Label collision pass: in the layouts whose labels sit centred under

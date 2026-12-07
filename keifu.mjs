@@ -184,6 +184,7 @@
       themeColors: null, searchQ: "", morphLayout: null, morphRaf: null, scrollSel: false, depthMax: 0
     };
     var N = [], E = [], byId = Object.create(null), days = [];
+    var ingestIssues = [];
     var colorCache = Object.create(null);
     var depthMap = Object.create(null);
     var svgEl = null;
@@ -276,6 +277,7 @@
       var prev = Object.create(null);
       if (keepPos) N.forEach(function (n) { prev[n.id] = n; });
       data = d || { nodes: [], edges: [] };
+      ingestIssues = [];
       byId = Object.create(null); colorCache = Object.create(null);
       N = (data.nodes || []).map(function (n, i) {
         var c = Object.assign({}, n);
@@ -296,8 +298,10 @@
           var c = Object.assign({}, e);
           /* qty is a count, nothing else: coerce at the door so a
              crafted dataset cannot smuggle markup into the detail
-             panel (or any other rendering) through a string qty. */
-          if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; }
+             panel (or any other rendering) through a string qty.
+             A value that does not coerce is dropped from the edge,
+             never silently: it is recorded for the host in issues(). */
+          if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; if (c.qty == null) ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); }
           return c;
         });
       var ds = Object.create(null);
@@ -1332,6 +1336,9 @@
         Object.keys(diffClass).forEach(function (k) { c[k] = diffClass[k]; });
         return c;
       },
+      issues: function () {
+        return ingestIssues.map(function (x) { return { kind: x.kind, from: x.from, to: x.to, value: x.value }; });
+      },
       setDay: function (d) {
         /* Host-side day control: accepts a day value from the data model.
            An exact day wins; any other number snaps to the latest day not
@@ -1955,4 +1962,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.19.2";
+export const version = "0.19.3";
