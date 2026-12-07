@@ -158,6 +158,21 @@ viewer.setTheme({
 - `RELEASE-CHECKLIST.md` — the release pattern distilled from this project's own first release cycle (in Japanese)
 - `docs/` — the demo site served at taisukey.github.io/keifu
 
+## Non-Features
+
+In order to stay small and focused, the following will not be added:
+
+- **No finished deliverables.** No reports, orders or documents are generated. The library ends at handing over: views, diffs and exports that your own tools continue from.
+- **No framework wrappers in the core.** keifu is one plain JavaScript file. React/Vue/etc. skins, if any, live outside the core.
+- **No data fetching, no server, no tracking.** You pass data in; nothing is sent anywhere.
+- **No silent data loss.** Input the library cannot use is reported via `issues()`, never quietly dropped or rewritten.
+- **No new option without removing an existing one.** The option count is part of the signboard.
+- **No editing in the core.** keifu is for reading and deciding; authoring lives in text (the Playground edits text, not the graph). A separate editor was considered and deliberately shelved.
+- **No subject-specific charts.** Genealogies, school lineages and part revisions are recipes — documents of data, legend and notes — not library features. The core grows only through a gate: useful for every subject, small, zero-dependency.
+- **No new views or layouts beyond the caps** (4 views, 6 layouts) unless one is removed in exchange.
+- **No relation vocabulary in the grammar.** Edge types stay free-form; conventions such as marriage, adoption or teacher–student live in recipes.
+- **No 3D in keifu.js.** Spatial viewing is keifu-3d's role.
+
 ## Where it comes from
 
 - Began as the viewer underneath [chat-map](https://github.com/taisukey/chat-map), a Muse skill that maps chat threads
