@@ -58,14 +58,14 @@ html[data-mode="system"]{color-scheme:light dark}
 <p class="muted" style="margin-top:14px">An open-source library from <a href="https://studiotico.com/">studiotico.com</a></p>
 <h1># keifu</h1>
 <p>One JSON in — graph, cards and tree out, lineage included.
-Zero dependencies, one JavaScript file.
+One JavaScript file, 26.0 KiB gzipped — runs in old browsers too (verified on an iPad 3).
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
 <p><a class="btn" href="demo.html">Live demo</a><a class="btn" href="edit.html">Editor</a><a class="btn" href="playground.html">Playground</a><a class="btn" href="guide.html">Guide</a><a class="btn" href="sample-parts.html">Sample</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="https://www.npmjs.com/package/@taisukey/keifu">npm</a><a class="btn" href="https://github.com/taisukey/keifu">GitHub</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <p><b>English</b> · <a href="index.ja.html">日本語</a></p>
 
 <h2>## What it is</h2>
 <p>A tiny viewer for relationship data — parts, pages, notes, anything with nodes and edges. Feed it one JSON object and it renders three reading views of the same data: an interactive graph (drag, zoom, three layouts), cards for scanning, and a tree for reading structure. When the data carries days, a fourth layer appears: the lineage — a timeline with playback, derivation edges, and ghost display for what was superseded.
-No build step, no CDN, no tracking. It runs from a single file, even offline or from file://, and the nodes stay in the DOM as plain SVG.</p>
+No build step, no dependencies, no CDN, no tracking. It runs from a single file, even offline or from file://, and the nodes stay in the DOM as plain SVG.</p>
 
 <h2>## Data shape</h2>
 <p>{ nodes: [{ id, label, kind, group, day }], edges: [{ from, to, qty, type, day }], dates: [...], events: [{ day, text }] }
