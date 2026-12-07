@@ -292,7 +292,14 @@
         byId[c.id] = c; return c;
       });
       E = (data.edges || []).filter(function (e) { return byId[e.from] && byId[e.to]; })
-        .map(function (e) { return Object.assign({}, e); });
+        .map(function (e) {
+          var c = Object.assign({}, e);
+          /* qty is a count, nothing else: coerce at the door so a
+             crafted dataset cannot smuggle markup into the detail
+             panel (or any other rendering) through a string qty. */
+          if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; }
+          return c;
+        });
       var ds = Object.create(null);
       N.concat(E).forEach(function (x) { ds[dayOf(x)] = 1; });
       (data.events || []).forEach(function (ev) { ds[ev.day || 0] = 1; });
@@ -1231,12 +1238,12 @@
       if (n.meta && n.meta.note) h += "<div>" + esc(n.meta.note) + "</div>";
       if (kids.length) {
         h += "<div class='kf-sec'>" + esc(S.composition) + "</div><ul>" + kids.map(function (e) {
-          return "<li>" + esc(byId[e.to].label) + (e.qty != null ? " ×" + e.qty : "") + "</li>";
+          return "<li>" + esc(byId[e.to].label) + (e.qty != null ? " ×" + esc(e.qty) : "") + "</li>";
         }).join("") + "</ul>";
       }
       if (pars.length) {
         h += "<div class='kf-sec'>" + esc(S.whereUsed) + "</div><ul>" + pars.map(function (e) {
-          return "<li>" + esc(byId[e.from].label) + (e.qty != null ? " ×" + e.qty : "") + "</li>";
+          return "<li>" + esc(byId[e.from].label) + (e.qty != null ? " ×" + esc(e.qty) : "") + "</li>";
         }).join("") + "</ul>";
       }
       h += "</div>";
@@ -1948,4 +1955,4 @@
   }
 
   export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.19.1";
+export const version = "0.19.2";
