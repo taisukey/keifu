@@ -104,7 +104,7 @@ h.focus("prt");
 
 ## 出自
 
-- Muse のチャット地図スキル [chat-map](https://github.com/taisukey/chat-map) のビューアとして生まれた
+- Muse のチャット地図スキル [chat-map](https://github.com/taisukey/chatmap) のビューアとして生まれた
 - 2026-11-26 に単体コンポーネントとして独立し、その後このリポジトリへ移った
 - ノードとエッジで表せるものなら何でも描ける——部品表、サイトの木、家系図
 

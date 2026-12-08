@@ -175,7 +175,7 @@ In order to stay small and focused, the following will not be added:
 
 ## Where it comes from
 
-- Began as the viewer underneath [chat-map](https://github.com/taisukey/chat-map), a Muse skill that maps chat threads
+- Began as the viewer underneath [chat-map](https://github.com/taisukey/chatmap), a Muse skill that maps chat threads
 - Extracted as a standalone component on 2026-11-26, and later moved into this repository of its own
 - Draws anything with nodes and edges — a bill of materials, a site tree, a family tree — and chat-map keeps using it from here
 
