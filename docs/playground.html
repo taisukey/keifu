@@ -361,7 +361,7 @@ document.getElementById("shareBtn").onclick = function () {
 document.getElementById("embedBtn").onclick = function () {
   if (!current) { outMsg.textContent = "nothing to embed yet \u2014 the text does not parse."; return; }
   outEl.hidden = false;
-  outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js"><\/script>\n'
+  outEl.textContent = '<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.20/keifu.js"><\/script>\n'
     + '<div id="keifu-app"></div>\n'
     + '<script>\n  keifu.mount(document.getElementById("keifu-app"), '
     + JSON.stringify(current) + (diffWin ? ", " + JSON.stringify({ diff: diffWin }) : "") + ');\n<\/script>';
@@ -379,7 +379,7 @@ document.getElementById("codepenBtn").onclick = function () {
     title: "keifu — lineage graph",
     html: '<div id="app"></div>',
     js: 'keifu.mount(document.getElementById("app"), ' + JSON.stringify(current, null, 2) + (diffWin ? ", " + JSON.stringify({ diff: diffWin }) : "") + ');',
-    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js",
+    js_external: "https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.20/keifu.js",
     editors: "001",
     layout: "left"
   };

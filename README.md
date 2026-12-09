@@ -49,7 +49,7 @@ Three ways in, no build step in any of them:
 - Load it from a CDN:
 
   ```html
-  <script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.19/keifu.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.20/keifu.js"></script>
   <div id="app"></div>
   <script>
     keifu.mount(document.getElementById("app"), {
