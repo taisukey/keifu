@@ -34,7 +34,7 @@ keifu 自身がこの手順で公開された（GitHub → Pages → npm）。�
       揃え、冒頭に言語の切替行を置く（EN 正本なら README.ja.md、JA 正本なら
       README.en.md）。完全対訳はしない——要約は入口、本編は正本に一本化し、
       二重保守を避ける。非公開 repo には付けない（2026-11-28 に
-      chat-map／keifu／skill-hub で実証）
+      chatmap／keifu／skill-hub で実証）
 - [ ] Pages：ライブデモを置く（実物が証拠になる）
 - [ ] npm：`npm pack --dry-run` で中身を必ず目視。名前は類似判定に注意
       （レジストリ 404 でも publish 時に弾かれることがある：keifu vs defu）。
