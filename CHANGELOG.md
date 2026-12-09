@@ -4,6 +4,52 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## 0.20.0 — 2026-12-09
+
+- A fourth built-in view, Matrix: the same data as an adjacency
+  table — rows are parents, columns are children, a filled dot is a
+  composition edge (its radius grows with qty), a ring is a derive
+  edge. Nothing is dropped: superseded nodes stay, marked and
+  dimmed, and edges past the current day dim instead of vanishing.
+  The grid is drawn as a single path, so the figure stays light at
+  50+ nodes. New test suite: test-matrix.
+- Extra views can be registered from outside the core with
+  `keifu.registerView({id, label, when, render})`. A view whose
+  `when(data)` returns a string instead of true keeps its button
+  visible but disabled, with that string as the reason.
+- First add-on file, `keifu-sankey.js` (shipped in the package,
+  loaded after `keifu.js`): a Sankey view for quantity-bearing
+  data, following the published recipe — root flow is the root's
+  own qty or 1, a child's flow is the sum over its parents of
+  parent flow x edge qty. Edges without a usable qty count as 1
+  and are reported on a note line under the figure; revision-mixed
+  data is folded to the latest chain and the folded parts are
+  reported too; cyclic data is refused and the involved parts are
+  named. The figure animates between days; under
+  prefers-reduced-motion it is drawn in its final state. New test
+  suite: test-sankey.
+- New mount option `transport: "below"`: the transport controls
+  (fit / play / slider / date) move out of the top bar into their
+  own strip under the stage, and the bar groups into fixed
+  one-line strips (views / layouts / search / counts + depth)
+  whose heights never change, so nothing below them ever moves.
+  The default `"bar"` keeps the exact previous layout.
+- Hardening from the pre-release second-eye review: an extra view
+  that is on stage when its data stops qualifying falls back to the
+  graph view instead of staying up behind its disabled button;
+  registering a built-in view's id is refused; id-keyed maps
+  (including node ids such as "__proto__") use null-prototype
+  objects; the matrix dims derive rings for future edges like the
+  composition dots and clamps negative quantities out of its radius
+  maths; the Sankey add-on refuses derive-edge cycles as well as
+  composition cycles, keys its edge maps collision-proof, and draws
+  non-positive quantities as 0 (reported on the note line). New
+  test suite: test-extra.
+- New mount option `tools: false`: hides the bar's search box,
+  hit count, counts line and depth selector — for hosts that
+  provide their own search, or need the bar minimal. New test
+  suite: test-transport.
+
 ## 0.19.3 — 2026-12-07
 
 - Ingest reporting: a qty that does not coerce to a finite number is

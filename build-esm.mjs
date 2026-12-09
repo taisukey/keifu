@@ -18,15 +18,15 @@ if (!src.startsWith("/*") || !src.includes(openTag) || !src.trimEnd().endsWith(c
 src = src.replace(openTag, "");
 src = src.trimEnd().slice(0, -closeTag.length);
 const m = src.match(
-  /global\.keifu = \{ mount: mount, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "([\d.]+)" \};/
+  /global\.keifu = \{ mount: mount, registerView: registerView, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "([\d.]+)" \};/
 );
 if (!m) throw new Error("global.keifu line shape changed; update build-esm.mjs");
 const version = m[1];
 src = src.replace(
   m[0],
-  'export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };\nexport const version = "' + version + '";'
+  'export { mount, registerView, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };\nexport const version = "' + version + '";'
 );
-if (!src.includes("export { mount, fromMermaid, fromDOT, fromTimeline")) throw new Error("export transform failed");
+if (!src.includes("export { mount, registerView, fromMermaid")) throw new Error("export transform failed");
 if (src.includes("global.keifu")) throw new Error("global export leaked into the ESM output");
 src = src.replace(
   "/* keifu",

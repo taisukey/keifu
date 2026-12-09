@@ -1,4 +1,4 @@
-import { mount, version, KeifuData, KeifuHandle } from "keifu";
+import { mount, registerView, version, KeifuData, KeifuHandle, KeifuOptions } from "keifu";
 
 const data: KeifuData = {
   nodes: [
@@ -36,3 +36,13 @@ console.log(version, svg === null ? "no svg" : svg.slice(0, 40));
 
 // @ts-expect-error layout names are a closed union
 handle.setLayout("spiral");
+
+// 0.20.0 surface: the matrix view name and registerView.
+const matrixOpts: KeifuOptions = { view: "matrix", transport: "below", tools: false };
+console.log(matrixOpts.view);
+registerView({
+  id: "sankey",
+  label: "Sankey",
+  when: (d) => (d.edges.some((e) => e.qty != null) ? true : "needs quantities"),
+  render: (el, d) => { el.textContent = String(d.nodes.length); },
+});

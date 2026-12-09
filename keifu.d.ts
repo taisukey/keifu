@@ -59,7 +59,20 @@ export interface KeifuRenderHelpers {
   svgNS: string;
 }
 
-export type KeifuView = "graph" | "cards" | "tree";
+export type KeifuView = "graph" | "cards" | "tree" | "matrix" | (string & {});
+/** A view registered from outside the core with keifu.registerView.
+ *  `when` returns true when the view can draw this data, or a string
+ *  saying why not — the view's button then stays visible but disabled,
+ *  with the string as its title; if the view is on stage when its data
+ *  stops qualifying, the viewer falls back to the graph view. The id
+ *  must not reuse a built-in view's ("graph" / "cards" / "tree" /
+ *  "matrix"); such a registration is refused. */
+export interface KeifuViewDef {
+  id: string;
+  label: string;
+  when?: (data: KeifuData) => boolean | string;
+  render: (el: HTMLElement, data: KeifuData) => string | void;
+}
 /** Diff classification of a node for the window passed to setDiff. */
 export type KeifuDiffClass = "new" | "rep" | "gone" | "same" | "unknown" | "future";
 export type KeifuLayout = "force" | "hierarchy" | "timeline" | "layered" | "placed";
@@ -77,6 +90,18 @@ export interface KeifuOptions {
   /** Initial diff window [from, to], applied from the first paint
    *  (for hosts that render statically and never call setDiff). */
   diff?: [number, number];
+  /** Where the transport controls (fit / play / slider / date) live.
+   *  "bar" (default): inside the top bar, as always.
+   *  "below": in their own strip under the stage, above the detail
+   *  panel; the top bar then groups into fixed one-line strips
+   *  (views / layouts / search / counts+depth) whose heights never
+   *  change, so nothing under them ever moves. */
+  transport?: "bar" | "below";
+  /** Show the bar's tools — search box, hit count, node counts and
+   *  the depth selector (default true). Set false when the host page
+   *  already provides search, or the bar must stay minimal; the
+   *  viewer itself keeps working, including handle.filter(). */
+  tools?: boolean;
   tone?: KeifuTone;
   theme?: KeifuTheme;
   strings?: Partial<{
@@ -158,6 +183,9 @@ export interface KeifuHandle {
 }
 
 export declare function mount(el: HTMLElement, data: KeifuData, opts?: KeifuOptions): KeifuHandle;
+/** Register an extra view (see KeifuViewDef). Registered views appear
+ *  as additional buttons in the bar of every mount. */
+export declare function registerView(def: KeifuViewDef): void;
 /** Import the common subset of Mermaid flowchart syntax as keifu data (null when no flowchart header is found). */
 export declare function fromMermaid(text: string): KeifuData | null;
 export declare function fromDOT(text: string): KeifuData | null;

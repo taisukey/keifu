@@ -75,7 +75,7 @@
   }
   var NS = "http://www.w3.org/2000/svg";
   var DEFAULT_STRINGS = {
-    graph: "Graph", cards: "Cards", tree: "Tree", fit: "Fit",
+    graph: "Graph", cards: "Cards", tree: "Tree", matrix: "Matrix", fit: "Fit",
     zoomIn: "Zoom in", zoomOut: "Zoom out",
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
@@ -84,6 +84,22 @@
     depth: "Depth", depthAll: "All"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
+
+  /* Added views: a separate file may register one extra view with
+     keifu.registerView({ id, label, when, render }). when(data) returns
+     true, or a string saying why the view is unavailable for this data
+     (the view's button is then disabled and carries the string as its
+     title). render(el, data) draws into the view body and may return an
+     HTML string instead. data is { nodes, edges } — the ingested copies.
+     The id must not reuse a built-in view's (graph / cards / tree /
+     matrix); such a registration is refused, as is a malformed def. */
+  var extraViews = [];
+  function registerView(def) {
+    if (!def || !def.id || typeof def.render !== "function") return;
+    if (def.id === "graph" || def.id === "cards" || def.id === "tree" || def.id === "matrix") return;
+    for (var i = 0; i < extraViews.length; i++) if (extraViews[i].id === def.id) { extraViews[i] = def; return; }
+    extraViews.push(def);
+  }
 
   var cssDone = false;
   function injectCSS() {
@@ -96,9 +112,18 @@
       ".kf-laygrp{display:inline-flex;gap:6px;flex-wrap:nowrap;flex:none}",
       "@media (max-width:560px){.kf-laygrp{flex-wrap:wrap;max-width:100%}}",
       ".kf-date{white-space:nowrap;flex:none}",
+      ".kf-bar.kf-strips{display:block}",
+      ".kf-strip{display:flex;gap:6px;align-items:center;min-height:36px}",
+      ".kf-strip>*{flex:none}",
+      ".kf-strips .kf-laygrp{flex-wrap:nowrap;overflow-x:auto;max-width:100%}",
+      ".kf-transport{display:flex;gap:6px;align-items:center;margin:8px 0}",
+      ".kf-transport>*{flex:none}",
+      ".kf-transport input[type=range]{width:200px}",
+      "@media (max-width:560px){.kf-transport input[type=range]{flex:1 1 auto;width:auto;min-width:80px}}",
       ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer;flex:none}",
       ".kf-bar select{flex:none}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#151516);color:var(--kf-on-accent,#f7f7f8);border-color:transparent}",
+      ".kf-bar button:disabled{opacity:.4;cursor:default}",
       ".kf svg{display:block;width:100%;height:auto;touch-action:none}",
       ".kf-stage{position:relative}",
       ".kf-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:4px}",
@@ -261,7 +286,7 @@
       }
       return hid;
     }
-    var _hid = {};
+    var _hid = Object.create(null);
     function visNode(n) {
       if (dayOf(n) > state.day) return false;
       if (_hid[n.id]) return false;
@@ -324,16 +349,30 @@
       N.forEach(function (n) { if (depthMap[n.id] === undefined) depthMap[n.id] = 0; });
       refreshVis();
       refreshCounts();
+      refreshExtraBtns();
     }
 
     var bar = document.createElement("div"); bar.className = "kf-bar"; root.appendChild(bar);
-    var viewBtns = {};
-    [["graph", S.graph], ["cards", S.cards], ["tree", S.tree]].forEach(function (pair) {
+    var transportBelow = opts.transport === "below";
+    var toolsShown = opts.tools !== false;
+    var stripViews = null, stripLay = null, stripSearch = null, stripMeta = null, transportEl = null;
+    if (transportBelow) {
+      bar.classList.add("kf-strips");
+      stripViews = document.createElement("div"); stripViews.className = "kf-strip"; bar.appendChild(stripViews);
+      stripLay = document.createElement("div"); stripLay.className = "kf-strip"; bar.appendChild(stripLay);
+      if (toolsShown) {
+        stripSearch = document.createElement("div"); stripSearch.className = "kf-strip"; bar.appendChild(stripSearch);
+        stripMeta = document.createElement("div"); stripMeta.className = "kf-strip"; bar.appendChild(stripMeta);
+      }
+      transportEl = document.createElement("div"); transportEl.className = "kf-transport";
+    }
+    var viewBtns = Object.create(null);
+    [["graph", S.graph], ["cards", S.cards], ["tree", S.tree], ["matrix", S.matrix]].concat(extraViews.map(function (d) { return [d.id, d.label]; })).forEach(function (pair) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = pair[1];
       b.setAttribute("aria-pressed", state.view === pair[0] ? "true" : "false");
       b.addEventListener("click", function () { setView(pair[0]); });
-      viewBtns[pair[0]] = b; bar.appendChild(b);
+      viewBtns[pair[0]] = b; (stripViews || bar).appendChild(b);
     });
     var layBtns = {};
     var layGrp = document.createElement("span"); layGrp.className = "kf-laygrp";
@@ -345,42 +384,45 @@
       layBtns[pair[0]] = b; layGrp.appendChild(b);
     });
     layGrp.style.display = state.view === "graph" ? "" : "none";
-    bar.appendChild(layGrp);
+    (stripLay || bar).appendChild(layGrp);
     var fitBtn = document.createElement("button");
     fitBtn.type = "button"; fitBtn.textContent = S.fit;
     fitBtn.addEventListener("click", function () { fit(); });
-    bar.appendChild(fitBtn);
+    (transportEl || bar).appendChild(fitBtn);
     var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.textContent = S.play;
     playBtn.addEventListener("click", togglePlay);
     var slider = document.createElement("input"); slider.type = "range"; slider.min = 0; slider.step = 1;
     slider.addEventListener("input", function () { stopPlay(); setDay(days[Number(slider.value)], true); });
     var dateEl = document.createElement("span"); dateEl.className = "kf-date";
-    bar.appendChild(playBtn); bar.appendChild(slider); bar.appendChild(dateEl);
-    var searchInput = document.createElement("input");
-    searchInput.type = "search"; searchInput.className = "kf-search";
-    searchInput.placeholder = S.search;
-    searchInput.setAttribute("aria-label", S.search);
-    var searchCount = document.createElement("span");
-    searchCount.className = "kf-search-n";
-    searchCount.setAttribute("aria-live", "polite");
-    bar.appendChild(searchInput); bar.appendChild(searchCount);
-    var countsEl = document.createElement("span");
-    countsEl.className = "kf-counts";
-    bar.appendChild(countsEl);
-    var depthSel = document.createElement("select");
-    depthSel.className = "kf-depth";
-    depthSel.setAttribute("aria-label", S.depth);
-    [[0, S.depth + ": " + S.depthAll], [1, S.depth + ": 1"], [2, S.depth + ": 2"],
-     [3, S.depth + ": 3"], [4, S.depth + ": 4"], [5, S.depth + ": 5"]].forEach(function (pair) {
-      var o = document.createElement("option");
-      o.value = pair[0]; o.textContent = pair[1];
-      depthSel.appendChild(o);
-    });
-    depthSel.addEventListener("change", function () {
-      state.depthMax = Number(depthSel.value);
-      renderBody();
-    });
-    bar.appendChild(depthSel);
+    (transportEl || bar).appendChild(playBtn); (transportEl || bar).appendChild(slider); (transportEl || bar).appendChild(dateEl);
+    var searchInput = null, searchCount = null, countsEl = null, depthSel = null;
+    if (toolsShown) {
+      searchInput = document.createElement("input");
+      searchInput.type = "search"; searchInput.className = "kf-search";
+      searchInput.placeholder = S.search;
+      searchInput.setAttribute("aria-label", S.search);
+      searchCount = document.createElement("span");
+      searchCount.className = "kf-search-n";
+      searchCount.setAttribute("aria-live", "polite");
+      (stripSearch || bar).appendChild(searchInput); (stripSearch || bar).appendChild(searchCount);
+      countsEl = document.createElement("span");
+      countsEl.className = "kf-counts";
+      (stripMeta || bar).appendChild(countsEl);
+      depthSel = document.createElement("select");
+      depthSel.className = "kf-depth";
+      depthSel.setAttribute("aria-label", S.depth);
+      [[0, S.depth + ": " + S.depthAll], [1, S.depth + ": 1"], [2, S.depth + ": 2"],
+       [3, S.depth + ": 3"], [4, S.depth + ": 4"], [5, S.depth + ": 5"]].forEach(function (pair) {
+        var o = document.createElement("option");
+        o.value = pair[0]; o.textContent = pair[1];
+        depthSel.appendChild(o);
+      });
+      depthSel.addEventListener("change", function () {
+        state.depthMax = Number(depthSel.value);
+        renderBody();
+      });
+      (stripMeta || bar).appendChild(depthSel);
+    }
     function refreshCounts() {
       if (!countsEl) return;
       countsEl.textContent = S.counts.replace("{n}", N.length).replace("{e}", E.length).replace("{d}", days.length);
@@ -396,14 +438,14 @@
       return N.filter(function (n) { return visNode(n) && hitNode(n, q); });
     }
     function applySearch() {
-      searchCount.textContent = state.searchQ ? String(searchMatches().length) : "";
+      if (searchCount) searchCount.textContent = state.searchQ ? String(searchMatches().length) : "";
       if (state.view === "graph") applyDim(); else renderBody();
     }
-    searchInput.addEventListener("input", function () {
+    if (searchInput) searchInput.addEventListener("input", function () {
       state.searchQ = searchInput.value.replace(/^\s+|\s+$/g, "").toLowerCase();
       applySearch();
     });
-    searchInput.addEventListener("keydown", function (e) {
+    if (searchInput) searchInput.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         var ms = searchMatches();
         if (ms.length) { if (state.view === "graph") focusOn(ms[0].id); else select(ms[0].id, true); }
@@ -438,6 +480,7 @@
       if (best) select(best.id, true);
     });
     var body = document.createElement("div"); root.appendChild(body);
+    if (transportEl) root.appendChild(transportEl);
     var detail = document.createElement("div"); root.appendChild(detail);
     var eventsBox = document.createElement("div"); eventsBox.className = "kf-events"; root.appendChild(eventsBox);
 
@@ -475,7 +518,9 @@
       eventsBox.innerHTML = data.events.filter(function (ev) { return (ev.day || 0) <= state.day; })
         .map(function (ev) { return "<div><b>" + esc(dayLabel(ev.day || 0)) + "</b>" + esc(ev.text) + "</div>"; }).join("");
     }
-    var VIEW_ORDER = { graph: 0, cards: 1, tree: 2 };
+    var VIEW_ORDER = Object.create(null);
+    VIEW_ORDER.graph = 0; VIEW_ORDER.cards = 1; VIEW_ORDER.tree = 2; VIEW_ORDER.matrix = 3;
+    extraViews.forEach(function (d, i) { VIEW_ORDER[d.id] = 4 + i; });
     function applyLayout(name) {
       if (["force", "hierarchy", "timeline", "layered", "placed"].indexOf(name) < 0) return;
       state.layout = name;
@@ -708,9 +753,9 @@
     }
 
     var edgeEls = [], nodeEls = [];
-    var diffClass = {};
+    var diffClass = Object.create(null);
     function computeDiff() {
-      diffClass = {};
+      diffClass = Object.create(null);
       if (!state.diff) return;
       var lo = Math.min(state.diff.from, state.diff.to), hi = Math.max(state.diff.from, state.diff.to);
       var inWin = function (d) { return d != null && d > lo && d <= hi; };
@@ -856,7 +901,7 @@
         var vis = N.filter(visNode);
         var prev = null;
         if (state.morphLayout !== state.layout && !motionReduced()) {
-          prev = {};
+          prev = Object.create(null);
           vis.forEach(function (n) { prev[n.id] = { x: n.x, y: n.y }; });
         }
         computeLayout(vis);
@@ -873,7 +918,7 @@
          and reduced motion is off — day scrubbing and re-renders stay
          instant. A node with no previous position starts at its target. */
       if (state.morphRaf) cancelAnimationFrame(state.morphRaf);
-      var targets = {};
+      var targets = Object.create(null);
       vis.forEach(function (n) {
         targets[n.id] = { x: n.x, y: n.y };
         if (prev[n.id]) { n.x = prev[n.id].x; n.y = prev[n.id].y; }
@@ -1262,10 +1307,104 @@
         els[i].classList.toggle("sel", els[i].getAttribute("data-kf-id") === id);
       if (fire && opts.onSelect) opts.onSelect(id);
     }
+    function extraViewDef(id) {
+      for (var i = 0; i < extraViews.length; i++) if (extraViews[i].id === id) return extraViews[i];
+      return null;
+    }
+    function refreshExtraBtns() {
+      var avail = Object.create(null);
+      extraViews.forEach(function (d) {
+        var b = viewBtns[d.id]; if (!b) return;
+        var w = true;
+        try { w = d.when ? d.when({ nodes: N, edges: E }) : true; } catch (err) { w = true; }
+        avail[d.id] = (w === true);
+        if (w === true) { b.disabled = false; b.removeAttribute("title"); }
+        else { b.disabled = true; b.title = String(w); }
+      });
+      /* A view that is on stage while its data stops qualifying must
+         not stay up behind a disabled button: fall back to graph. */
+      if (extraViewDef(state.view) && !avail[state.view]) setView("graph");
+    }
+    function renderExtra(id) {
+      var def = extraViewDef(id); if (!def) return;
+      body.innerHTML = "";
+      var out = null;
+      try { out = def.render(body, { nodes: N, edges: E }); } catch (err) { out = null; }
+      if (typeof out === "string") body.innerHTML = out;
+    }
+    function renderMatrix() {
+      /* Adjacency matrix: rows are parents, columns are children. A filled
+         dot is a composition edge (radius grows with qty); a ring is a
+         derive edge. Nothing is dropped: superseded nodes stay, marked and
+         dimmed, and edges past the current day are dimmed, not removed.
+         The grid is one path and hover uses one overlay rect — per-cell
+         rects would grow the svg with N-squared. Cell size adapts so
+         large matrices stay legible. Colours follow the current tone. */
+      body.innerHTML = "";
+      var order = N.slice().sort(function (a, b) {
+        var da = (typeof a.day === "number") ? a.day : 0, db = (typeof b.day === "number") ? b.day : 0;
+        if (da !== db) return da - db;
+        var la = a.label || a.id, lb = b.label || b.id;
+        return la < lb ? -1 : la > lb ? 1 : 0;
+      });
+      var idx = Object.create(null);
+      order.forEach(function (n, i) { idx[n.id] = i; });
+      var NN = order.length;
+      var CELL = NN <= 24 ? 36 : Math.max(16, Math.floor(1000 / NN));
+      var X0 = 132, Y0 = 118, FONT = CELL < 24 ? 10.5 : 12;
+      var Wd = X0 + NN * CELL + 20, Hd = Y0 + NN * CELL + 44;
+      var s = ['<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" xmlns="http://www.w3.org/2000/svg" role="img">'];
+      s.push('<rect class="kf-mx-rowhi" x="' + X0 + '" y="-999" width="' + (NN * CELL) + '" height="' + CELL + '" fill="currentColor" opacity="0.07"/>');
+      s.push('<rect class="kf-mx-colhi" x="-999" y="' + Y0 + '" width="' + CELL + '" height="' + (NN * CELL) + '" fill="currentColor" opacity="0.07"/>');
+      var gp = [], gi;
+      for (gi = 0; gi <= NN; gi++) {
+        gp.push('M' + (X0 + gi * CELL) + ',' + Y0 + ' V' + (Y0 + NN * CELL));
+        gp.push('M' + X0 + ',' + (Y0 + gi * CELL) + ' H' + (X0 + NN * CELL));
+      }
+      s.push('<path d="' + gp.join(" ") + '" stroke="rgba(127,127,127,.35)" fill="none"/>');
+      E.forEach(function (e) {
+        if (!(e.from in idx) || !(e.to in idx)) return;
+        var cx = X0 + idx[e.to] * CELL + CELL / 2, cy = Y0 + idx[e.from] * CELL + CELL / 2;
+        var dim = (typeof e.day === "number" && isFinite(state.day) && e.day > state.day);
+        if (e.type === "derive") {
+          s.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.min(7, CELL * 0.32) + '" fill="none" stroke="currentColor" stroke-width="1.6" opacity="' + (dim ? 0.15 : 0.75) + '"/>');
+          return;
+        }
+        var q = (e.qty == null) ? 1 : Math.max(0, e.qty);
+        var rad = Math.min(4 + 2.2 * Math.sqrt(q), Math.max(6, CELL * 0.38));
+        s.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rad.toFixed(1) + '" fill="currentColor" opacity="' + (dim ? 0.10 : (q >= 2 ? 0.92 : 0.55)) + '"/>');
+      });
+      s.push('<rect class="kf-mx-hit" x="' + X0 + '" y="' + Y0 + '" width="' + (NN * CELL) + '" height="' + (NN * CELL) + '" fill="transparent"/>');
+      order.forEach(function (n, i) {
+        var sup = !!n.superseded;
+        var label = (n.label || n.id) + (sup ? " (" + S.superseded + ")" : "");
+        var fill = sup ? "#8a8a90" : "currentColor";
+        s.push('<text x="' + (X0 - 10) + '" y="' + (Y0 + i * CELL + CELL / 2 + 4) + '" text-anchor="end" font-size="' + FONT + '" fill="' + fill + '">' + esc(label) + '</text>');
+        s.push('<g transform="translate(' + (X0 + i * CELL + CELL / 2 + 4) + ',' + (Y0 - 10) + ') rotate(-58)"><text x="0" y="0" font-size="' + FONT + '" fill="' + fill + '">' + esc(label) + '</text></g>');
+      });
+      s.push('</svg>');
+      body.innerHTML = s.join("");
+      var svgElM = body.querySelector("svg"), hitM = body.querySelector(".kf-mx-hit");
+      if (svgElM && hitM) {
+        var rowhiM = body.querySelector(".kf-mx-rowhi"), colhiM = body.querySelector(".kf-mx-colhi");
+        hitM.addEventListener("mousemove", function (ev) {
+          var pt = svgElM.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+          var loc = pt.matrixTransform(svgElM.getScreenCTM().inverse());
+          var cc = Math.floor((loc.x - X0) / CELL), rr = Math.floor((loc.y - Y0) / CELL);
+          if (rr < 0 || cc < 0 || rr >= NN || cc >= NN) { rowhiM.setAttribute("y", -999); colhiM.setAttribute("x", -999); return; }
+          rowhiM.setAttribute("y", Y0 + rr * CELL); colhiM.setAttribute("x", X0 + cc * CELL);
+        });
+        hitM.addEventListener("mouseleave", function () {
+          rowhiM.setAttribute("y", -999); colhiM.setAttribute("x", -999);
+        });
+      }
+    }
     function renderBody() {
       refreshVis();
       if (state.view === "graph") renderGraph();
       else if (state.view === "cards") renderCards();
+      else if (state.view === "matrix") renderMatrix();
+      else if (extraViewDef(state.view)) renderExtra(state.view);
       else renderTree();
       renderDetail();
     }
@@ -1332,7 +1471,7 @@
         return s;
       },
       diffDetail: function () {
-        var c = {};
+        var c = Object.create(null);
         Object.keys(diffClass).forEach(function (k) { c[k] = diffClass[k]; });
         return c;
       },
@@ -1961,5 +2100,5 @@
     return out.join("\n") + "\n";
   }
 
-  export { mount, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.19.3";
+  export { mount, registerView, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
+export const version = "0.20.0";
