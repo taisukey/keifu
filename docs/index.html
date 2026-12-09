@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>keifu — one JSON in, graph / cards / tree out, lineage included</title>
+<title>keifu — one JSON in, graph / cards / tree / matrix out, lineage included</title>
 <style>
 :root{color-scheme:light;
 --color-gray:#8e8e95;
@@ -57,14 +57,17 @@ html[data-mode="system"]{color-scheme:light dark}
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"></span></span></div>
 <p class="muted" style="margin-top:14px">An open-source library from <a href="https://studiotico.com/">studiotico.com</a></p>
 <h1># keifu</h1>
-<p>One JSON in — graph, cards and tree out, lineage included.
-One JavaScript file, 26.0 KiB gzipped — runs in old browsers too (verified on an iPad 3).
+<p>One JSON in — graph, cards, tree and matrix out, lineage included.
+One JavaScript file, 28.6 KiB gzipped — runs in old browsers too (verified on an iPad 3).
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
-<p><a class="btn" href="demo.html">Live demo</a><a class="btn" href="edit.html">Editor</a><a class="btn" href="playground.html">Playground</a><a class="btn" href="guide.html">Guide</a><a class="btn" href="sample-parts.html">Sample</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="https://www.npmjs.com/package/@taisukey/keifu">npm</a><a class="btn" href="https://github.com/taisukey/keifu">GitHub</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+<p><span class="muted">Try it:</span><a class="btn" href="playground.html">Playground</a><a class="btn" href="demo.html">Live demo</a><a class="btn" href="edit.html">Editor</a></p>
+<p><span class="muted">Read:</span><a class="btn" href="guide.html">Guide</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="sample-parts.html">Sample</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <p><b>English</b> · <a href="index.ja.html">日本語</a></p>
+<div id="topfig" style="margin:20px 0 4px"></div>
+<p class="muted">The library itself, live on this page — drag the nodes, press play, switch the view (Graph / Cards / Tree / Matrix). For room to play: <a href="playground.html">Playground</a>.</p>
 
 <h2>## What it is</h2>
-<p>A tiny viewer for relationship data — parts, pages, notes, anything with nodes and edges. Feed it one JSON object and it renders three reading views of the same data: an interactive graph (drag, zoom, three layouts), cards for scanning, and a tree for reading structure. When the data carries days, a fourth layer appears: the lineage — a timeline with playback, derivation edges, and ghost display for what was superseded.
+<p>A tiny viewer for relationship data — parts, pages, notes, anything with nodes and edges. Feed it one JSON object and it renders four reading views of the same data: an interactive graph (drag, zoom, five layouts), cards for scanning, a tree for reading structure, and a matrix for exact cross-reading. When the data carries days, a fourth layer appears: the lineage — a timeline with playback, derivation edges, and ghost display for what was superseded.
 No build step, no dependencies, no CDN, no tracking. It runs from a single file, even offline or from file://, and the nodes stay in the DOM as plain SVG.</p>
 
 <h2>## Data shape</h2>
@@ -124,6 +127,30 @@ No cookies, no tracking on this page either.</footer>
   lock.addEventListener("mouseenter", type);
   lock.addEventListener("mouseleave", erase);
 })();
+</script>
+<script src="keifu.js"></script>
+<script>
+keifu.mount(document.getElementById("topfig"), { nodes: [
+  { id: "eng", label: "Engine ASSY", kind: "assembly", day: 0 },
+  { id: "cyl", label: "Cylinder", kind: "part", day: 0 },
+  { id: "head", label: "Head", kind: "part", day: 0 },
+  { id: "pst", label: "Piston \u03c652", kind: "part", day: 0, superseded: true },
+  { id: "pst2", label: "Piston \u03c652.5", kind: "part", day: 1 },
+  { id: "rng", label: "Ring set", kind: "part", day: 0 },
+  { id: "pin", label: "Lightweight pin", kind: "part", day: 1 },
+  { id: "crk", label: "Crankshaft", kind: "part", day: 2 }
+], edges: [
+  { from: "eng", to: "cyl", qty: 1, day: 0 },
+  { from: "eng", to: "head", qty: 1, day: 0 },
+  { from: "eng", to: "pst", qty: 1, day: 0 },
+  { from: "eng", to: "pst2", qty: 1, day: 1 },
+  { from: "eng", to: "crk", qty: 1, day: 2 },
+  { from: "pst", to: "rng", qty: 1, day: 0 },
+  { from: "pst2", to: "rng", qty: 1, day: 1 },
+  { from: "pst2", to: "pin", qty: 2, day: 1 },
+  { from: "pst", to: "pst2", type: "derive", day: 1 }
+], dates: ["2026-01-01", "2026-02-01", "2026-03-01"],
+  events: [{ day: 1, text: "Piston revised to \u03c652.5" }] }, { layout: "hierarchy" });
 </script>
 </body>
 </html>

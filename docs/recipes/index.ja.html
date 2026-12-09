@@ -27,6 +27,8 @@ h2{font-size:13px;font-weight:600;margin:22px 0 4px}
 .face{border:1px solid var(--color-line);border-radius:12px;padding:12px 14px;margin:10px 0}
 .face b{font-size:13px}
 .face p{margin:4px 0 0}
+.face .thumb{float:right;width:190px;height:auto;margin:2px 0 8px 12px;border:1px solid var(--color-line-soft);border-radius:6px;background:#fff}
+.face::after{content:"";display:block;clear:both}
 .ja{display:block;color:var(--color-fg3);font-size:12px;margin-top:2px}html[data-mode="dark"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13);color-scheme:dark}
 html[data-mode="system"]{color-scheme:light dark}
 @media (prefers-color-scheme:dark){html[data-mode="system"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13)}}
@@ -47,26 +49,32 @@ html[data-mode="system"]{color-scheme:light dark}
 
 <h2>## 顔の一覧</h2>
 <div class="face"><b><a href="people.ja.html">相関図・家系図・世代で再生</a></b>
+<img class="thumb" src="thumbs/people.svg" alt="">
 <p>同じ家族を1画面で3通りに読む顔です。相関図、家系図、世代ごとの再生。
 ビューを替えてもデータは変わりません。11人・関係15本・3世代のままです。</p></div>
 <div class="face"><b><a href="print.ja.html">出版物の図版（カラー）</a></b>
+<img class="thumb" src="thumbs/print.svg" alt="">
 <p>記事や CMS に貼るための静止画です。題・キャプション・凡例・出典までが
 1つの SVG（exportSVG）に入っています。操作するものではなく、読むものです。</p></div>
 <div class="face"><b><a href="print-mono.ja.html">出版物の図版（モノクロ）</a></b>
+<img class="thumb" src="thumbs/print-mono.svg" alt="">
 <p>同じ図版のモノクロ版です。新聞や印刷など、白黒で再現されても
 崩れないための顔です。</p></div>
 <div class="face"><b><a href="keizu.ja.html">系図（本式）</a></b>
+<img class="thumb" src="thumbs/keizu.svg" alt="">
 <p>日本の系図の正式な様式です。姓名枠と直交コネクタで組み、婚姻は横の
 二重線、実子は縦の一本線、養子は縦の二重線で表します。</p></div>
 <div class="face"><b><a href="pedigree.ja.html">ペディグリー（先祖図）</a></b>
+<img class="thumb" src="thumbs/pedigree.svg" alt="">
 <p>西洋の先祖図です。本人を左に置き、先祖が右へ倍々に広がります。
 各人に Ahnentafel 番号（本人＝1、父＝2、母＝3、以降は 2n／2n+1）が付きます。</p></div>
 
 <div class="face"><b><a href="sankey.ja.html">数量の流れ（Sankey の規則）</a></b>
+<img class="thumb" src="thumbs/sankey.svg" alt="">
 <p>顔ではなく規則のレシピです。辺が実在の数量を持つデータ — 部品表が
 その最たるもの — では、流量は根の qty を辺ごとに掛け下ろし、親ごとに
-合計したもの、帯の太さは流量に比例します。描き手は実験室に置いたまま、
-規則だけをレシピとして残します。</p></div>
+合計したもの、帯の太さは流量に比例します。描き手は 0.20.0 から追加ファイル keifu-sankey.js として同梱されています。
+規則がレシピであることに変わりはありません。</p></div>
 
 <h2>## 自分のレシピを作るには</h2>
 <p>データを keifu の形式で書き、目的に合う顔（画面で読む、印刷する、

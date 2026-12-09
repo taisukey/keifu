@@ -27,6 +27,8 @@ h2{font-size:13px;font-weight:600;margin:22px 0 4px}
 .face{border:1px solid var(--color-line);border-radius:12px;padding:12px 14px;margin:10px 0}
 .face b{font-size:13px}
 .face p{margin:4px 0 0}
+.face .thumb{float:right;width:190px;height:auto;margin:2px 0 8px 12px;border:1px solid var(--color-line-soft);border-radius:6px;background:#fff}
+.face::after{content:"";display:block;clear:both}
 .ja{display:block;color:var(--color-fg3);font-size:12px;margin-top:2px}html[data-mode="dark"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13);color-scheme:dark}
 html[data-mode="system"]{color-scheme:light dark}
 @media (prefers-color-scheme:dark){html[data-mode="system"]{--color-bg:#151516;--color-fg:var(--color-gray100);--color-line:rgba(232,232,234,.22);--color-line-soft:rgba(232,232,234,.13)}}
@@ -47,30 +49,37 @@ same — <span class="muted">nodes / edges / day / group</span> — only the fac
 
 <h2>## The faces</h2>
 <div class="face"><b><a href="people.html">People — three faces of one family</a></b><span class="ja">相関図・家系図・世代で再生</span>
+<img class="thumb" src="thumbs/people.svg" alt="">
 <p>One screen, three readings of the same family — a relationship map, a
 family tree, and a generation-by-generation playback. Switching the view
 never changes the data: 11 people, 15 relations, 3 generations, throughout.</p></div>
 <div class="face"><b><a href="print.html">Print figure (colour)</a></b><span class="ja">出版物の図版（カラー）</span>
+<img class="thumb" src="thumbs/print.svg" alt="">
 <p>A still figure for articles and CMS pages: title, caption, legend and
 source in one SVG (exportSVG). Nothing to operate — it is meant to be read,
 not touched.</p></div>
 <div class="face"><b><a href="print-mono.html">Print figure (mono)</a></b><span class="ja">出版物の図版（モノクロ）</span>
+<img class="thumb" src="thumbs/print-mono.svg" alt="">
 <p>The same figure in the mono tone, for newspapers and print, where it
 must survive black-and-white reproduction.</p></div>
 <div class="face"><b><a href="keizu.html">Keizu — the formal genealogy</a></b><span class="ja">系図（本式）</span>
+<img class="thumb" src="thumbs/keizu.svg" alt="">
 <p>The formal Japanese genealogy style: name boxes with orthogonal
 connectors, marriage as a double horizontal line, a birth child as a single
 vertical line, an adopted child as a double one.</p></div>
 <div class="face"><b><a href="pedigree.html">Pedigree — the ancestor chart</a></b><span class="ja">ペディグリー（先祖図）</span>
+<img class="thumb" src="thumbs/pedigree.svg" alt="">
 <p>The Western ancestor chart: the person on the left, ancestors doubling
 to the right, each carrying an Ahnentafel number (1 = the person,
 2 = father, 3 = mother, 2n / 2n+1 from there).</p></div>
 
 <div class="face"><b><a href="sankey.html">Flow of quantities — the Sankey rule</a></b><span class="ja">数量の流れ（Sankey の規則）</span>
+<img class="thumb" src="thumbs/sankey.svg" alt="">
 <p>Not a face but a rule: when the edges carry real quantities — a parts
 list above all — flow is the root's qty multiplied down the edges and
 summed per parent, and band thickness is proportional to flow. The
-renderer stays in the lab; the rule is the recipe.</p></div>
+Since 0.20.0 the renderer ships as an add-on file, keifu-sankey.js;
+the rule is still the recipe.</p></div>
 
 <h2>## Making your own</h2>
 <p>Write your data in the keifu format, pick the face that matches the

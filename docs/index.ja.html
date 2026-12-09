@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>keifu — JSONひとつで、グラフ／カード／ツリー、系譜まで</title>
+<title>keifu — JSONひとつで、グラフ／カード／ツリー／行列、系譜まで</title>
 <style>
 :root{color-scheme:light;
 --color-gray:#8e8e95;
@@ -57,14 +57,17 @@ html[data-mode="system"]{color-scheme:light dark}
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"></span></span></div>
 <p class="muted" style="margin-top:14px"><a href="https://studiotico.com/">studiotico.com</a> が公開するオープンソースライブラリ</p>
 <h1># keifu</h1>
-<p>JSONひとつを入れる — グラフ、カード、ツリーが出てくる。系譜も込み。
-JavaScriptファイルはひとつ、gzip 26.0 KiB——古いブラウザでも動く（iPad 3 で実機確認）。
+<p>JSONひとつを入れる — グラフ、カード、ツリー、行列が出てくる。系譜も込み。
+JavaScriptファイルはひとつ、gzip 28.6 KiB——古いブラウザでも動く（iPad 3 で実機確認）。
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
-<p><a class="btn" href="demo.ja.html">ライブデモ</a><a class="btn" href="edit.ja.html">エディタ</a><a class="btn" href="playground.ja.html">プレイグラウンド</a><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="sample-parts.ja.html">サンプル</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="https://www.npmjs.com/package/@taisukey/keifu">npm</a><a class="btn" href="https://github.com/taisukey/keifu">GitHub</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+<p><span class="muted">触ってみる:</span><a class="btn" href="playground.ja.html">プレイグラウンド</a><a class="btn" href="demo.ja.html">ライブデモ</a><a class="btn" href="edit.ja.html">エディタ</a></p>
+<p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.ja.html">サンプル</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <p><a href="index.html">English</a> · <b>日本語</b></p>
+<div id="topfig" style="margin:20px 0 4px"></div>
+<p class="muted">このページで実際に動いている、ライブラリそのものです — ノードを引っ張り、再生を押し、見方（グラフ／カード／ツリー／行列）を切り替えてみてください。広い場所で遊ぶなら:<a href="playground.ja.html">プレイグラウンド</a>。</p>
 
 <h2>## これは何か</h2>
-<p>関係データのための小さなビューア — 部品、ページ、メモ、ノードとエッジを持つものなら何でも。JSONオブジェクトをひとつ渡せば、同じデータを3つの読み方で描きます。操作できるグラフ（ドラッグ、ズーム、3つのレイアウト）、ざっと目を通すカード、構造を読むツリー。データが日を含むときは、4つ目の層が現れます。系譜 — 再生できるタイムライン、派生エッジ、置き換えられたもののゴースト表示。
+<p>関係データのための小さなビューア — 部品、ページ、メモ、ノードとエッジを持つものなら何でも。JSONオブジェクトをひとつ渡せば、同じデータを4つの読み方で描きます。操作できるグラフ（ドラッグ、ズーム、5つのレイアウト）、ざっと目を通すカード、構造を読むツリー、正確に読み合わせる行列。データが日を含むときは、4つ目の層が現れます。系譜 — 再生できるタイムライン、派生エッジ、置き換えられたもののゴースト表示。
 ビルド手順なし、依存なし、CDNなし、トラッキングなし。単一ファイルから動き、オフラインでも file:// でも動きます。ノードはプレーンなSVGのままDOMに残ります。</p>
 
 <h2>## データの形</h2>
@@ -124,6 +127,30 @@ JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p
   lock.addEventListener("mouseenter", type);
   lock.addEventListener("mouseleave", erase);
 })();
+</script>
+<script src="keifu.js"></script>
+<script>
+keifu.mount(document.getElementById("topfig"), { nodes: [
+  { id: "eng", label: "エンジンASSY", kind: "assembly", day: 0 },
+  { id: "cyl", label: "シリンダ", kind: "part", day: 0 },
+  { id: "head", label: "ヘッド", kind: "part", day: 0 },
+  { id: "pst", label: "ピストン \u03c652", kind: "part", day: 0, superseded: true },
+  { id: "pst2", label: "ピストン \u03c652.5", kind: "part", day: 1 },
+  { id: "rng", label: "リングセット", kind: "part", day: 0 },
+  { id: "pin", label: "軽量ピン", kind: "part", day: 1 },
+  { id: "crk", label: "クランク", kind: "part", day: 2 }
+], edges: [
+  { from: "eng", to: "cyl", qty: 1, day: 0 },
+  { from: "eng", to: "head", qty: 1, day: 0 },
+  { from: "eng", to: "pst", qty: 1, day: 0 },
+  { from: "eng", to: "pst2", qty: 1, day: 1 },
+  { from: "eng", to: "crk", qty: 1, day: 2 },
+  { from: "pst", to: "rng", qty: 1, day: 0 },
+  { from: "pst2", to: "rng", qty: 1, day: 1 },
+  { from: "pst2", to: "pin", qty: 2, day: 1 },
+  { from: "pst", to: "pst2", type: "derive", day: 1 }
+], dates: ["2026-01-01", "2026-02-01", "2026-03-01"],
+  events: [{ day: 1, text: "ピストンを \u03c652.5 に改訂" }] }, { layout: "hierarchy" });
 </script>
 </body>
 </html>
