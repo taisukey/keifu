@@ -21,6 +21,8 @@
 
 keifu （系譜, "lineage"):
 
+**Lineage visualization, dependency-free and in a single file** — keifu draws the family tree of parts and revisions: who came from whom, and what changed between two days.
+
 - A small viewer for network data — pass nodes and edges as JSON, get four views: graph, cards, tree, matrix
 - One JavaScript file, 28.6 KiB gzipped, no build step — runs in old browsers too (verified on an iPad 3, iOS 9)
 - Data with days draws the lineage: timeline playback, derivation edges, ghost display for superseded nodes
