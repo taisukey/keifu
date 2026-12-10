@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.ja.md">日本語</a>
+  <b>English</b> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">中文</a>
 </p>
 
 keifu （系譜, "lineage"):
