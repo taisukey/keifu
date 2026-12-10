@@ -185,6 +185,16 @@ In order to stay small and focused, the following will not be added:
 - Extracted as a standalone component on 2026-11-26, and later moved into this repository of its own
 - Draws anything with nodes and edges — a bill of materials, a site tree, a family tree — and chatmap keeps using it from here
 
+## The family
+
+One grammar, a renderer for each role:
+
+- keifu — 2D in the browser, to read (this repo)
+- [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D, to look at
+- [keifu-tui](https://github.com/taisukey/keifu-tui) — the terminal, to check from a shell
+- [ohgi](https://github.com/taisukey/ohgi) — sunburst / icicle views of the same trees
+- [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
+
 ## License
 
 MIT

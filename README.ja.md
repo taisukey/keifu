@@ -112,6 +112,16 @@ h.focus("prt");
 - 2026-11-26 に単体コンポーネントとして独立し、その後このリポジトリへ移った
 - ノードとエッジで表せるものなら何でも描ける——部品表、サイトの木、家系図
 
+## 一家
+
+文法は1つ、役割ごとに描く口を分けます。
+
+- keifu — ブラウザの 2D、読むため（この repo）
+- [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D、眺めるため
+- [keifu-tui](https://github.com/taisukey/keifu-tui) — ターミナル、シェルから確認するため
+- [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／icicle 表示
+- [holon](https://github.com/taisukey/holon) — どの部分も全体になれる木の探索
+
 ## ライセンス
 
 MIT
