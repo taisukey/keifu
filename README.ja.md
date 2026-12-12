@@ -125,6 +125,10 @@ h.focus("prt");
 - [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／icicle 表示
 - [holon](https://github.com/taisukey/holon) — どの部分も全体になれる木の探索
 
+何でも描ける汎用チャートライブラリではなく、職人の道具箱です。
+道具ごとに仕事が決まっていて、鋼（文法）は同じで、刃を1本足しても
+他の刃は重くなりません。
+
 ## 開発
 
 デモ頁には [e2e](https://github.com/e2e-inc/e2e) による E2E 回帰門番が
