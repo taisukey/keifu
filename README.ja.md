@@ -124,6 +124,27 @@ h.focus("prt");
 - [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／icicle 表示
 - [holon](https://github.com/taisukey/holon) — どの部分も全体になれる木の探索
 
+## 開発
+
+デモ頁には [e2e](https://github.com/e2e-inc/e2e) による E2E 回帰門番が
+付いています（開発専用で、ライブラリ本体は依存ゼロのままです）。
+決定的テストは `tests/e2e/demo.e2e.ts`、自然文ステップ1本は
+`tests/e2e/agent.e2e.ts` にあり、その記録が `.e2e/cache/` に入っている
+ため、CI ではモデル鍵なしで再生されます。
+
+```sh
+npm ci
+npx e2e-web install chromium   # 初回のみ
+npm run test:e2e               # e2e run --strict-cache
+```
+
+デモ頁を変えて記録を取り直すときは、モデル鍵を環境変数に入れて1回
+実行し、更新された `.e2e/cache/` をコミットします。
+
+```sh
+DEEPSEEK_API_KEY=... npx e2e run tests/e2e/agent.e2e.ts
+```
+
 ## ライセンス
 
 MIT

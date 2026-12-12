@@ -197,6 +197,27 @@ One grammar, a renderer for each role:
 - [ohgi](https://github.com/taisukey/ohgi) — sunburst / icicle views of the same trees
 - [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
 
+## Development
+
+The demo page has an end-to-end regression gate built on
+[e2e](https://github.com/e2e-inc/e2e) (dev-only; the library itself stays
+zero-dependency). Deterministic tests live in `tests/e2e/demo.e2e.ts`, and
+one natural-language step in `tests/e2e/agent.e2e.ts` is recorded in
+`.e2e/cache/`, so CI replays it with no model key:
+
+```sh
+npm ci
+npx e2e-web install chromium   # first time only
+npm run test:e2e               # e2e run --strict-cache
+```
+
+To re-record the agent step after the demo page changes, run it once with a
+model key in the environment and commit the updated `.e2e/cache/`:
+
+```sh
+DEEPSEEK_API_KEY=... npx e2e run tests/e2e/agent.e2e.ts
+```
+
 ## License
 
 MIT

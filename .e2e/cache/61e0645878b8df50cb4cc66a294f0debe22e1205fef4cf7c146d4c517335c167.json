@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T00:33:15.013Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"export DOT\"",
+        "target": {
+          "role": "button",
+          "name": "export DOT"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/e2e/agent.e2e.ts::keifu%20demo%20page%20agent%20flow::agent%20exports%20the%20BOM%20as%20DOT%20text",
+      "targetId": "web",
+      "instructionDigest": "d65a7e38b227714f56fe6a48aca458ad34114420c6446dfe95efe504b807d2e7",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "deepseek.chat",
+      "model": "deepseek-flash"
+    },
+    "summary": "Clicked the \"export DOT\" button (#n49) in the \"Take it out of the page\" section. The page exposed the exported DOT text (#n9001): `digraph keifu { rankdir=TB; subgraph cluster_bom { label=\"bom\"; \"proj\" [label=\"Project\", style=\"bold\"]; \"eng\" [label=\"ENG-000\"]; \"pst\" [label=\"PST-201\"]; \"crank\" [label…",
+    "startPath": "/demo.html",
+    "endPath": "/demo.html",
+    "endAnchors": [
+      {
+        "text": "digraph keifu { rankdir=TB; subgraph cluster_bom { label=\"bom\"; \"proj\" [label=\"Project\", style=\"bold\"]; \"eng\" [label=\"ENG-000\"]; \"pst\" [label=\"PST-201\"]; \"crank\" [label=\"CRK-100\"]; \"clip\" [label=\"Circlip\"]; } \"proj\" -> \"eng\"; \"eng\" -> \"pst\"; \"eng\" -> \"crank\"; \"pst\" -> \"clip\" [label=\"×2\"]; \"crank\" -…"
+      }
+    ],
+    "endWaitMs": 12296,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "797f0c45a37dc349913fc41e2a874172d837b9cefbb4a3c13c40afa78a550fc2",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

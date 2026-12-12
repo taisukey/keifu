@@ -17,3 +17,29 @@ jobs:
           node-version: 24
       - run: npm install --no-save acorn@8 jsdom@25 typescript@5
       - run: node tests/run.js
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - name: Install browsers
+        run: npx e2e-web install chromium --with-deps
+      - name: Run e2e (recordings replayed, no model key)
+        run: npx e2e run --strict-cache --reporter list,junit
+        env:
+          E2E_TELEMETRY_DISABLED: '1'
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-report
+          path: .e2e/
+          if-no-files-found: ignore
