@@ -194,8 +194,11 @@ viewer.setTheme({
 - keifu — 浏览器中的 2D，用于阅读（本仓库）
 - [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D，用于观看
 - [keifu-tui](https://github.com/taisukey/keifu-tui) — 终端，用于从 shell 检查
+- [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP，让 AI 代理向系谱提问
 - [ohgi](https://github.com/taisukey/ohgi) — 相同树的旭日图 / 冰柱图视图
 - [holon](https://github.com/taisukey/holon) — 树探索，其中每个局部都可以成为整体
+
+一种语法。许多小工具，各做一件事。数据在它们之间原样传递。
 
 ## 许可证
 
