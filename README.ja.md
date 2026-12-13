@@ -116,7 +116,7 @@ h.focus("prt");
 
 ## 一家
 
-文法は1つ、役割ごとに描く口を分けます。
+文法は1つ、役割ごとにレンダラーを分けます。
 
 - keifu — ブラウザの 2D、読むため（この repo）
 - [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D、眺めるため
