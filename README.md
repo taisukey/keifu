@@ -65,6 +65,10 @@ That is a complete page: one script tag, one mount call.
 
 - No download at all: open the [Playground](https://taisukey.github.io/keifu/playground.html), shape your data, and press **open in CodePen** — the pen is created in your own session with the CDN build loaded, no account needed
 
+**For coding agents:** a skill is included — `npx skills add taisukey/keifu`
+teaches your agent the nodes/edges grammar, the non-features, and the common
+mistakes, so it writes keifu data without guessing.
+
 ## Use
 
 ```js
