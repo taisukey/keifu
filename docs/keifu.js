@@ -119,7 +119,7 @@
       ".kf-transport>*{flex:none}",
       ".kf-transport input[type=range]{width:200px}",
       "@media (max-width:560px){.kf-transport input[type=range]{flex:1 1 auto;width:auto;min-width:80px}}",
-      ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer;flex:none}",
+      ".kf-bar button{font:inherit;padding:6px 10px;border:1px solid var(--kf-border,#8886);border-radius:8px;background:transparent;color:inherit;cursor:pointer;flex:none}",
       ".kf-bar select{flex:none}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#151516);color:var(--kf-on-accent,#f7f7f8);border-color:transparent}",
       ".kf-bar button:disabled{opacity:.4;cursor:default}",
