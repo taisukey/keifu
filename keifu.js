@@ -302,6 +302,12 @@
       if (keepPos) N.forEach(function (n) { prev[n.id] = n; });
       data = d || { nodes: [], edges: [] };
       ingestIssues = [];
+      /* Grammar contract (core semantics, conformance fixture):
+         grammar absent = 1; anything else is named in issues().
+         The viewer keeps rendering — hosts that need a hard
+         refusal read issues() — but nothing is silently dropped. */
+      if (data.grammar != null && data.grammar !== 1)
+        ingestIssues.push({ kind: "grammar", value: data.grammar });
       byId = Object.create(null); colorCache = Object.create(null);
       N = (data.nodes || []).map(function (n, i) {
         var c = Object.assign({}, n);
@@ -315,9 +321,14 @@
           c.vx = 0; c.vy = 0;
         }
         c.drag = false;
+        if (byId[c.id]) ingestIssues.push({ kind: "duplicate-id", id: c.id });
         byId[c.id] = c; return c;
       });
-      E = (data.edges || []).filter(function (e) { return byId[e.from] && byId[e.to]; })
+      E = (data.edges || []).filter(function (e) {
+          if (byId[e.from] && byId[e.to]) return true;
+          ingestIssues.push({ kind: "dangling-edge", from: e.from, to: e.to });
+          return false;
+        })
         .map(function (e) {
           var c = Object.assign({}, e);
           /* qty is a count, nothing else: coerce at the door so a
@@ -325,7 +336,7 @@
              panel (or any other rendering) through a string qty.
              A value that does not coerce is dropped from the edge,
              never silently: it is recorded for the host in issues(). */
-          if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; if (c.qty == null) ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); }
+          if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; if (c.qty == null) ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); else if (c.qty < 0) ingestIssues.push({ kind: "qty-negative", from: c.from, to: c.to, value: e.qty }); }
           return c;
         });
       var ds = Object.create(null);
@@ -345,7 +356,12 @@
           if (depthMap[e.to] === undefined) { depthMap[e.to] = depthMap[cur2] + 1; dq.push(e.to); }
         });
       }
-      N.forEach(function (n) { if (depthMap[n.id] === undefined) depthMap[n.id] = 0; });
+      N.forEach(function (n) {
+        if (depthMap[n.id] === undefined) {
+          depthMap[n.id] = 0;
+          ingestIssues.push({ kind: "cycle", id: n.id });
+        }
+      });
       refreshVis();
       refreshCounts();
       refreshExtraBtns();
@@ -1475,7 +1491,7 @@
         return c;
       },
       issues: function () {
-        return ingestIssues.map(function (x) { return { kind: x.kind, from: x.from, to: x.to, value: x.value }; });
+        return ingestIssues.map(function (x) { return { kind: x.kind, id: x.id, from: x.from, to: x.to, value: x.value }; });
       },
       setDay: function (d) {
         /* Host-side day control: accepts a day value from the data model.
