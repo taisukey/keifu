@@ -2120,5 +2120,5 @@
     return out.join("\n") + "\n";
   }
 
-  global.keifu = { mount: mount, registerView: registerView, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.20.0" };
+  global.keifu = { mount: mount, registerView: registerView, fromMermaid: fromMermaid, fromDOT: fromDOT, fromTimeline: fromTimeline, toMermaid: buildMermaid, toTimeline: buildTimeline, version: "0.21.0" };
 })(typeof window !== "undefined" ? window : this);

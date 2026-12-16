@@ -11,7 +11,7 @@ draws four views of the same data — graph, cards, tree, matrix. When the
 data carries days, it adds a lineage timeline with playback and a diff
 mode that lights up only what changed between two days.
 
-Current version: 0.20.0. MIT licensed.
+Current version: 0.21.0. MIT licensed.
 
 ## When to use / when not to
 

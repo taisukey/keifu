@@ -4,12 +4,18 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
-## Unreleased
+## 0.21.0 — 2026-12-16
 
 - Conformance fixture synced with keifu-tui (missing-qty cases).
   An edge carrying `missing` is now named in `issues()` as
   `missing-qty` instead of passing silently; rendering
   continues, as with every ingest issue.
+- Core semantics named in `issues()`: grammar, duplicate,
+  dangling, qty and cycle problems are reported by name, with a
+  conformance test shared across the family.
+- `keifu-diff.js`: the Diff view as an optional add-on file.
+- Toolbar buttons unified to the family rounded shape.
+- Agent skill bundled at `skills/keifu/SKILL.md`.
 
 ## 0.20.0 — 2026-12-09
 

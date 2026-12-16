@@ -2122,4 +2122,4 @@
   }
 
   export { mount, registerView, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.20.0";
+export const version = "0.21.0";
