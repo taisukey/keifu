@@ -13,6 +13,31 @@ mode that lights up only what changed between two days.
 
 Current version: 0.20.0. MIT licensed.
 
+## When to use / when not to
+
+keifu-family: foundation layer, stable. This is the grammar the
+other tools read.
+
+Use keifu when:
+
+- The data is nodes and edges: parts and revisions, a BOM's
+  where-used, a family or school lineage, a version history.
+- The question is who came from whom, or what changed between two
+  days or revisions (timeline playback, diff mode).
+- One page needs graph, cards, tree, and matrix views of the same
+  data, with no build step.
+
+Do not use keifu when:
+
+- The whole composition of one tree should read in a single static
+  picture — that is ohgi's seat.
+- One part should become the whole and shares be re-measured
+  against it while drilling in — that is holon's seat.
+- The subject is a landscape of conversation threads — that is
+  chatmap's seat.
+- The reader is a terminal or an agent rather than a web page —
+  that is keifu-tui / keifu-mcp.
+
 ## Install
 
 ```sh

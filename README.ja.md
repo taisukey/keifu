@@ -19,6 +19,8 @@
   <a href="README.md">English</a> · <b>日本語</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> keifu-family：基盤層・stable
+
 keifu（系譜）：
 
 **系図の可視化を、依存ゼロ・単一ファイルで**——部品と改訂の系譜（誰から誰が生まれたか）と、2つの日付のあいだの差分を描きます。

@@ -19,6 +19,8 @@
   <b>English</b> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> keifu-family: foundation layer · stable
+
 keifu （系譜, "lineage"):
 
 **Lineage visualization, dependency-free and in a single file** — keifu draws the family tree of parts and revisions: who came from whom, and what changed between two days.
