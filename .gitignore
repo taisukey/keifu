@@ -3,3 +3,7 @@ node_modules/
 .e2e/logs/
 .e2e/report.json
 .e2e/timings.json
+.env
+.env.*
+.claude/
+.cursor/
