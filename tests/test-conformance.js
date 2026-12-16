@@ -17,7 +17,7 @@ function check(name, ok) {
   if (!ok) failed++;
 }
 check("fixture copy matches canonical sha256",
-  hash === "08c1535a278f9713d6b94b6073c09b711e86ddec5643cf818fe458fb01427d44");
+  hash === "57c357eaadb59882c3a63bc3924f5ce1d2896ba6f9e0d37707a07e71df512d89");
 var doc = JSON.parse(raw);
 
 var JSDOM;
@@ -41,6 +41,7 @@ function mount(data) {
   return keifu.mount(el, JSON.parse(JSON.stringify(data)), {});
 }
 doc.cases.forEach(function (c) {
+  if (c.appliesTo && c.appliesTo.indexOf("keifu") < 0) return;
   var h = mount(c.data);
   var iss = h.issues();
   if (c.expect === "accept") check("keifu accepts " + c.name, iss.length === 0);

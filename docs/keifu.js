@@ -337,6 +337,11 @@
              A value that does not coerce is dropped from the edge,
              never silently: it is recorded for the host in issues(). */
           if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; if (c.qty == null) ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); else if (c.qty < 0) ingestIssues.push({ kind: "qty-negative", from: c.from, to: c.to, value: e.qty }); }
+          /* missing-qty (keifu-tui / keifu-mcp grammar): the viewer
+             does not compose quantities, so it names the edge in
+             issues() instead of letting "not known yet" pass as a
+             plain edge. Rendering continues. */
+          if (c.missing != null) ingestIssues.push({ kind: "missing-qty", from: c.from, to: c.to, value: c.missing });
           return c;
         });
       var ds = Object.create(null);

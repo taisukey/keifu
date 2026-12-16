@@ -120,7 +120,7 @@
       ".kf-transport>*{flex:none}",
       ".kf-transport input[type=range]{width:200px}",
       "@media (max-width:560px){.kf-transport input[type=range]{flex:1 1 auto;width:auto;min-width:80px}}",
-      ".kf-bar button{font:inherit;padding:4px 10px;border:1px solid var(--kf-border,#8886);border-radius:999px;background:transparent;color:inherit;cursor:pointer;flex:none}",
+      ".kf-bar button{font:inherit;padding:6px 10px;border:1px solid var(--kf-border,#8886);border-radius:8px;background:transparent;color:inherit;cursor:pointer;flex:none}",
       ".kf-bar select{flex:none}",
       ".kf-bar button[aria-pressed='true']{background:var(--kf-accent,#151516);color:var(--kf-on-accent,#f7f7f8);border-color:transparent}",
       ".kf-bar button:disabled{opacity:.4;cursor:default}",
@@ -338,6 +338,11 @@
              A value that does not coerce is dropped from the edge,
              never silently: it is recorded for the host in issues(). */
           if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; if (c.qty == null) ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); else if (c.qty < 0) ingestIssues.push({ kind: "qty-negative", from: c.from, to: c.to, value: e.qty }); }
+          /* missing-qty (keifu-tui / keifu-mcp grammar): the viewer
+             does not compose quantities, so it names the edge in
+             issues() instead of letting "not known yet" pass as a
+             plain edge. Rendering continues. */
+          if (c.missing != null) ingestIssues.push({ kind: "missing-qty", from: c.from, to: c.to, value: c.missing });
           return c;
         });
       var ds = Object.create(null);

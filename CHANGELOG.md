@@ -4,6 +4,13 @@ Notable changes to keifu, newest first. Version numbers follow the package
 version; the library is a single file, so each entry names what changed in
 `keifu.js` unless noted.
 
+## Unreleased
+
+- Conformance fixture synced with keifu-tui (missing-qty cases).
+  An edge carrying `missing` is now named in `issues()` as
+  `missing-qty` instead of passing silently; rendering
+  continues, as with every ingest issue.
+
 ## 0.20.0 — 2026-12-09
 
 - A fourth built-in view, Matrix: the same data as an adjacency
