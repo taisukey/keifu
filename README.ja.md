@@ -53,7 +53,11 @@ keifu（系譜）：
   ```
 
 - `keifu.js` を自分のプロジェクトへコピーして `<script>` で読み込む。他にインストールするものはない
-- CDN から読み込む（英語版 README に完全なページの例あり）
+- CDN から読み込む（英語版 README に完全なページの例あり）：
+
+  ```html
+  <script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.21/keifu.js"></script>
+  ```
 
 **コーディングエージェント向け:** スキルを同梱しています。`npx skills add taisukey/keifu`
 で、nodes/edges の文法、やらない事、よくある誤用をエージェントへ教えられます。

@@ -51,7 +51,7 @@ keifu（日語「系譜」，意為「譜系」）：
 - 從 CDN 載入：
 
   ```html
-  <script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.20/keifu.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.21/keifu.js"></script>
   <div id="app"></div>
   <script>
     keifu.mount(document.getElementById("app"), {
