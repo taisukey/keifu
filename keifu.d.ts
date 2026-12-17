@@ -124,6 +124,16 @@ export interface KeifuOptions {
   onDayChange?: (day: number) => void;
 }
 
+/** One input problem reported by handle.issues(): input the library
+ *  could not use, named instead of silently dropped. */
+export interface KeifuIssue {
+  kind: string;
+  id?: string;
+  from?: string;
+  to?: string;
+  value?: unknown;
+}
+
 export interface KeifuHandle {
   /** Replace the data; positions of surviving nodes are kept. */
   setData(data: KeifuData): void;
@@ -179,6 +189,8 @@ export interface KeifuHandle {
    *  or null when the dataset cannot be expressed in it (no ISO date
    *  labels, a node without a day, or an inexpressible id). */
   exportTimeline(): string | null;
+  /** Input problems found while ingesting the current data. */
+  issues(): KeifuIssue[];
   destroy(): void;
 }
 

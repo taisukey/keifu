@@ -72,6 +72,7 @@ That is a complete page: one script tag, one mount call.
 **For coding agents:** a skill is included — `npx skills add taisukey/keifu`
 teaches your agent the nodes/edges grammar, the non-features, and the common
 mistakes, so it writes keifu data without guessing.
+Agent-readable summary: [llms.txt](https://taisukey.github.io/keifu/llms.txt) · [llms-full.txt](https://taisukey.github.io/keifu/llms-full.txt)
 
 ## Use
 

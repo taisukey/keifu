@@ -1,0 +1,68 @@
+# keifu
+
+> Lineage visualization, dependency-free and in a single file. keifu draws the family tree of parts and revisions: pass nodes and edges as JSON, get graph / cards / tree / matrix views, a lineage timeline when the data carries days, and a diff mode that lights up only what changed between two days. One JavaScript file (28.6 KiB gzipped), zero dependencies, no build step, runs in old browsers (verified on iPad 3, iOS 9). MIT licensed.
+
+keifu-family: foundation layer, stable. One grammar, a renderer for each role; the same `{ nodes, edges }` data passes unchanged to ohgi (sunburst/icicle), holon (drill-in tree), keifu-tui (terminal), keifu-3d, and keifu-mcp (MCP server for agents).
+
+## Install
+
+- npm: `npm install @taisukey/keifu`
+- CDN (complete page, one script tag, one mount call):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.21/keifu.js"></script>
+<div id="app"></div>
+<script>
+  keifu.mount(document.getElementById("app"), {
+    nodes: [{ id: "a", label: "Parent" }, { id: "b", label: "Child" }],
+    edges: [{ from: "a", to: "b", type: "derive" }]
+  });
+</script>
+```
+
+- ESM: `import { mount } from "@taisukey/keifu";` — UMD global is `keifu`.
+- TypeScript definitions ship as `keifu.d.ts`.
+- For coding agents: `npx skills add taisukey/keifu` teaches the nodes/edges grammar and the common mistakes.
+
+## Data format
+
+```js
+{
+  nodes: [{ id: "asm", label: "Assembly", kind: "assembly", day: 0 },
+          { id: "prt", label: "Part", kind: "part", day: 1 }],
+  edges: [{ from: "asm", to: "prt", qty: 2, day: 1 }],
+  dates: ["2026-01-01", "2026-01-02"]   // optional labels for day indices
+}
+```
+
+- Node: `id`, `label`, optional `kind`, `group`, `day`, `meta`, `superseded` (ghost display).
+- Edge: `from`, `to`, optional `qty`, `label`, `type` (`"derive"` renders dashed, lineage derivation), `day`.
+- Optional `events: [{ day, text, node? }]`.
+- Missing values are a grammar, not a blank: blank, 0, and missing-with-reason (`unweighed` / `unpriced` / `unknown`) are distinct. Input the library cannot use is reported via `handle.issues()`, never silently dropped.
+
+## API summary
+
+- `mount(el, data, opts?)` returns a handle: `setData`, `setDay`, `play`/`pause`, `setDiff(from, to)` / `diffSummary()` / `diffDetail()`, `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout` (`"force" | "hierarchy" | "timeline"`), `setTone`, `setTheme`, `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()`, `issues()`, `destroy()`.
+- Text in/out: `keifu.fromMermaid(text)`, `keifu.fromDOT(text)`, `keifu.fromTimeline(text)`, `keifu.toMermaid(nodes, edges)`, `keifu.toTimeline(nodes, dates)`. Unsupported input returns `null`.
+- `keifu.registerView({ id, label, when, render })` adds a view from outside the core.
+- Options include `transport: "below"`, `tools: false`, callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode`, `renderDetail`), `nodeStyle`, `theme`.
+
+## What it does not do
+
+- No finished deliverables (reports/orders), no framework wrappers in the core, no data fetching/server/tracking, no editing in the core, no subject-specific charts, no 3D (that is keifu-3d's seat).
+
+## Links
+
+- [Live demo](https://taisukey.github.io/keifu/): drives the whole API from buttons
+- [Playground](https://taisukey.github.io/keifu/playground.html): shape data, open in CodePen with the CDN build
+- [Guide](https://taisukey.github.io/keifu/guide.html)
+- [README (English)](https://github.com/taisukey/keifu/blob/main/README.md)
+- [README (Japanese)](https://github.com/taisukey/keifu/blob/main/README.ja.md)
+- [README (Simplified Chinese)](https://github.com/taisukey/keifu/blob/main/README.zh-CN.md)
+- [README (Traditional Chinese)](https://github.com/taisukey/keifu/blob/main/README.zh-TW.md)
+- [npm](https://www.npmjs.com/package/@taisukey/keifu)
+- [DeepWiki (AI-generated overview)](https://deepwiki.com/taisukey/keifu)
+
+## Optional
+
+- [llms-full.txt](https://taisukey.github.io/keifu/llms-full.txt): fuller API and data-format reference for agents

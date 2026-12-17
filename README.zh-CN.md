@@ -19,6 +19,10 @@
   <a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md"><b>简体中文</b></a> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+<p align="center">
+  面向智能体的摘要：<a href="https://taisukey.github.io/keifu/llms.txt">llms.txt</a> · <a href="https://taisukey.github.io/keifu/llms-full.txt">llms-full.txt</a>
+</p>
+
 keifu（日语「系譜」，意为“谱系”）:
 
 **谱系可视化，零依赖，单文件** —— keifu 绘制部件和修订版的家族树：谁来自谁，以及两个日期之间发生了什么变化。

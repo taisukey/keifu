@@ -61,6 +61,7 @@ keifu（系譜）：
 
 **コーディングエージェント向け:** スキルを同梱しています。`npx skills add taisukey/keifu`
 で、nodes/edges の文法、やらない事、よくある誤用をエージェントへ教えられます。
+エージェント向けの要約は [llms.txt](https://taisukey.github.io/keifu/llms.txt) と [llms-full.txt](https://taisukey.github.io/keifu/llms-full.txt) にあります。
 
 ## 使い方
 
