@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@taisukey/keifu"><img src="https://img.shields.io/npm/v/@taisukey/keifu" alt="npm version"></a>
-  <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a>
+  <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a> <a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 <p align="center">
   <a href="https://taisukey.github.io/keifu/"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
@@ -18,8 +18,6 @@
 <p align="center">
   <a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md"><b>繁體中文</b></a>
 </p>
-
-<a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 
 <p align="center">
   面向代理的摘要：<a href="https://taisukey.github.io/keifu/llms.txt">llms.txt</a> · <a href="https://taisukey.github.io/keifu/llms-full.txt">llms-full.txt</a>
