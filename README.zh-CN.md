@@ -19,7 +19,7 @@
   <a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md"><b>简体中文</b></a> · <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/taisukey/keifu)
+<a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 
 <p align="center">
   面向智能体的摘要：<a href="https://taisukey.github.io/keifu/llms.txt">llms.txt</a> · <a href="https://taisukey.github.io/keifu/llms-full.txt">llms-full.txt</a>
