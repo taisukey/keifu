@@ -39,6 +39,8 @@ keifu （系譜, "lineage"):
 
 **Live demo: [taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
 
+- **Sample — genryū （源流）: [taisukey.github.io/keifu/sample-genryu.en.html](https://taisukey.github.io/keifu/sample-genryu.en.html)** — a prototype view that traces how far an influence spreads, and where it stops. Fictional data only.
+
 ## Install
 
 Three ways in, no build step in any of them:

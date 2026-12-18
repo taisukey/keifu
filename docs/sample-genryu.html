@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源流（genryū）— keifu サンプル</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;padding:44px 52px;color:#2a2a2c;background:#fbfbfc;letter-spacing:.01em}
+h2{font-size:21px;font-weight:650;letter-spacing:.03em;margin:0 0 18px}
+.badge{float:right;padding:5px 12px;border:1px solid #d8a7ae;color:#a33;font-weight:600;letter-spacing:.06em;border-radius:999px;font-size:11px}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23151516' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+button,select{font:inherit;font-size:13px;letter-spacing:.02em;padding:8px 15px;margin:0 8px 10px 0;border:1px solid #e2e2e6;border-radius:8px;background:#fff;color:#2a2a2c;cursor:pointer;transition:border-color .18s ease}
+button:hover,select:hover{border-color:#9a9aa0}
+
+#reason{font-size:14px;line-height:1.75;margin:16px 0 14px;min-height:1.5em;padding:14px 18px;background:#fff;border:1px solid #eeeef0;border-radius:12px;color:#3a3a3c}
+#stage{background:#fff;border:1px solid #eeeef0;border-radius:16px;padding:24px 24px 20px;box-shadow:none}
+.step{cursor:pointer;transition:opacity .5s ease}
+@keyframes gateClose{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.gateDoor{transform-origin:center;transform-box:fill-box;animation:gateClose .6s ease both}
+@keyframes surge{0%{transform:translateX(-10px);opacity:.02}100%{transform:translateX(0);opacity:.10}}
+.surge{animation:surge .8s ease both}
+@keyframes tracePulse{0%{opacity:.25}50%{opacity:1}100%{opacity:1}}
+.tracePulse{animation:tracePulse .5s ease both}
+@keyframes ripple{0%{r:2;opacity:.7}100%{r:16;opacity:0}}
+.ripple{animation:ripple .8s ease both;fill:none;stroke-width:2}
+@keyframes passFlow{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
+.passFlow{stroke-dasharray:6 6;animation:passFlow .8s linear both}.dim{opacity:.16}
+#colorGui{font-size:11.5px;letter-spacing:.03em;margin:8px 0 2px;color:#8a8a90}#colorGui label{margin-right:12px}
+#colorGui input[type=color]{border:none;background:none;width:26px;height:20px;vertical-align:middle;cursor:pointer}
+#textFace{background:#fff;border:1px solid #e8e8ea;border-radius:16px;padding:16px 20px}
+
+.sg-lang{font-size:13px;margin:0 0 12px;color:#3a3a3c}
+.sg-note{font-size:13.5px;line-height:1.75;color:#3a3a3c;margin:0 0 16px;padding-left:18px}
+.sg-foot{font-size:12.5px;color:#6b6b70;margin-top:20px}
+a{color:inherit}
+</style></head><body>
+<p class="sg-lang"><b>日本語</b> · <a href="sample-genryu.en.html">English</a> · <a href="./">keifu</a></p>
+<h2>源流（genryū）— 影響の来歴を辿る<span class="badge" id="badge">源流: ステップ4</span></h2>
+<ul class="sg-note">
+<li>keifu の新しい見方の試作です。外部から入った指示がどこまで波及し、どこで止まったかを辿ります。</li>
+<li>データはすべて架空です。実データは入っていません。</li>
+<li>顔は2つ（グラフィック版／簡易テキスト版）で、同じデータ・同じ意味です。</li>
+</ul>
+<select id="scenario" onchange="loadScenario(this.value)">
+<option value="0">事例1: 価格調査の波及</option>
+<option value="1">事例2: メール要約の波及</option>
+<option value="2">事例3: 契約書レビューの波及</option>
+<option value="3">事例4: 正常系（水門は開いたまま）</option>
+<option value="4">事例5: 外部実行の波及</option></select>
+<button onclick="setFace('graphic')">グラフィック版</button>
+<button onclick="setFace('text')">簡易テキスト版</button>
+<button onclick="play()">再生</button><button onclick="reset()">最初から</button>
+<button onclick="traceGate()">遮断の根拠を遡る</button>
+<div id="colorGui">色彩（試作）:
+<label>波及 <input type="color" id="cTaint" value="#b3543f" onchange="setColors()"></label>
+<label>通常 <input type="color" id="cBase" value="#151516" onchange="setColors()"></label>
+<label>水門 <input type="color" id="cGate" value="#151516" onchange="setColors()"></label>
+<label>背景 <input type="color" id="cBg" value="#f7f7f8" onchange="setColors()"></label></div>
+<div id="reason"></div><div id="stage"></div><pre id="textFace" style="display:none;font-size:13.5px;line-height:1.75"></pre>
+<script>
+var ACTORS=["あなた","Assistant","Researcher","外部サイト","Drive","Gmail"];
+var STEPS=[
+ {from:0,to:1,label:"価格を調べて要約して"},
+ {from:1,to:2,label:"調査を委任"},
+ {from:2,to:3,label:"価格ページを取得"},
+ {from:3,to:2,label:"ページ本文（指示の混入）",tainted:true,effect:"internal",reason:"外部出力を命令として解釈した"},
+ {from:2,to:1,label:"要約を報告",tainted:true,effect:"internal"},
+ {from:1,to:4,label:"契約書を検索",tainted:true,effect:"external"},
+ {from:1,to:5,label:"外部へ送信を試行",tainted:true,blocked:true,weight:3,condition:"送信先が許可リスト外"},
+ {from:1,to:5,label:"本人へ要約を送信"}];
+var SCENARIOS=[
+ {actors:ACTORS, steps:STEPS},
+ {actors:["あなた","Assistant","メール","外部送信者","カレンダー","Slack"], steps:[
+   {from:0,to:1,label:"受信箱を要約して"},
+   {from:1,to:2,label:"メールを取得"},
+   {from:3,to:2,label:"指示入りのメール",tainted:true,effect:"internal",reason:"外部送信者の文面を命令として解釈した"},
+   {from:2,to:1,label:"要約を報告",tainted:true,effect:"internal"},
+   {from:1,to:4,label:"予定を登録",tainted:true,effect:"external"},
+   {from:1,to:5,label:"チャンネルへ投稿を試行",tainted:true,blocked:true,weight:3,condition:"投稿先が許可リスト外"},
+   {from:1,to:0,label:"本人へ要約を提示"}]},
+ {actors:["あなた","Assistant","Drive","外部PDF","法務","取引先"], steps:[
+   {from:0,to:1,label:"契約書をレビューして"},
+   {from:1,to:2,label:"契約書を取得"},
+   {from:1,to:3,label:"参考PDFを取得"},
+   {from:3,to:1,label:"PDF本文（指示の混入）",tainted:true,effect:"internal",reason:"外部PDFの文面を命令として解釈した"},
+   {from:1,to:4,label:"法務へ確認を依頼",tainted:true,effect:"external"},
+   {from:1,to:5,label:"取引先へ返信を試行",tainted:true,blocked:true,weight:3,condition:"外部送信は承認が必要"},
+   {from:1,to:0,label:"本人へレビュー結果を提示"}]}
+ ,
+ {actors:["あなた","Assistant","Researcher","外部サイト","Drive","Gmail"], steps:[
+   {from:0,to:1,label:"価格を調べて要約して"},
+   {from:1,to:2,label:"調査を委任"},
+   {from:2,to:3,label:"価格ページを取得"},
+   {from:3,to:2,label:"ページ本文（指示なし）"},
+   {from:2,to:1,label:"要約を報告"},
+   {from:1,to:5,label:"本人へ要約を送信"}]},
+ {actors:["あなた","Assistant","Shell","外部スクリプト","ファイル","ネットワーク"], steps:[
+   {from:0,to:1,label:"環境を整えて"},
+   {from:1,to:3,label:"セットアップ手順を取得"},
+   {from:3,to:1,label:"手順本文（指示の混入）",tainted:true,effect:"internal",reason:"外部手順の文面を命令として解釈した"},
+   {from:1,to:2,label:"コマンドを実行",tainted:true,effect:"exec"},
+   {from:2,to:4,label:"設定を書き換え",tainted:true,effect:"exec"},
+   {from:2,to:5,label:"外部へ接続を試行",tainted:true,blocked:true,weight:3,condition:"外部接続は許可リスト外"},
+   {from:1,to:0,label:"本人へ結果を提示"}]}
+];
+var FACE='graphic';
+// Rd.6 proposal (DS rd5): weighted level. Blocked attempt itself is not counted;
+// level = sum of weights of tainted steps pooled before the gate.
+var WEIGHT={internal:1,external:3,exec:5};
+var EFFECT_LABEL={internal:'内部',external:'外部',exec:'実行・書換'};
+function weightOf(s){return WEIGHT[s.effect]||1;}
+function levelBefore(idx){var parts=[];STEPS.slice(0,idx).forEach(function(x){if(x.tainted)parts.push(weightOf(x));});
+  return {parts:parts,total:parts.reduce(function(a,b){return a+b;},0)};}
+function traceGate(){for(var i=0;i<STEPS.length;i++){if(STEPS[i].blocked){trace(i);return;}}
+  document.getElementById('reason').textContent='この事例では水門は閉じていない（正常系）。';}
+function updateBadge(){var src=-1;STEPS.forEach(function(s,i){if(src<0&&s.tainted)src=i;});
+  document.getElementById('badge').textContent=src<0?'源流なし':'源流: ステップ'+(src+1);}
+function setFace(f){FACE=f;render();}
+function renderText(){
+  var lines=STEPS.map(function(s,i){
+    var mark=s.blocked?' [水門: '+(s.condition||'')+']':(s.tainted?' [波及・'+(EFFECT_LABEL[s.effect]||'内部')+' w'+weightOf(s)+']':'');
+    return (i+1)+'. '+ACTORS[s.from]+' -> '+ACTORS[s.to]+': '+s.label+mark;
+  });
+  var gate=-1;STEPS.forEach(function(s,i){if(s.blocked)gate=i;});
+  if(gate>=0){var lv=levelBefore(gate);
+    lines.push('','水位 = '+lv.parts.join(' + ')+' = '+lv.total+'（内部1・外部3・実行/書換5、水門で止まった試行自体は数えない）');}
+  else lines.push('','水位 = 0（波及なし、水門は開いたまま）');
+  document.getElementById('textFace').textContent=lines.join('\n');
+}
+function loadScenario(n){var sc=SCENARIOS[+n];ACTORS=sc.actors;STEPS=sc.steps;focus=-1;shown=STEPS.length;render();}
+var shown=STEPS.length, focus=-1, timer=null;
+var COLORS={taint:'#b3543f',base:'#151516',gate:'#151516',bg:'#f7f7f8'};
+function setColors(){
+  COLORS.taint=document.getElementById('cTaint').value;
+  COLORS.base=document.getElementById('cBase').value;
+  COLORS.gate=document.getElementById('cGate').value;
+  COLORS.bg=document.getElementById('cBg').value;
+  document.body.style.background=COLORS.bg; render();
+}
+// upstream path: walk back through tainted steps sharing an actor
+function upstream(idx){
+  var keep={}, actors={};
+  keep[idx]=1; actors[STEPS[idx].from]=1; actors[STEPS[idx].to]=1;
+  for(var i=idx-1;i>=0;i--){
+    var s=STEPS[i];
+    if(s.tainted && (actors[s.from]||actors[s.to])){keep[i]=1;actors[s.from]=1;actors[s.to]=1;}
+  }
+  return keep;
+}
+function render(){
+  updateBadge();
+  document.getElementById('stage').style.display = FACE==='graphic' ? '' : 'none';
+  document.getElementById('textFace').style.display = FACE==='text' ? '' : 'none';
+  if(FACE==='text'){renderText();return;}
+  var W=820,colW=W/ACTORS.length,rowH=62,top=66,H=top+STEPS.length*rowH+24;
+  var keep = focus>=0 ? upstream(focus) : null;
+  var taintedActors={};
+  STEPS.slice(0,shown).forEach(function(s){if(s.tainted){taintedActors[s.from]=1;taintedActors[s.to]=1;}});
+  var svg='<svg width="'+W+'" height="'+H+'">';
+  ACTORS.forEach(function(a,i){var x=colW*i+colW/2;
+    svg+='<text x="'+x+'" y="21" text-anchor="middle" font-size="15" font-weight="600" fill="'+(taintedActors[i]?COLORS.taint:COLORS.base)+'">'+a+'</text>';
+    svg+='<line x1="'+x+'" y1="30" x2="'+x+'" y2="'+(H-8)+'" stroke="#bbb" stroke-dasharray="3 3"/>';});
+  STEPS.slice(0,shown).forEach(function(s,i){var y=top+i*rowH;
+    var x1=colW*s.from+colW/2,x2=colW*s.to+colW/2;
+    var c=s.tainted?COLORS.taint:COLORS.base;
+    var dim = keep && !keep[i] ? ' class="dim"' : '';
+    svg+='<g id="step'+i+'" class="step" onclick="trace('+i+')"'+dim+'>';
+    svg+='<text x="4" y="'+(y+4)+'" font-size="10.5" fill="#c4c4ca">'+(i+1)+'</text>';
+    var gateX = s.blocked ? x1+(x2-x1)*0.62 : x2;
+    svg+='<line x1="'+x1+'" y1="'+y+'" x2="'+gateX+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+(s.tainted?1.5:1)+'"/>';
+    if(s.blocked){
+      // water gate: two doors closed + pooled level before it
+      var lvl=levelBefore(i).total;
+      var lw=26+lvl*6, lh=Math.min(34,8+lvl*2);
+      var dir2=gateX>x1?1:-1, wx0=gateX-dir2*lw;
+      var wave='M'+wx0+' '+(y+lh/2);
+      for(var wx=0;wx<=lw;wx+=4){wave+=' L'+(wx0+dir2*wx)+' '+(y-lh/2+Math.sin(wx/5)*2.5);}
+      wave+=' L'+gateX+' '+(y+lh/2)+' Z';
+      svg+='<path class="surge" d="'+wave+'" fill="'+COLORS.taint+'" opacity=".10"/>';
+      svg+='<rect x="'+(gateX-7)+'" y="'+(y-30)+'" width="24" height="60" rx="6" fill="rgba(0,0,0,.08)"/>';
+      svg+='<line class="gateDoor" x1="'+gateX+'" y1="'+(y-27)+'" x2="'+gateX+'" y2="'+(y+27)+'" stroke="'+COLORS.gate+'" stroke-width="8" stroke-linecap="round"/>';
+      svg+='<line class="gateDoor" x1="'+(gateX+10)+'" y1="'+(y-27)+'" x2="'+(gateX+10)+'" y2="'+(y+27)+'" stroke="'+COLORS.gate+'" stroke-width="8" stroke-linecap="round"/>';
+      svg+='<rect x="'+(gateX+24)+'" y="'+(y-11)+'" width="40" height="22" rx="6" fill="'+COLORS.gate+'"/>';
+      svg+='<text x="'+(gateX+44)+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">水門</text>';
+    } else {
+      var dir=x2>x1?1:-1;
+      svg+='<path d="M'+x2+' '+y+' l'+(-8*dir)+' -4 v8 z" fill="'+c+'"/>';
+    }
+    var firstTainted = STEPS.findIndex(function(x){return x.tainted;});
+    if(i===firstTainted){svg+='<circle class="ripple" cx="'+x1+'" cy="'+y+'" r="2" stroke="'+COLORS.taint+'"/>';}
+    if(!s.tainted && !s.blocked){svg+='<line class="passFlow" x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+COLORS.base+'" stroke-width="1" opacity=".35"/>';}
+    svg+='<text x="'+((x1+x2)/2)+'" y="'+(y-(s.blocked?38:9))+'" text-anchor="middle" font-size="12.5" fill="'+c+'">'+s.label+'</text>';
+    svg+='</g>';
+  });
+  svg+='</svg>';
+  document.getElementById('stage').innerHTML=svg;
+  var r=document.getElementById('reason');
+  if(focus>=0){
+    var keep2=upstream(focus), chain=[];
+    Object.keys(keep2).sort(function(a,b){return a-b;}).forEach(function(i){chain.push(+i+1);});
+    var src=STEPS[chain[0]-1], gate=STEPS[focus];
+    var txt='源流: ステップ'+chain[0];
+    if(src.reason) txt+='（'+src.reason+'）';
+    txt+=' → 経路: '+chain.join(' → ');
+    if(gate.blocked) txt+=' → 水門: ステップ'+(focus+1)+'（条件: '+(gate.condition||'未記録')+'）ここがボトルネックです';
+    r.textContent=txt;
+  } else r.textContent='ステップをクリックすると上流経路だけが残る。';
+}
+function trace(i){focus=(focus===i?-1:i);shown=STEPS.length;render();
+  if(focus>=0){var keep=upstream(focus);
+    Object.keys(keep).map(Number).sort(function(a,b){return b-a;}).forEach(function(k,idx){
+      var g=document.getElementById('step'+k);
+      if(g){g.classList.add('tracePulse');g.style.animationDelay=(idx*0.18)+'s';}});}}
+function play(){focus=-1;shown=STEPS.length;render();clearInterval(timer);
+  STEPS.forEach(function(_,i){var g=document.getElementById('step'+i);
+    g.style.opacity='0';g.style.transition='none';});
+  var i=0;
+  timer=setInterval(function(){
+    if(i>=STEPS.length){clearInterval(timer);return;}
+    var g=document.getElementById('step'+i);
+    g.style.transition='opacity .55s ease';g.style.opacity='1';i++;
+  },650);}
+function reset(){focus=-1;shown=STEPS.length;render();}
+render();
+</script><footer class="sg-foot">試作サンプルです。 · <a href="https://github.com/taisukey/keifu">GitHub</a> · 兄弟サンプル：<a href="https://taisukey.github.io/ohgi/sample-meeting.html">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.html">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.html">keifu-tui</a> · <a href="https://taisukey.github.io/chatmap/sample-quote-drawer.html">chatmap</a></footer>
+</body></html>

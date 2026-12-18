@@ -40,6 +40,8 @@ keifu（系譜）：
 
 **ライブデモ：[taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — デモページでは API の全部をボタンから試せます。コードを書かずに触れます。
 
+- **サンプル — 源流（genryū）：[taisukey.github.io/keifu/sample-genryu.html](https://taisukey.github.io/keifu/sample-genryu.html)** — 影響がどこまで波及し、どこで止まったかを辿る試作の見方。データはすべて架空です。
+
 ## インストール
 
 入口は3つ、どれもビルド不要：
