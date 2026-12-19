@@ -456,7 +456,7 @@ render();
   if (!lock) return;
   var t = lock.querySelector(".typed");
   if (!t) return;
-  var MSG = " makes small things.", timer = null;
+  var MSG = " makes small things better.", timer = null;
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function type() {
     var i = 0; clearInterval(timer);
