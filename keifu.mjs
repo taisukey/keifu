@@ -2,7 +2,7 @@
    keifu （系譜） — nodes/edges JSON in, Graph / Cards / Tree out.
    Zero dependencies, no build step, single file.
    Original implementation, written for this project from its own earlier
-   code (the Studio Tico LP graph and the chat-map templates). No code from
+   code (the Studio Tico LP graph and the chatmap templates). No code from
    any other graph library is used or reproduced; public API names are
    generic functional terms (mount / select / focus / fit).
    Spec: ../COMPONENT-SPEC.md — Roadmap: ../KEIFU-ROADMAP.md
@@ -2122,4 +2122,4 @@
   }
 
   export { mount, registerView, fromMermaid, fromDOT, fromTimeline, buildMermaid as toMermaid, buildTimeline as toTimeline };
-export const version = "0.21.0";
+export const version = "0.21.1";
