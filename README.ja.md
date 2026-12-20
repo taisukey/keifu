@@ -137,8 +137,8 @@ h.focus("prt");
 - [keifu-quicklook](https://github.com/taisukey/keifu-quicklook) — Finder の Quick Look、ひと目で見るため
 - [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／icicle 表示
 - [holon](https://github.com/taisukey/holon) — どの部分も全体になれる木の探索
+- [chatmap](https://github.com/taisukey/chatmap) — チャットのスレッドを地図にするスキル
 
-文法は1つ。道具は小さく、それぞれ1つの仕事。データはそのまま渡ります。
 
 ## 開発
 
