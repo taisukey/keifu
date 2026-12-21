@@ -103,3 +103,4 @@ for case in fixture.cases:
 - [keifu 文法 1](https://taisukey.github.io/keifu/grammar.ja.md) — 言葉での仕様
 - [文法1の JSON Schema](https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json) — 構造。機械が読める形
 - [Conformance guide (English)](https://taisukey.github.io/keifu/conformance.md)
+- [変換器の型](https://taisukey.github.io/keifu/converters.ja.md) — データの出入り口の約束と、変換器を測るペアフィクスチャ

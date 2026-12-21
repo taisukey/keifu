@@ -192,6 +192,7 @@ One grammar, a renderer for each role:
 - [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
 - [chatmap](https://github.com/taisukey/chatmap) — a skill that maps chat threads
 - The grammar itself: [keifu grammar 1](https://taisukey.github.io/keifu/grammar.md) — the spec in words, with the JSON Schema and the conformance guide.
+- Converters: [the converter contract](https://taisukey.github.io/keifu/converters.md) — how data enters and leaves the grammar, and the promises converters keep.
 
 
 ## Development
