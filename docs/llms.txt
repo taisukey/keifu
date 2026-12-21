@@ -40,6 +40,7 @@ keifu-family: foundation layer, stable. One grammar, a renderer for each role; t
 - Optional `events: [{ day, text, node? }]`.
 - Missing values are a grammar, not a blank: blank, 0, and missing-with-reason (`unweighed` / `unpriced` / `unknown`) are distinct. Input the library cannot use is reported via `handle.issues()`, never silently dropped.
 - Machine-readable structure: the [JSON Schema for grammar 1](https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json) states the structural rules (fields, types, the qty/missing vocabulary). Semantic checks — duplicate ids, dangling edges, cycles — stay with each tool's validator.
+- The grammar in words: [keifu grammar 1](https://taisukey.github.io/keifu/grammar.md) (Japanese: [grammar.ja.md](https://taisukey.github.io/keifu/grammar.ja.md)) — what the fields mean, the three quantity statements, and what validation refuses.
 
 ## API summary
 
