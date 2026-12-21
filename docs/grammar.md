@@ -111,6 +111,22 @@ How a problem is reported is each tool's seat:
   missing-quantity edge in `fromKeifu` by name; it is not
   composed there yet.
 
+## Versioning
+
+- The grammar number rises only when existing data would be
+  read differently (a breaking change). An addition that keeps
+  old data reading the same does not raise it.
+- An addition is a new optional field. Readers ignore fields
+  they do not use and keep reading. This is measured across
+  the family: keifu, keifu-tui, ohgi and holon all accept
+  unknown fields at the top level, on nodes, on edges, in
+  `meta` and on events, and the JSON Schema leaves additional
+  properties open.
+- A reader that meets a grammar number it does not know
+  refuses it by name. It never guesses.
+- Grammar 1 data stays readable by later tools. If a
+  grammar 2 ever appears, a converter ships with it.
+
 ## The promise
 
 - The same `{ nodes, edges }` data passes between the family
