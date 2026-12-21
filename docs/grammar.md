@@ -125,6 +125,7 @@ How a problem is reported is each tool's seat:
 
 - [JSON Schema for grammar 1](https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json) — the structure, machine-readable
 - [Conformance fixture](https://github.com/taisukey/keifu-tui/blob/main/examples/conformance.json) — the accept / refuse cases every tool is checked against
+- [Conformance guide](https://taisukey.github.io/keifu/conformance.md) — running the fixture against your own implementation
 - [Missing quantities (keifu-tui)](https://github.com/taisukey/keifu-tui/blob/main/docs/missing.md) — how the terminal answers with missing edges
 - [The missing-value grammar (ohgi)](https://github.com/taisukey/ohgi/blob/main/docs/missing.en.md) — the same words on leaf values
 - [文法1の仕様（日本語）](https://taisukey.github.io/keifu/grammar.ja.md)
