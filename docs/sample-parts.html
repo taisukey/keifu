@@ -60,6 +60,21 @@ footer.st-foot .ckglyph{flex:none;margin-right:12px;display:inline-flex;opacity:
 footer.st-foot .ckglyph svg{width:17px;height:17px;display:block}
 footer.st-foot .muted{opacity:.65}
 @media (max-width:560px){.lockup .word{white-space:normal}.lockup{align-items:flex-start}}
+
+  /* Motion: blocks rise in quietly on load. Screen only;
+     reduced-motion readers get none of it. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .col > *, .sheet > *, .st-foot { animation: kf-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .col > *:nth-child(2), .sheet > *:nth-child(2) { animation-delay: .04s; }
+    .col > *:nth-child(3), .sheet > *:nth-child(3) { animation-delay: .08s; }
+    .col > *:nth-child(4), .sheet > *:nth-child(4) { animation-delay: .12s; }
+    .col > *:nth-child(5), .sheet > *:nth-child(5) { animation-delay: .16s; }
+    .col > *:nth-child(6), .sheet > *:nth-child(6) { animation-delay: .20s; }
+    .col > *:nth-child(7), .sheet > *:nth-child(7) { animation-delay: .24s; }
+    .col > *:nth-child(8), .sheet > *:nth-child(8) { animation-delay: .28s; }
+    .col > *:nth-child(n+9), .sheet > *:nth-child(n+9) { animation-delay: .32s; }
+  }
 </style>
 <script>try{var m=localStorage.getItem("keifu-mode");if(m!=="light"&&m!=="dark")m="system";document.documentElement.setAttribute("data-mode",m);}catch(e){document.documentElement.setAttribute("data-mode","system");}</script>
 <script>try{var m=localStorage.getItem("keifu-mode");if(m!=="light"&&m!=="dark")m="system";document.documentElement.setAttribute("data-mode",m);}catch(e){document.documentElement.setAttribute("data-mode","system");}</script>

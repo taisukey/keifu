@@ -12,6 +12,21 @@
   ul { margin:4px 0 0; padding-left:20px; font-size:13px; line-height:1.9; }
   p.note { font-size:13px; line-height:1.9; margin:6px 0 0; }
   .src { font-size:11px; color:#555; margin-top:14px; text-align:right; }
+
+  /* Motion: blocks rise in quietly on load. Screen only;
+     reduced-motion readers get none of it. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .col > *, .sheet > *, .st-foot { animation: kf-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .col > *:nth-child(2), .sheet > *:nth-child(2) { animation-delay: .04s; }
+    .col > *:nth-child(3), .sheet > *:nth-child(3) { animation-delay: .08s; }
+    .col > *:nth-child(4), .sheet > *:nth-child(4) { animation-delay: .12s; }
+    .col > *:nth-child(5), .sheet > *:nth-child(5) { animation-delay: .16s; }
+    .col > *:nth-child(6), .sheet > *:nth-child(6) { animation-delay: .20s; }
+    .col > *:nth-child(7), .sheet > *:nth-child(7) { animation-delay: .24s; }
+    .col > *:nth-child(8), .sheet > *:nth-child(8) { animation-delay: .28s; }
+    .col > *:nth-child(n+9), .sheet > *:nth-child(n+9) { animation-delay: .32s; }
+  }
 </style>
 <div class="sheet"><figure>
   <div class="fighead"><div class="no">レシピ</div><h1>数量の流れ — Sankey の規則</h1></div>

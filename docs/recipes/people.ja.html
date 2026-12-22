@@ -13,6 +13,21 @@
   .selchip b { color:#ffff00; font-weight:normal; }
   #app { position:relative; width:100vw; height:calc(100vh - 118px); }
   #app svg.dissolve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+
+  /* Motion: blocks rise in quietly on load. Screen only;
+     reduced-motion readers get none of it. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .col > *, .sheet > *, .st-foot { animation: kf-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .col > *:nth-child(2), .sheet > *:nth-child(2) { animation-delay: .04s; }
+    .col > *:nth-child(3), .sheet > *:nth-child(3) { animation-delay: .08s; }
+    .col > *:nth-child(4), .sheet > *:nth-child(4) { animation-delay: .12s; }
+    .col > *:nth-child(5), .sheet > *:nth-child(5) { animation-delay: .16s; }
+    .col > *:nth-child(6), .sheet > *:nth-child(6) { animation-delay: .20s; }
+    .col > *:nth-child(7), .sheet > *:nth-child(7) { animation-delay: .24s; }
+    .col > *:nth-child(8), .sheet > *:nth-child(8) { animation-delay: .28s; }
+    .col > *:nth-child(n+9), .sheet > *:nth-child(n+9) { animation-delay: .32s; }
+  }
 </style>
 <header>
   <div class="row"><h1>人間関係サンプル（架空の星野家）</h1><span class="sign">— <b>11人</b> ・ 関係<b>15本</b> ・ <b>3世代</b>（ビューを替えても中身は同じ）</span></div>
