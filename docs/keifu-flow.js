@@ -22,8 +22,14 @@
    day on the button. The total at the right of the row is the
    known quantity leaving the first column.
    A host may set keifuFlow.unit (e.g. "req/s") before mounting;
-   the string is printed after quantities. layout() is exposed for
-   hosts and tests. ES5, zero dependencies. */
+   the string is printed after quantities. The add-on's own UI
+   strings (the note line, the total label, the band tooltips)
+   follow keifuFlow.lang when set, else the page's lang attribute,
+   defaulting to Japanese; data words (node labels, day labels)
+   are the host's and are never translated. The hover tooltip is
+   clamped inside the stage, flipping to the other side of the
+   cursor near the right and bottom edges. layout() and tipXY()
+   are exposed for hosts and tests. ES5, zero dependencies. */
 (function () {
   if (typeof window === "undefined" || !window.keifu) return;
 
@@ -37,7 +43,12 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  function isMissing(e) { return e.missing != null || e.qty === "missing"; }
+  /* `missing` on a raw edge is a reason word (or absent). Segments
+     carry it as a boolean, where false must NOT read as missing:
+     false != null is true, so test for the boolean explicitly —
+     otherwise every ordinary band looks missing to knownQty and
+     its tooltip quantity collapses to 0. */
+  function isMissing(e) { return (e.missing != null && e.missing !== false) || e.qty === "missing"; }
   function knownQty(e) {
     if (isMissing(e)) return 0;
     var q = Number(e.qty);
@@ -52,6 +63,45 @@
     if (n.meta && n.meta.color) return n.meta.color;
     return PALETTE[idx % PALETTE.length];
   }
+
+  /* The add-on's own strings. Japanese is the default; English is
+     used when the host sets keifuFlow.lang or the page declares
+     lang="en". */
+  var STR = {
+    ja: {
+      tipMissing: "量はまだ分かりません（missing）",
+      cycle: function (names) { return "循環があるので描けません。関係する部品：" + names.join("・"); },
+      missingNote: function (n) { return "量がまだ分からない辺 " + n + " 件は縞の帯で描き、合計には数えていません"; },
+      droppedNote: function (n) { return "相手の無い辺 " + n + " 件は描いていません"; },
+      joiner: "　",
+      total: "合計",
+      needsQty: "量のあるデータで使えます (needs edges with qty)"
+    },
+    en: {
+      tipMissing: "The quantity is not known yet (missing)",
+      cycle: function (names) { return "Cannot be drawn: the data contains a cycle. Parts involved: " + names.join(", "); },
+      missingNote: function (n) {
+        return n === 1
+          ? "1 edge whose quantity is not known yet is drawn as a striped band and is not counted into the total."
+          : n + " edges whose quantity is not known yet are drawn as striped bands and are not counted into the total.";
+      },
+      droppedNote: function (n) {
+        return n === 1
+          ? "1 edge with no matching node is not drawn."
+          : n + " edges with no matching node are not drawn.";
+      },
+      joiner: " ",
+      total: "Total",
+      needsQty: "For data with quantities (needs edges with qty)"
+    }
+  };
+  function flowLang() {
+    var l = (typeof window !== "undefined" && window.keifuFlow && window.keifuFlow.lang) ||
+      (typeof document !== "undefined" && document.documentElement && document.documentElement.lang) || "";
+    l = String(l).toLowerCase().slice(0, 2);
+    return STR[l] ? l : "ja";
+  }
+  function flowStrings() { return STR[flowLang()]; }
 
   /* Columns: kind (source/split/sink) when every node carries one,
      else longest-path depth. Returns {cols:{id:col}, ncols} or
@@ -159,43 +209,48 @@
 
     var outCur = {}, inCur = {};
     for (i = 0; i < nodes.length; i++) { outCur[nodes[i].id] = pos[nodes[i].id].y; inCur[nodes[i].id] = pos[nodes[i].id].y; }
+    /* Segments are keyed by the edge's own index in `valid`, not by
+       the from/to pair: two edges between the same pair must stack
+       in separate slots, never overwrite each other's. */
     var byFrom = {}, byTo = {};
     for (i = 0; i < valid.length; i++) {
       e = valid[i];
-      (byFrom[e.from] = byFrom[e.from] || []).push(e);
-      (byTo[e.to] = byTo[e.to] || []).push(e);
+      (byFrom[e.from] = byFrom[e.from] || []).push(i);
+      (byTo[e.to] = byTo[e.to] || []).push(i);
     }
-    var outSeg = {}, inSeg = {}, key;
+    var outSeg = {}, inSeg = {};
     for (var f in byFrom) {
       var list = byFrom[f].slice(0);
-      list.sort(function (a, b) {
-        return (cols[a.to] - cols[b.to]) || (colRank[a.to] - colRank[b.to]);
+      list.sort(function (x, y) {
+        var a = valid[x], b = valid[y];
+        return (cols[a.to] - cols[b.to]) || (colRank[a.to] - colRank[b.to]) || (x - y);
       });
       for (i = 0; i < list.length; i++) {
-        var h = (isMissing(list[i]) ? nominal : knownQty(list[i])) * scale;
-        outSeg[list[i].from + "\n" + list[i].to] = { y0: outCur[f], y1: outCur[f] + h };
+        var h = (isMissing(valid[list[i]]) ? nominal : knownQty(valid[list[i]])) * scale;
+        outSeg[list[i]] = { y0: outCur[f], y1: outCur[f] + h };
         outCur[f] += h;
       }
     }
     for (var t in byTo) {
       var l2 = byTo[t].slice(0);
-      l2.sort(function (a, b) {
-        return (cols[a.from] - cols[b.from]) || (colRank[a.from] - colRank[b.from]);
+      l2.sort(function (x, y) {
+        var a = valid[x], b = valid[y];
+        return (cols[a.from] - cols[b.from]) || (colRank[a.from] - colRank[b.from]) || (x - y);
       });
       for (i = 0; i < l2.length; i++) {
-        var h2 = (isMissing(l2[i]) ? nominal : knownQty(l2[i])) * scale;
-        inSeg[l2[i].from + "\n" + l2[i].to] = { y0: inCur[t], y1: inCur[t] + h2 };
+        var h2 = (isMissing(valid[l2[i]]) ? nominal : knownQty(valid[l2[i]])) * scale;
+        inSeg[l2[i]] = { y0: inCur[t], y1: inCur[t] + h2 };
         inCur[t] += h2;
       }
     }
     var segs = [], nMiss = 0;
     for (i = 0; i < valid.length; i++) {
-      e = valid[i]; key = e.from + "\n" + e.to;
+      e = valid[i];
       if (isMissing(e)) nMiss++;
       segs.push({
         from: e.from, to: e.to, qty: e.qty, missing: isMissing(e),
         x0: pos[e.from].x + NW, x1: pos[e.to].x,
-        a: outSeg[key], b: inSeg[key], color: pos[e.to].color
+        a: outSeg[i], b: inSeg[i], color: pos[e.to].color
       });
     }
     var total = 0;
@@ -225,9 +280,20 @@
       out.pos[id] = { x: lp.x, y: lp.y + lp.h / 2, h: lp.h * (1 - t), col: lp.col,
                       label: lp.label, color: lp.color, total: lp.total * (1 - t), miss: lp.miss };
     }
+    /* Match segments across the two layouts by pair + occurrence,
+       so duplicate edges between the same pair pair up in order
+       instead of collapsing onto one key. */
     var aS = {}, bS = {}, i, s;
-    for (i = 0; i < A.segs.length; i++) aS[A.segs[i].from + "\n" + A.segs[i].to] = A.segs[i];
-    for (i = 0; i < B.segs.length; i++) bS[B.segs[i].from + "\n" + B.segs[i].to] = B.segs[i];
+    var keyed = function (segs) {
+      var m = {}, cnt = {}, j, k;
+      for (j = 0; j < segs.length; j++) {
+        k = segs[j].from + "\n" + segs[j].to;
+        var n = cnt[k] || 0; cnt[k] = n + 1;
+        m[k + "\n" + n] = segs[j];
+      }
+      return m;
+    };
+    aS = keyed(A.segs); bS = keyed(B.segs);
     for (var k in bS) {
       s = bS[k]; var sa = aS[k];
       if (sa) out.segs.push({ from: s.from, to: s.to, qty: s.qty, missing: s.missing, x0: s.x0, x1: s.x1,
@@ -247,6 +313,20 @@
     return out;
   }
 
+  /* Where the hover tooltip goes: beside the cursor, flipped to
+     the other side near the stage's right/bottom edges and then
+     clamped inside the stage rectangle, so it never floats
+     outside the figure. Pure; exposed for tests. */
+  function tipXY(cx, cy, tw, th, r) {
+    var x = cx + 14, y = cy + 12;
+    if (x + tw > r.right - 4) x = cx - tw - 10;
+    if (y + th > r.bottom - 4) y = cy - th - 10;
+    if (x < r.left + 4) x = r.left + 4;
+    if (y < r.top + 4) y = r.top + 4;
+    if (x + tw > r.right - 4) x = Math.max(r.left + 4, r.right - tw - 4);
+    if (y + th > r.bottom - 4) y = Math.max(r.top + 4, r.bottom - th - 4);
+    return { x: x, y: y };
+  }
   function ribbonPath(x0, a, x1, b) {
     var mx = (x0 + x1) / 2;
     return "M" + x0 + "," + a.y0 +
@@ -260,7 +340,10 @@
     return n;
   }
 
-  function draw(stage, LAY, nodes, unit, tip) {
+  function draw(stage, LAY, nodes, unit, tip, str) {
+    /* The paths are rebuilt on every draw; a tooltip raised on a
+       replaced path would otherwise linger with stale content. */
+    tip.style.display = "none";
     while (stage.firstChild) stage.removeChild(stage.firstChild);
     var pid = "kf-flow-stripes-" + (++patternSeq);
     var svg = el2("svg", { viewBox: "0 0 " + LAY.W + " " + LAY.H, xmlns: svgNS, role: "img" });
@@ -287,15 +370,28 @@
         p.setAttribute("stroke", "none");
       }
       var tipHtml = s.missing
-        ? esc(labelOf(nodes, s.from)) + " → " + esc(labelOf(nodes, s.to)) + "<br>量はまだ分かりません（missing）"
+        ? esc(labelOf(nodes, s.from)) + " → " + esc(labelOf(nodes, s.to)) + "<br>" + esc(str.tipMissing)
         : esc(labelOf(nodes, s.from)) + " → " + esc(labelOf(nodes, s.to)) + "<br><b>" + Math.round(knownQty(s)) + esc(unitS) + "</b>";
       p.setAttribute("data-tip", tipHtml);
       (function (path) {
         path.addEventListener("mousemove", function (ev) {
           tip.innerHTML = path.getAttribute("data-tip");
           tip.style.display = "block";
-          tip.style.left = (ev.clientX + 14) + "px";
-          tip.style.top = (ev.clientY + 12) + "px";
+          var xy = tipXY(ev.clientX, ev.clientY, tip.offsetWidth, tip.offsetHeight,
+            stage.getBoundingClientRect());
+          tip.style.left = xy.x + "px";
+          tip.style.top = xy.y + "px";
+          /* A host page may wrap the viewer in a transformed
+             ancestor (an entrance animation, say): that makes the
+             ancestor, not the viewport, the containing block for
+             position:fixed, and the tip lands shifted by the
+             ancestor's offset. Measure where it actually landed
+             and correct by the delta, so the clamp holds anyway. */
+          var tr = tip.getBoundingClientRect();
+          if (tr.left !== xy.x || tr.top !== xy.y) {
+            tip.style.left = (xy.x + (xy.x - tr.left)) + "px";
+            tip.style.top = (xy.y + (xy.y - tr.top)) + "px";
+          }
         });
         path.addEventListener("mouseleave", function () { tip.style.display = "none"; });
       })(p);
@@ -362,6 +458,8 @@
       ';font-size:12px;line-height:1.6;padding:7px 10px;border-radius:6px;pointer-events:none;z-index:9;max-width:260px"></div>';
     var bar = el.querySelector(".kf-flow-bar"), stage = el.querySelector(".kf-addon-stage"),
         note = el.querySelector(".kf-addon-note"), tip = el.querySelector(".kf-flow-tip");
+    var str = flowStrings();
+    stage.addEventListener("mouseleave", function () { tip.style.display = "none"; });
     var st = el._kfFlow || (el._kfFlow = { id: 0, cur: null, set: 0 });
     if (st.set >= (sets ? sets.length : 1)) st.set = 0;
 
@@ -382,30 +480,29 @@
       }
       var LAY = layout(nodes, sets ? sets[idx].edges : all);
       if (!LAY.ok) {
-        note.textContent = "循環があるので描けません。関係する部品：" +
-          LAY.cycle.map(function (cid) { return labelOf(nodes, cid); }).join("・");
+        note.textContent = str.cycle(LAY.cycle.map(function (cid) { return labelOf(nodes, cid); }));
         while (stage.firstChild) stage.removeChild(stage.firstChild);
         totalSpan.textContent = "";
         st.cur = null;
         return;
       }
       var msgs = [];
-      if (LAY.missing) msgs.push("量がまだ分からない辺 " + LAY.missing + " 件は縞の帯で描き、合計には数えていません");
-      if (LAY.dropped) msgs.push("相手の無い辺 " + LAY.dropped + " 件は描いていません");
-      note.textContent = msgs.join("　");
+      if (LAY.missing) msgs.push(str.missingNote(LAY.missing));
+      if (LAY.dropped) msgs.push(str.droppedNote(LAY.dropped));
+      note.textContent = msgs.join(str.joiner);
       var unitS = unit ? " " + esc(unit) : "";
       var setTotal = function (v) {
-        totalSpan.innerHTML = "合計 <b style=\"font-size:20px\">" + Math.round(v) + "</b>" + unitS;
+        totalSpan.innerHTML = esc(str.total) + " <b style=\"font-size:20px\">" + Math.round(v) + "</b>" + unitS;
       };
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!animate || reduced || !st.cur) { draw(stage, LAY, nodes, unit, tip); setTotal(LAY.total); st.cur = LAY; return; }
+      if (!animate || reduced || !st.cur) { draw(stage, LAY, nodes, unit, tip, str); setTotal(LAY.total); st.cur = LAY; return; }
       var from = st.cur, my = ++st.id, t0 = null;
       var frame = function (ts) {
         if (my !== st.id || !document.body.contains(el)) return;
         if (t0 === null) t0 = ts;
         var k = Math.min((ts - t0) / 600, 1), ez = 1 - Math.pow(1 - k, 3);
         var mid = lerpLayout(from, LAY, ez);
-        draw(stage, mid, nodes, unit, tip);
+        draw(stage, mid, nodes, unit, tip, str);
         setTotal(mid.total);
         if (k < 1) requestAnimationFrame(frame); else st.cur = LAY;
       };
@@ -430,7 +527,8 @@
     show(st.set, false);
   }
 
-  window.keifuFlow = { unit: "", layout: layout };
+  var hostSet = window.keifuFlow || {};
+  window.keifuFlow = { unit: hostSet.unit || "", lang: hostSet.lang || "", layout: layout, tipXY: tipXY };
   window.keifu.registerView({
     id: "flow",
     label: "Flow",
@@ -440,7 +538,7 @@
         var q = edges[i].qty;
         if ((q != null && q !== "") || edges[i].missing != null) return true;
       }
-      return "量のあるデータで使えます (needs edges with qty)";
+      return flowStrings().needsQty;
     },
     render: render
   });
