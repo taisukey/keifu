@@ -1,0 +1,66 @@
+name: Tried it / 試しました
+description: Tell us what you tried. We read these in batches; a reply is not promised. / 試した事を教えてください。まとめて読みます。返信は約束しません。
+title: "[tried] "
+labels: ["voice"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying it. We read these in batches and let them shape the design.
+        A reply is not promised. Please do not paste real data, secrets, or customer names —
+        the shape and the numbers are enough.
+
+        試してくださってありがとうございます。声はまとめて読み、設計に反映します。
+        返信は約束しません。実データ・秘密・顧客名は貼らないでください。形と数だけで十分です。
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool? / どの道具ですか
+      options:
+        - keifu
+        - keifu-tui
+        - keifu-mcp
+        - ohgi
+        - holon
+        - keifu-3d
+        - keifu-quicklook
+        - chatmap
+        - other / その他
+    validations:
+      required: true
+  - type: input
+    id: seat
+    attributes:
+      label: Your seat (no real names needed) / あなたの席（実名は不要です）
+      description: e.g. "a small factory's parts list", "my own notes", "evaluation at work" / 例「小さな工場の部品表」「自分のノート」「仕事での評価」
+    validations:
+      required: true
+  - type: input
+    id: data-shape
+    attributes:
+      label: Data shape / データの形
+      description: e.g. "CSV parent-child table, about 200 rows" / 例「CSV の親子表、約200行」
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How did it go? / どうでしたか
+      options:
+        - It worked / 動いた
+        - It worked, with a workaround / 回避策で動いた
+        - I got stuck / 詰まった
+        - Just a request / 要望だけ
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What ran, or where you got stuck / 何が回ったか、どこで詰まったか
+      description: Numbers help (nodes, rows, version). / 数字があると助かります（ノード数・行数・版）。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: May we quote this? / 引用してよいですか
+      options:
+        - label: You may quote this report (without my name) as a usage record. / 名前を出さずに利用記録として引用してよい
