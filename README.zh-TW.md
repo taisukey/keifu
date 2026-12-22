@@ -200,8 +200,12 @@ viewer.setTheme({
 - [keifu-tui](https://github.com/taisukey/keifu-tui) — 終端機，用於從 shell 檢查
 - [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP，讓 AI 代理向系譜提問
 - [keifu-balloon](https://github.com/taisukey/keifu-balloon) — 表達層，用於回放
+- [keifu-quicklook](https://github.com/taisukey/keifu-quicklook) — Finder 中的 Quick Look，用於一覽
 - [ohgi](https://github.com/taisukey/ohgi) — 相同樹的旭日圖 / 冰柱圖檢視
 - [holon](https://github.com/taisukey/holon) — 樹探索，其中每個局部都可以成為整體
+- [chatmap](https://github.com/taisukey/chatmap) — 將聊天討論串繪製成地圖的技能
+- 語法本身：[keifu 語法 1](https://taisukey.github.io/keifu/grammar.md) — 用文字寫成的規範。JSON Schema 與符合性指南也可以從這裡找到
+- 轉換器：[轉換器的約定](https://taisukey.github.io/keifu/converters.md) — 資料進出語法的方式，以及轉換器所遵守的約定
 
 一種語法。許多小工具，各做一件事。資料在它們之間原樣傳遞。
 
