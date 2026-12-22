@@ -97,7 +97,7 @@ h.focus("prt");
 - `keifu.fromDOT(text)` — `exportDOT()` が出す DOT の部分集合を取り込む（往復できる）。対象外の書き方は `null` を返す
 - `keifu.fromTimeline(text)` — 1行に1件の `YYYY-MM-DD ラベル` というプレーンテキストの年表記法を取り込む（`#` 見出しが節＝グループ、節の中の連続した行は派生エッジでつながる）。行末に `@id` と URL を付けられ、URL はノードの `meta.url` になる
 
-- `keifu.registerView({id, label, when, render})` で、外からビューを足せる。同梱の例は別ファイル `keifu-sankey.js`——数量のあるデータ向けの Sankey ビューで、想定した数量や畳んだ旧版は絵の下の注記行に必ず出す。Sankey は意図して正規ビューではなく、任意の追加ファイルです。同じ型の追加ファイルに `keifu-diff.js` があります。`keifu.js` の後に読み込み、`keifuDiff.merge(before, after)` で2つのデータを統合すると Diff ビューが登録され、追加・削除・変更されたノードと辺を1つの木で描きます。色は符号としてだけ使い、件数は注記行に出します。判定規則は keifu-tui の `--diff` と keifu-mcp の `diff` 道具と同じです。答えるのは「どれだけ、どこへ流れるか」だけで、数量の無いデータには要らないため、本体ファイルには入れていません
+- `keifu.registerView({id, label, when, render})` で、外からビューを足せる。同梱の例は別ファイル `keifu-sankey.js`——数量のあるデータ向けの Sankey ビューで、想定した数量や畳んだ旧版は絵の下の注記行に必ず出す。Sankey は意図して正規ビューではなく、任意の追加ファイルです。同じ型の追加ファイルに `keifu-diff.js` があります。`keifu.js` の後に読み込み、`keifuDiff.merge(before, after)` で2つのデータを統合すると Diff ビューが登録され、追加・削除・変更されたノードと辺を1つの木で描きます。色は符号としてだけ使い、件数は注記行に出します。判定規則は keifu-tui の `--diff` と keifu-mcp の `diff` 道具と同じです。答えるのは「どれだけ、どこへ流れるか」だけで、数量の無いデータには要らないため、本体ファイルには入れていません同じ型の追加ファイルに `keifu-flow.js` もあります。`keifu.js` の後に読み込むと Flow ビューが登録され、辺の qty そのものを帯の太さとして列の間に描きます（Sankey の伝播計算が効かない、量がすでに辺に乗っているデータ向け）。`missing` の辺は縞の帯＋「?」で描き、合計には数えません
 
 ## テーマ
 
@@ -134,7 +134,6 @@ h.focus("prt");
 - [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D、眺めるため
 - [keifu-tui](https://github.com/taisukey/keifu-tui) — ターミナル、シェルから確認するため
 - [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP、エージェントが系譜へ質問するため
-- [keifu-balloon](https://github.com/taisukey/keifu-balloon) — 吹き出しの表現層、流すため
 - [keifu-quicklook](https://github.com/taisukey/keifu-quicklook) — Finder の Quick Look、ひと目で見るため
 - [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／icicle 表示
 - [holon](https://github.com/taisukey/holon) — どの部分も全体になれる木の探索
