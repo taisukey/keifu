@@ -70,6 +70,31 @@ check("model box total is its known inflow (40)", L0.pos.model.total === 40);
 check("model carries the missing mark", L0.pos.model.miss === true);
 check("answered total is 92", L0.pos.ok.total === 92);
 
+/* day 1 (week) subtotals, hand-computed from the same sample data */
+var L1x = keifuFlow.layout(NODES, FLOW.edges.filter(function (e) { return e.day === 1; }));
+check("week cache subtotal is 66 (18+33+15)", L1x.pos.cache.total === 66);
+check("week model subtotal is 34 (17+7+10)", L1x.pos.model.total === 34);
+check("week answered is 91 (63+28)", L1x.pos.ok.total === 91);
+check("week errors known inflow is 3", L1x.pos.err.total === 3);
+
+/* duplicate edges between the same pair: separate stacked slots,
+   never one band drawn over the other */
+var DUP = { nodes: NODES, edges: [
+  { from: "support", to: "cache", qty: 3 },
+  { from: "support", to: "cache", qty: 4 },
+  { from: "cache", to: "ok", qty: 7 }
+] };
+var LD = keifuFlow.layout(DUP.nodes, DUP.edges);
+var dseg = LD.segs.filter(function (s) { return s.from === "support" && s.to === "cache"; });
+check("duplicate pair keeps two segments", dseg.length === 2);
+check("duplicate source slots stack (10.8 then 14.4)",
+  dseg.length === 2 && Math.abs(dseg[0].a.y1 - dseg[1].a.y0) < 1e-6 &&
+  Math.abs((dseg[0].a.y1 - dseg[0].a.y0) - 10.8) < 1e-6 &&
+  Math.abs((dseg[1].a.y1 - dseg[1].a.y0) - 14.4) < 1e-6);
+check("duplicate target slots stack too",
+  dseg.length === 2 && Math.abs(dseg[0].b.y1 - dseg[1].b.y0) < 1e-6);
+check("duplicate total is the sum (7)", LD.total === 7);
+
 /* mount: the flow button exists, is enabled, and draws. */
 keifuFlow.unit = "req/s";
 var h1 = keifu.mount(document.getElementById("a"), FLOW, { view: "flow" });
@@ -88,6 +113,36 @@ check("total line shows 100 req/s", rootA.textContent.indexOf("100") >= 0 && roo
 var noteA = rootA.querySelector(".kf-addon-note");
 check("missing reported on the note line",
   !!noteA && noteA.textContent.indexOf("合計には数えていません") >= 0);
+check("total labelled 合計 by default (ja)",
+  rootA.textContent.indexOf("合計") >= 0 && rootA.textContent.indexOf("Total") < 0);
+var jaTip = "";
+stageA.querySelectorAll("path").forEach(function (p) {
+  var t = p.getAttribute("data-tip") || "";
+  if (t.indexOf("量はまだ分かりません") >= 0) jaTip = t;
+});
+check("missing tooltip is Japanese by default", jaTip.length > 0);
+var jaQtyTip = "";
+stageA.querySelectorAll("path").forEach(function (p) {
+  var t = p.getAttribute("data-tip") || "";
+  if (t.indexOf("サポート窓口 → キャッシュ") >= 0) jaQtyTip = t;
+});
+check("band tooltip carries its own qty (30 req/s, not 0)",
+  jaQtyTip.indexOf("30") >= 0 && jaQtyTip.indexOf("<b>0") < 0);
+
+/* tipXY: the tooltip stays inside the stage rectangle. */
+check("keifuFlow.tipXY exposed", typeof keifuFlow.tipXY === "function");
+var RECT = { left: 0, top: 0, right: 800, bottom: 440 };
+var tp1 = keifuFlow.tipXY(100, 100, 200, 50, RECT);
+check("tip sits beside the cursor mid-stage", tp1.x === 114 && tp1.y === 112);
+var tp2 = keifuFlow.tipXY(790, 100, 200, 50, RECT);
+check("tip flips left near the right edge",
+  tp2.x === 790 - 200 - 10 && tp2.x + 200 <= RECT.right);
+var tp3 = keifuFlow.tipXY(100, 430, 200, 50, RECT);
+check("tip flips above near the bottom edge",
+  tp3.y === 430 - 50 - 10 && tp3.y + 50 <= RECT.bottom);
+var tp4 = keifuFlow.tipXY(795, 435, 200, 50, RECT);
+check("tip stays inside at the bottom-right corner",
+  tp4.x >= RECT.left && tp4.x + 200 <= RECT.right && tp4.y >= RECT.top && tp4.y + 50 <= RECT.bottom);
 
 /* day sets: two buttons, named by meta.dayLabel; switching re-draws. */
 var setBtns = rootA.querySelectorAll(".kf-flow-bar button");
@@ -126,6 +181,63 @@ waitFrames(900).then(function () {
   check("cyclic data refused by name",
     !!noteC && noteC.textContent.indexOf("循環があるので描けません") >= 0 && noteC.textContent.indexOf("部品A") >= 0);
   h3.destroy();
+
+  /* English page (lang="en"): the add-on's own strings switch,
+     the data words stay the host's. */
+  var dom2 = new JSDOM("<!DOCTYPE html><html lang=\"en\"><body>" +
+    "<div id=\"e\"></div><div id=\"f\"></div><div id=\"g\"></div><div id=\"h\"></div></body></html>",
+    { pretendToBeVisual: true, url: "https://localhost/" });
+  var w2 = dom2.window, d2 = w2.document;
+  /* window.eval resolves through the Node globals in this setup,
+     so point them at the second dom before loading the scripts. */
+  global.window = w2;
+  global.document = d2;
+  global.requestAnimationFrame = w2.requestAnimationFrame;
+  global.cancelAnimationFrame = w2.cancelAnimationFrame;
+  w2.eval(fs.readFileSync(path.join(__dirname, "..", "keifu.js"), "utf8"));
+  w2.eval(fs.readFileSync(path.join(__dirname, "..", "keifu-flow.js"), "utf8"));
+  var keifu2 = w2.keifu, flow2 = w2.keifuFlow;
+  flow2.unit = "req/s";
+  var he = keifu2.mount(d2.getElementById("e"), FLOW, { view: "flow" });
+  var rootE = d2.querySelector("#e .kf");
+  var noteE = rootE.querySelector(".kf-addon-note");
+  check("en note line is English",
+    !!noteE && noteE.textContent.indexOf("whose quantity is not known yet") >= 0 &&
+    noteE.textContent.indexOf("not counted into the total") >= 0 &&
+    noteE.textContent.indexOf("合計には数えていません") < 0);
+  check("en total labelled Total",
+    rootE.textContent.indexOf("Total") >= 0 && rootE.textContent.indexOf("合計") < 0);
+  check("en total still 100 req/s", rootE.textContent.indexOf("100") >= 0 && rootE.textContent.indexOf("req/s") >= 0);
+  var enTip = "";
+  rootE.querySelectorAll("path").forEach(function (p) {
+    var t = p.getAttribute("data-tip") || "";
+    if (t.indexOf("not known yet (missing)") >= 0) enTip = t;
+  });
+  check("en missing tooltip is English", enTip.length > 0);
+  he.destroy();
+
+  var hf = keifu2.mount(d2.getElementById("f"), CYC, { view: "flow" });
+  var noteF = d2.querySelector("#f .kf .kf-addon-note");
+  check("en cyclic refusal is English",
+    !!noteF && noteF.textContent.indexOf("Cannot be drawn") >= 0 && noteF.textContent.indexOf("部品A") >= 0);
+  hf.destroy();
+
+  var FAMILY2 = { nodes: FAMILY.nodes, edges: FAMILY.edges };
+  var hg = keifu2.mount(d2.getElementById("g"), FAMILY2, {});
+  var flowBtnG = null;
+  d2.querySelectorAll("#g .kf .kf-bar button").forEach(function (b) { if (b.textContent === "Flow") flowBtnG = b; });
+  check("en qty-less reason is English",
+    !!flowBtnG && flowBtnG.disabled && (flowBtnG.title || "").indexOf("needs edges with qty") >= 0 &&
+    (flowBtnG.title || "").indexOf("量のある") < 0);
+  hg.destroy();
+
+  /* host override: keifuFlow.lang wins over the page lang. */
+  flow2.lang = "ja";
+  var hh = keifu2.mount(d2.getElementById("h"), FLOW, { view: "flow" });
+  var noteH = d2.querySelector("#h .kf .kf-addon-note");
+  check("keifuFlow.lang=ja overrides an en page",
+    !!noteH && noteH.textContent.indexOf("合計には数えていません") >= 0);
+  hh.destroy();
 
   console.log(failed ? "test-flow: " + failed + " FAILED" : "test-flow: all passed");
   process.exit(failed ? 1 : 0);
