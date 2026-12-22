@@ -12,10 +12,46 @@
    folded parts are reported too; cyclic data is refused and named.
    The figure animates between days (650 ms, ease-out); under
    prefers-reduced-motion it is drawn in its final state.
+   The add-on's own UI strings (the note line, the shared suffix)
+   follow keifuSankey.lang when set, else the page's lang attribute,
+   defaulting to Japanese; data words are never translated.
    Original implementation for this project; no code from any other
    diagram library is used or reproduced. ES5, zero dependencies. */
 (function () {
   if (typeof window === "undefined" || !window.keifu) return;
+
+  /* The add-on's own strings, as in keifu-flow.js: Japanese is the
+     default; English is used when the host sets keifuSankey.lang or
+     the page declares lang="en". Data words (node labels) are the
+     host's and are never translated. */
+  var STR = {
+    ja: {
+      sharedSuffix: "（共有）",
+      cycle: function (names) { return "循環があるので描けません。関係する部品：" + names.join("・"); },
+      dropped: function (n, names) { return "旧版 " + n + " 件は最新版に畳みました：" + names.join("・"); },
+      assumed: function (n) { return "数量の無い辺 " + n + " 件を 1 として数えました"; },
+      nonpos: function (n) { return "0 以下の数量の辺 " + n + " 件を 0 として描きました"; },
+      joiner: "　",
+      needsQty: "数量のあるデータで使えます (needs edges with qty)"
+    },
+    en: {
+      sharedSuffix: " (shared)",
+      cycle: function (names) { return "Cannot be drawn: the data contains a cycle. Parts involved: " + names.join(", "); },
+      dropped: function (n, names) { return (n === 1 ? "1 older version was" : n + " older versions were") + " folded into the latest: " + names.join(", "); },
+      assumed: function (n) { return (n === 1 ? "1 edge" : n + " edges") + " without a quantity counted as 1."; },
+      nonpos: function (n) { return (n === 1 ? "1 edge" : n + " edges") + " with a quantity of 0 or less drawn as 0."; },
+      joiner: " ",
+      needsQty: "For data with quantities (needs edges with qty)"
+    }
+  };
+  function sankeyLang() {
+    var l = (typeof window !== "undefined" && window.keifuSankey && window.keifuSankey.lang) ||
+      (typeof document !== "undefined" && document.documentElement && document.documentElement.lang) || "";
+    l = String(l).toLowerCase().slice(0, 2);
+    return STR[l] ? l : "ja";
+  }
+  function sankeyStrings() { return STR[sankeyLang()]; }
+
 var KS = (function (global) {
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -194,7 +230,7 @@ var KS = (function (global) {
     });
     ids.forEach(function (x) {
       geom.nodes[x] = { x: X0 + depth[x] * COLW, y: posY[x], h: value[x] * SCALE,
-                        color: colOf(x), label: (kept[x].label || x) + " ×" + flows[x] + (shared[x] ? "（共有）" : "") };
+                        color: colOf(x), label: (kept[x].label || x) + " ×" + flows[x] + (shared[x] ? sankeyStrings().sharedSuffix : "") };
     });
     return { ok: true, cycle: null, issues: issues, dropped: dropped,
              flows: flows, edgeFlows: edgeFlows, shared: shared,
@@ -267,6 +303,8 @@ var KS = (function (global) {
     for (var i = 0; i < nodes.length; i++) if (nodes[i].id === id) return nodes[i].label || id;
     return id;
   }
+  var hostSetS = window.keifuSankey || {};
+  window.keifuSankey = { lang: hostSetS.lang || "" };
   window.keifu.registerView({
     id: "sankey",
     label: "Sankey",
@@ -275,26 +313,26 @@ var KS = (function (global) {
         var e = data.edges[i];
         if (e.type !== "derive" && e.qty != null) return true;
       }
-      return "数量のあるデータで使えます (needs edges with qty)";
+      return sankeyStrings().needsQty;
     },
     render: function (el, data) {
+      var S = sankeyStrings();
       var r = KS({ nodes: data.nodes, edges: data.edges });
       el.innerHTML = '<div class="kf-addon-stage"></div><p class="kf-addon-note" style="margin:6px 2px 0;font-size:12px;opacity:.75"></p>';
       var stage = el.querySelector(".kf-addon-stage"), note = el.querySelector(".kf-addon-note");
       if (!r.ok) {
-        note.textContent = "循環があるので描けません。関係する部品：" +
-          r.cycle.map(function (id) { return labelOf(data.nodes, id); }).join("・");
+        note.textContent = S.cycle(r.cycle.map(function (id) { return labelOf(data.nodes, id); }));
         el._kfSankeyGeom = null;
         return;
       }
       var msgs = [];
-      if (r.dropped.length) msgs.push("旧版 " + r.dropped.length + " 件は最新版に畳みました：" +
-        r.dropped.map(function (id) { return labelOf(data.nodes, id); }).join("・"));
+      if (r.dropped.length) msgs.push(S.dropped(r.dropped.length,
+        r.dropped.map(function (id) { return labelOf(data.nodes, id); })));
       var nAssume = 0, nNonpos = 0;
       r.issues.forEach(function (x) { if (x.kind === "qty-nonpositive") nNonpos++; else nAssume++; });
-      if (nAssume) msgs.push("数量の無い辺 " + nAssume + " 件を 1 として数えました");
-      if (nNonpos) msgs.push("0 以下の数量の辺 " + nNonpos + " 件を 0 として描きました");
-      note.textContent = msgs.join("　");
+      if (nAssume) msgs.push(S.assumed(nAssume));
+      if (nNonpos) msgs.push(S.nonpos(nNonpos));
+      note.textContent = msgs.join(S.joiner);
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) { stage.innerHTML = KS.draw(r.geom); el._kfSankeyGeom = r.geom; return; }
       var st = el._kfSankeyAnim || (el._kfSankeyAnim = { id: 0 });

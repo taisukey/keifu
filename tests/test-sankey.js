@@ -153,6 +153,69 @@ waitFrames2(250).then(function () {
     check("__proto__ node is drawn with its flow",
       !!stageF && stageF.textContent.indexOf("原型部品 ×3") >= 0);
     h6.destroy();
+
+    /* English pages: the add-on's own strings follow the page lang —
+       the note line, the shared suffix and the disabled reason used
+       to stay Japanese on English pages (the defect class fixed in
+       keifu-flow on 2026-12-23). Data labels are never translated. */
+    document.documentElement.lang = "en";
+    var h7 = keifu.mount(document.getElementById("c"), CYC, {});
+    var rootG = document.querySelector("#c .kf");
+    var btnG = null;
+    rootG.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Sankey") btnG = b; });
+    btnG.click();
+    var noteG = rootG.querySelector(".kf-addon-note");
+    check("en: cycle refused in English, parts named",
+      !!noteG && noteG.textContent === "Cannot be drawn: the data contains a cycle. Parts involved: 部品A, 部品B");
+    h7.destroy();
+
+    var MIX = { nodes: [ {id:"r", label:"Root"}, {id:"x", label:"Part X"}, {id:"y", label:"Part Y"} ],
+      edges: [ {from:"r", to:"x"}, {from:"r", to:"y", qty:0} ] };
+    var h8 = keifu.mount(document.getElementById("c"), MIX, {});
+    var rootH = document.querySelector("#c .kf");
+    var btnH = null;
+    rootH.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Sankey") btnH = b; });
+    btnH.click();
+    var noteH = rootH.querySelector(".kf-addon-note");
+    check("en: assumed and non-positive notes in English",
+      !!noteH && noteH.textContent === "1 edge without a quantity counted as 1. 1 edge with a quantity of 0 or less drawn as 0.");
+    h8.destroy();
+
+    var h9 = keifu.mount(document.getElementById("c"), FAMILY, {});
+    var rootI = document.querySelector("#c .kf");
+    var btnI = null;
+    rootI.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Sankey") btnI = b; });
+    check("en: disabled reason in English",
+      !!btnI && btnI.disabled && btnI.title === "For data with quantities (needs edges with qty)");
+    h9.destroy();
+
+    /* the host setting wins over the page lang */
+    dom.window.keifuSankey.lang = "ja";
+    var h10 = keifu.mount(document.getElementById("c"), FAMILY, {});
+    var rootJ = document.querySelector("#c .kf");
+    var btnJ = null;
+    rootJ.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Sankey") btnJ = b; });
+    check("host keifuSankey.lang=ja wins on an en page",
+      !!btnJ && (btnJ.title || "").indexOf("数量のあるデータで使えます") >= 0);
+    h10.destroy();
+    dom.window.keifuSankey.lang = "";
+
+    var DIA = { nodes: [ {id:"r", label:"R"}, {id:"x", label:"X"}, {id:"y", label:"Y"}, {id:"s", label:"S"} ],
+      edges: [ {from:"r", to:"x", qty:2}, {from:"r", to:"y", qty:3},
+               {from:"x", to:"s", qty:1}, {from:"y", to:"s", qty:1} ] };
+    var h11 = keifu.mount(document.getElementById("c"), DIA, {});
+    var rootK = document.querySelector("#c .kf");
+    var btnK = null;
+    rootK.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Sankey") btnK = b; });
+    btnK.click();
+    return waitFrames2(250).then(function () {
+      var stageK = rootK.querySelector(".kf-addon-stage");
+      check("en: shared suffix in English, flows still right",
+        !!stageK && stageK.textContent.indexOf("S ×5 (shared)") >= 0 &&
+        stageK.textContent.indexOf("（共有）") < 0);
+      h11.destroy();
+      document.documentElement.lang = "";
+    });
   });
 }).then(function () {
   console.log(failed ? ("test-sankey: " + failed + " FAILURES") : "test-sankey: all ok");
