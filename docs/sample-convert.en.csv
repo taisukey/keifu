@@ -1,0 +1,10 @@
+id,label,kind,group,day,parent,qty,missing,code,note
+pump,Pump unit,root,Body,0,,,,PMP-0,A small fictional pump
+motor,Motor,part,Drive,0,pump,1,,MTR-1,
+case,Pump case,assembly,Body,0,pump,1,,PMP-100,
+imp,Impeller,part,Drive,1,motor,1,,IMP-10,
+shaft,Shaft,part,Drive,1,motor,2,,SHF-20,
+cover,Case cover,part,Body,1,case,1,,CVR-30,
+screw,Set screw,part,Fasteners,2,case,4,,SCR-M4,Shared part
+screw,,,,,cover,2,,
+seal,Sealing material,part,Fasteners,2,case,,unpriced,SEL-40,Price not confirmed
