@@ -79,7 +79,16 @@
     zoomIn: "Zoom in", zoomOut: "Zoom out",
     composition: "Composition", whereUsed: "Where used",
     shared: "shared", superseded: "superseded", play: "▶", pause: "❚❚",
-    search: "Search", counts: "{n} nodes · {e} edges · {d} days",
+    search: "Search",
+    /* counts is a function in the defaults so the English plurals
+       come out right ("1 node · 1 edge · 1 day"); a host may still
+       pass a "{n} nodes · {e} edges · {d} days" template string,
+       which refreshCounts fills in as before. */
+    counts: function (n, e, d) {
+      return n + (n === 1 ? " node" : " nodes") + " · " +
+        e + (e === 1 ? " edge" : " edges") + " · " +
+        d + (d === 1 ? " day" : " days");
+    },
     layoutForce: "Spread", layoutHierarchy: "Hierarchy", layoutTimeline: "Time", layoutLayered: "Layers", layoutPlaced: "Placed",
     depth: "Depth", depthAll: "All"
   };
@@ -447,7 +456,9 @@
     }
     function refreshCounts() {
       if (!countsEl) return;
-      countsEl.textContent = S.counts.replace("{n}", N.length).replace("{e}", E.length).replace("{d}", days.length);
+      countsEl.textContent = typeof S.counts === "function"
+        ? S.counts(N.length, E.length, days.length)
+        : S.counts.replace("{n}", N.length).replace("{e}", E.length).replace("{d}", days.length);
     }
     function hitNode(n, q) {
       return n.label.toLowerCase().indexOf(q) >= 0 ||

@@ -52,6 +52,25 @@ if (handle) {
   check("counts signboard reads 3/2/2",
     !!counts && counts.textContent === "3 nodes · 2 edges · 2 days");
 
+  /* counts plurals: the default is a function so 1 comes out
+     singular; a host template string still fills in as before
+     (2026-12-23 — the line used to read "1 edges · 1 days") */
+  var divC = document.createElement("div");
+  document.body.appendChild(divC);
+  var hC = keifu.mount(divC, { nodes: [{ id: "one", label: "One" }], edges: [] }, {});
+  var countsC = divC.querySelector(".kf-counts");
+  check("counts reads 1 node · 0 edges · 1 day",
+    !!countsC && countsC.textContent === "1 node · 0 edges · 1 day");
+  hC.destroy();
+  var divD = document.createElement("div");
+  document.body.appendChild(divD);
+  var hD = keifu.mount(divD, { nodes: [{ id: "one", label: "One" }], edges: [] },
+    { strings: { counts: "{n}/{e}/{d}" } });
+  var countsD = divD.querySelector(".kf-counts");
+  check("host counts template still fills in",
+    !!countsD && countsD.textContent === "1/0/1");
+  hD.destroy();
+
   handle.select("c");
   var detail = document.querySelector(".kf-detail");
   check("select shows the node in the detail panel",

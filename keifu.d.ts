@@ -109,7 +109,11 @@ export interface KeifuOptions {
     zoomIn: string; zoomOut: string;
     composition: string; whereUsed: string;
     shared: string; superseded: string; play: string; pause: string;
-    search: string; counts: string;
+    search: string;
+    /** A "{n} nodes · {e} edges · {d} days" template, or a function
+        (n, e, d) returning the line (the built-in default is a
+        function so the English plurals come out right). */
+    counts: string | ((n: number, e: number, d: number) => string);
     layoutForce: string; layoutHierarchy: string; layoutTimeline: string; layoutLayered: string; layoutPlaced: string;
     depth: string; depthAll: string;
   }>;
