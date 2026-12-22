@@ -82,7 +82,83 @@ svg.querySelectorAll("circle").forEach(function (c) {
   if (c.getAttribute("fill") === "none" && c.getAttribute("opacity") === "0.15") dimRings++;
 });
 check("both derive rings are dimmed at day 0", dimRings === 2);
+
+/* Fit + header clipping + zoom (the 2026-12-23 report: a small matrix
+   rendered far larger than the other views and the last column header
+   was cut off). jsdom has no layout, so the fit is checked as geometry:
+   the viewBox width must reach the graph baseline (640), and every
+   rotated header's reach — anchor + estimated label width projected at
+   -58 degrees, the same estimate the renderer uses — must land inside
+   the viewBox. Row labels are end-anchored: their left edge must too. */
+function estW(text, font) {
+  var w = 0;
+  for (var i = 0; i < text.length; i++) w += (text.charCodeAt(i) > 0xff ? 1 : 0.62) * font;
+  return w;
+}
+function checkFit(svgEl, name) {
+  var vb = (svgEl.getAttribute("viewBox") || "0 0 0 0").split(/\s+/).map(Number);
+  check(name + ": viewBox width reaches the 640 fit baseline", vb[2] >= 640);
+  var cos = 0.53, sin = 0.848, okR = true, okT = true, okL = true;
+  svgEl.querySelectorAll("g").forEach(function (g) {
+    var t = g.querySelector("text"); if (!t) return;
+    var m = /translate\(([-.\d]+)[ ,]+([-.\d]+)\) rotate\(-58\)/.exec(g.getAttribute("transform") || "");
+    if (!m) return;
+    var L = estW(t.textContent, parseFloat(t.getAttribute("font-size")));
+    if (parseFloat(m[1]) + L * cos > vb[0] + vb[2] + 0.5) okR = false;
+    if (parseFloat(m[2]) - L * sin < vb[1] - 0.5) okT = false;
+  });
+  svgEl.querySelectorAll("text").forEach(function (t) {
+    if (t.getAttribute("text-anchor") !== "end") return;
+    var left = parseFloat(t.getAttribute("x")) - estW(t.textContent, parseFloat(t.getAttribute("font-size")));
+    if (left < vb[0] - 0.5) okL = false;
+  });
+  check(name + ": no column header clipped on the right", okR);
+  check(name + ": no column header clipped at the top", okT);
+  check(name + ": no row label clipped on the left", okL);
+}
+svg = root.querySelectorAll("svg")[0];
+checkFit(svg, "story matrix");
+
+function mxSvg() { return root.querySelector(".kf-mx-scroll svg"); }
+function mxZoomBtn(label) {
+  var found = null;
+  root.querySelectorAll(".kf-zoom button").forEach(function (b) {
+    if (b.getAttribute("aria-label") === label) found = b;
+  });
+  return found;
+}
+check("matrix svg sits in the scroll box", !!mxSvg());
+check("matrix has the shared zoom box", !!mxZoomBtn("Zoom in") && !!mxZoomBtn("Zoom out"));
+check("matrix starts at the fit width", mxSvg().style.width === "100%");
+check("zoom out is disabled at the fit", mxZoomBtn("Zoom out").disabled === true);
+mxZoomBtn("Zoom in").click();
+check("one zoom-in step is 125%", mxSvg().style.width === "125%");
+mxZoomBtn("Zoom in").click();
+check("two zoom-in steps are 156.25%", mxSvg().style.width === "156.25%");
+h.setDay(1);
+check("zoom survives a day change", mxSvg().style.width === "156.25%");
+var fitBtn = null;
+root.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Fit") fitBtn = b; });
+fitBtn.click();
+check("Fit returns the matrix to 100%", mxSvg().style.width === "100%");
+for (var zi = 0; zi < 10; zi++) mxZoomBtn("Zoom in").click();
+check("zoom caps at 400%", mxSvg().style.width === "400%");
+check("zoom in is disabled at the cap", mxZoomBtn("Zoom in").disabled === true);
+for (var zo = 0; zo < 10; zo++) mxZoomBtn("Zoom out").click();
+check("zoom floors at the fit width", mxSvg().style.width === "100%");
 h.destroy();
+
+/* The reported case was a small matrix (7 nodes): even fewer nodes
+   must still fit the baseline and keep every header. */
+var dom2 = document.createElement("div"); dom2.id = "m2"; document.body.appendChild(dom2);
+var h2 = keifu.mount(dom2, { nodes: [
+  { id: "a", label: "Support desk", day: 0 }, { id: "b", label: "Internal portal", day: 0 },
+  { id: "c", label: "Cache", day: 0 }
+], edges: [ { from: "a", to: "c", qty: 2, day: 0 }, { from: "b", to: "c", qty: 1, day: 0 } ] }, {});
+var root2 = dom2.querySelector(".kf");
+root2.querySelectorAll(".kf-bar button").forEach(function (b) { if (b.textContent === "Matrix") b.click(); });
+checkFit(root2.querySelector("svg"), "small matrix");
+h2.destroy();
 
 console.log(failed ? ("test-matrix: " + failed + " FAILURES") : "test-matrix: all ok");
 process.exit(failed ? 1 : 0);

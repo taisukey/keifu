@@ -125,6 +125,7 @@
       ".kf-bar button:disabled{opacity:.4;cursor:default}",
       ".kf svg{display:block;width:100%;height:auto;touch-action:none}",
       ".kf-stage{position:relative}",
+      ".kf-mx-scroll{overflow:auto}",
       ".kf-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:4px}",
       ".kf-zoom button{font:inherit;width:28px;height:28px;line-height:1;padding:0;border:1px solid var(--kf-border,#8886);border-radius:6px;background:var(--kf-bg,#fff);color:inherit;cursor:pointer}",
       ".kf-zoom button:disabled{opacity:.35;cursor:default}",
@@ -202,7 +203,7 @@
       view: opts.view || "graph", day: Infinity, selected: null,
       diff: (opts.diff && typeof opts.diff[0] === "number" && typeof opts.diff[1] === "number" && isFinite(opts.diff[0]) && isFinite(opts.diff[1])) ? { from: opts.diff[0], to: opts.diff[1] } : null,
       timer: null, raf: null,
-      vb: { x: 0, y: 0, w: W },
+      vb: { x: 0, y: 0, w: W }, mxZoom: 1,
       filterFn: null, collapsed: Object.create(null), highlightId: null,
       layout: opts.layout || "force", alpha: 1, tone: opts.tone || "std",
       themeColors: null, searchQ: "", morphLayout: null, morphRaf: null, scrollSel: false, depthMax: 0
@@ -583,6 +584,10 @@
       applyView();
     }
     function fit() {
+      if (state.view === "matrix") {
+        if (state.mxZoom !== 1) { state.mxZoom = 1; renderBody(); }
+        return;
+      }
       state.vb = { x: 0, y: 0, w: W };
       applyView();
     }
@@ -1371,8 +1376,36 @@
       order.forEach(function (n, i) { idx[n.id] = i; });
       var NN = order.length;
       var CELL = NN <= 24 ? 36 : Math.max(16, Math.floor(1000 / NN));
-      var X0 = 132, Y0 = 118, FONT = CELL < 24 ? 10.5 : 12;
-      var Wd = X0 + NN * CELL + 20, Hd = Y0 + NN * CELL + 44;
+      var FONT = CELL < 24 ? 10.5 : 12;
+      /* Margins are sized from the longest label, not fixed: a column
+         header is rotated -58 degrees around its anchor, so it reaches
+         L*cos(58) to the right and L*sin(58) up, where L is the label's
+         width (the viewer font is monospace: ~0.62em per latin char,
+         1em per wide char). With fixed margins the last header of a
+         small matrix ran past the viewBox and was clipped. The row
+         labels are end-anchored, so the left margin must fit them too. */
+      var COS58 = 0.53, SIN58 = 0.848;
+      var labW = order.map(function (n) {
+        var lab = (n.label || n.id) + (n.superseded ? " (" + S.superseded + ")" : "");
+        var wpx = 0;
+        for (var ci = 0; ci < lab.length; ci++) wpx += (lab.charCodeAt(ci) > 0xff ? 1 : 0.62) * FONT;
+        return wpx;
+      });
+      var maxLab = labW.reduce(function (a, b) { return Math.max(a, b); }, 0);
+      var X0 = Math.max(132, Math.ceil(maxLab) + 14);
+      var Y0 = Math.max(118, Math.ceil(maxLab * SIN58) + 16);
+      var Wd = X0 + NN * CELL + 20;
+      for (var hi = 0; hi < NN; hi++) {
+        var reach = X0 + hi * CELL + CELL / 2 + 4 + labW[hi] * COS58;
+        if (reach + 8 > Wd) Wd = Math.ceil(reach) + 8;
+      }
+      /* The stage stretches the svg to the full width of the body (CSS
+         width:100%), so the viewBox width is the scale. The graph's
+         viewBox is W wide; a narrower matrix viewBox would render
+         proportionally larger than every other view. Pad to W and
+         centre the grid, so the default scale matches. */
+      if (Wd < W) { X0 += Math.floor((W - Wd) / 2); Wd = W; }
+      var Hd = Y0 + NN * CELL + 44;
       var s = ['<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" xmlns="http://www.w3.org/2000/svg" role="img">'];
       s.push('<rect class="kf-mx-rowhi" x="' + X0 + '" y="-999" width="' + (NN * CELL) + '" height="' + CELL + '" fill="currentColor" opacity="0.07"/>');
       s.push('<rect class="kf-mx-colhi" x="-999" y="' + Y0 + '" width="' + CELL + '" height="' + (NN * CELL) + '" fill="currentColor" opacity="0.07"/>');
@@ -1403,8 +1436,41 @@
         s.push('<g transform="translate(' + (X0 + i * CELL + CELL / 2 + 4) + ',' + (Y0 - 10) + ') rotate(-58)"><text x="0" y="0" font-size="' + FONT + '" fill="' + fill + '">' + esc(label) + '</text></g>');
       });
       s.push('</svg>');
-      body.innerHTML = s.join("");
-      var svgElM = body.querySelector("svg"), hitM = body.querySelector(".kf-mx-hit");
+      /* Same stage furniture as the graph view: a .kf-stage holding the
+         figure plus the shared .kf-zoom + / - box. The svg sits in a
+         scroll box and its CSS width is the zoom factor (100% = the
+         default fit computed above), so zooming in keeps every cell
+         reachable by scrolling. state.mxZoom survives re-renders, so
+         day changes keep the zoom, as the graph keeps state.vb. */
+      var stageM = document.createElement("div"); stageM.className = "kf-stage";
+      var scrollM = document.createElement("div"); scrollM.className = "kf-mx-scroll";
+      scrollM.innerHTML = s.join("");
+      var svgElM = scrollM.querySelector("svg");
+      svgElM.style.width = (state.mxZoom * 100) + "%";
+      /* Host pages may cap svg at max-width:100% of the stage (the
+         published samples do); the zoom width must override that cap
+         or zooming in would change nothing. */
+      svgElM.style.maxWidth = "none";
+      stageM.appendChild(scrollM);
+      var zoomBoxM = document.createElement("div"); zoomBoxM.className = "kf-zoom";
+      var mxIn = document.createElement("button");
+      mxIn.type = "button"; mxIn.textContent = "+";
+      mxIn.setAttribute("aria-label", S.zoomIn);
+      mxIn.disabled = state.mxZoom >= 4 - 1e-9;
+      mxIn.addEventListener("click", function () {
+        state.mxZoom = Math.min(4, state.mxZoom * 1.25); renderBody();
+      });
+      var mxOut = document.createElement("button");
+      mxOut.type = "button"; mxOut.textContent = "−";
+      mxOut.setAttribute("aria-label", S.zoomOut);
+      mxOut.disabled = state.mxZoom <= 1 + 1e-9;
+      mxOut.addEventListener("click", function () {
+        state.mxZoom = Math.max(1, state.mxZoom / 1.25); renderBody();
+      });
+      zoomBoxM.appendChild(mxIn); zoomBoxM.appendChild(mxOut);
+      stageM.appendChild(zoomBoxM);
+      body.appendChild(stageM);
+      var hitM = body.querySelector(".kf-mx-hit");
       if (svgElM && hitM) {
         var rowhiM = body.querySelector(".kf-mx-rowhi"), colhiM = body.querySelector(".kf-mx-colhi");
         hitM.addEventListener("mousemove", function (ev) {
