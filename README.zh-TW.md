@@ -199,6 +199,7 @@ viewer.setTheme({
 - [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D，用於觀看
 - [keifu-tui](https://github.com/taisukey/keifu-tui) — 終端機，用於從 shell 檢查
 - [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP，讓 AI 代理向系譜提問
+- [keifu-balloon](https://github.com/taisukey/keifu-balloon) — 表達層，用於回放
 - [ohgi](https://github.com/taisukey/ohgi) — 相同樹的旭日圖 / 冰柱圖檢視
 - [holon](https://github.com/taisukey/holon) — 樹探索，其中每個局部都可以成為整體
 
