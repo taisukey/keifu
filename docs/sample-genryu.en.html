@@ -31,7 +31,7 @@ button:hover,select:hover{border-color:#9a9aa0}
 .sg-note{font-size:13.5px;line-height:1.75;color:#3a3a3c;margin:0 0 16px;padding-left:18px}
 .sg-foot{font-size:12.5px;color:#6b6b70;margin-top:20px}
 a{color:inherit}
-:root{--color-fg:#151516;--color-fg3:#8a8a90}
+:root{--color-fg:#151516;--color-fg3:#8a8a90;--hl:#ffff00}
 .lockup{display:flex;align-items:center;gap:16px}
 .lockup .mark{flex:none;color:var(--color-fg)}
 .lockup .mark svg{height:40px;width:auto;display:block}
@@ -68,7 +68,10 @@ html[data-mode="system"] #stage{background:#fbfbfc;color:#2a2a2c;border-radius:1
 html[data-mode="system"] #reason{background:#1d1d1f;border-color:#333336;color:#e8e8ea}
 html[data-mode="system"] select,html[data-mode="system"] button{background:#1d1d1f;color:#e8e8ea;border-color:#333336}}
 html[data-mode="system"]{color-scheme:light dark}
-#modeBtn{font:inherit;font-size:13px;padding:8px 15px;border:1px solid #e2e2e6;border-radius:8px;background:#fff;color:#2a2a2c;cursor:pointer}
+#modeBtn{display:inline-block;font:inherit;font-size:13px;padding:6px 14px;border:1px solid #151516;border-radius:0;background:none;color:inherit;cursor:pointer}
+#modeBtn:hover{background:var(--hl);color:#000;border-color:var(--hl)}
+html[data-mode="dark"] #modeBtn{border-color:#e8e8ea;color:#e8e8ea;background:none}
+@media (prefers-color-scheme:dark){html[data-mode="system"] #modeBtn{border-color:#e8e8ea;color:#e8e8ea;background:none}}
 
 
 html[data-mode="dark"]{--color-fg:#e8e8ea;--color-fg3:#9a9aa0}
