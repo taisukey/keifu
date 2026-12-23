@@ -16,10 +16,6 @@ export default defineConfig({
     // URLs), never a page source.
     'public/**/*.md'
   ],
-  // Staged migration: pages not yet moved (index, demo, samples)
-  // are gated by the URL cross-check, not by the build.
-  // Take this off once the migration is complete.
-  ignoreDeadLinks: true,
   head: [['link', { rel: 'icon', href: '/keifu/favicon.svg' }]],
   themeConfig: {
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg' },
