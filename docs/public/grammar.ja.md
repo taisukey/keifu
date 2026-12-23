@@ -136,7 +136,7 @@ JSON Schema は構造の規則を述べます。次の意味の検査は各道�
 
 - [文法1の JSON Schema](https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json) — 構造。機械が読める形
 - [適合フィクスチャ](https://github.com/taisukey/keifu-tui/blob/main/examples/conformance.json) — 受け入れる／断るのケース一式。各道具はこれで確かめられます
-- [適合の案内](https://taisukey.github.io/keifu/conformance.ja.md) — 自分の実装にフィクスチャを当てる手順
+- [適合の案内](https://taisukey.github.io/keifu/conformance.ja.html) — 自分の実装にフィクスチャを当てる手順
 - [Missing quantities（keifu-tui）](https://github.com/taisukey/keifu-tui/blob/main/docs/missing.md) — 欠けた辺がある時、ターミナルがどう答えるか
 - [欠けの文法（ohgi）](https://github.com/taisukey/ohgi/blob/main/docs/missing.md) — 同じ言葉を葉の値で使う手引き
-- [keifu grammar 1 (English)](https://taisukey.github.io/keifu/grammar.md)
+- [keifu grammar 1 (English)](https://taisukey.github.io/keifu/grammar.html)

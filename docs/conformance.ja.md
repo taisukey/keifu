@@ -53,7 +53,7 @@ keifu 一家の外の実装者向けの案内です。フィクスチャは、
 
 数量の答え合わせも実装側の仕事です。上の `unchanged`
 ブロックと、`missing` の辺を1でも0でもなく「まだ
-分からない」として数える扱いは、[文法1の仕様](https://taisukey.github.io/keifu/grammar.ja.md)
+分からない」として数える扱いは、[文法1の仕様](https://taisukey.github.io/keifu/grammar.ja.html)
 にあります。
 
 ## 自分の実装での回し方
@@ -100,7 +100,7 @@ for case in fixture.cases:
 
 ## 関連
 
-- [keifu 文法 1](https://taisukey.github.io/keifu/grammar.ja.md) — 言葉での仕様
+- [keifu 文法 1](https://taisukey.github.io/keifu/grammar.ja.html) — 言葉での仕様
 - [文法1の JSON Schema](https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json) — 構造。機械が読める形
-- [Conformance guide (English)](https://taisukey.github.io/keifu/conformance.md)
-- [変換器の型](https://taisukey.github.io/keifu/converters.ja.md) — データの出入り口の約束と、変換器を測るペアフィクスチャ
+- [Conformance guide (English)](https://taisukey.github.io/keifu/conformance.html)
+- [変換器の型](https://taisukey.github.io/keifu/converters.ja.html) — データの出入り口の約束と、変換器を測るペアフィクスチャ

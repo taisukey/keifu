@@ -11,7 +11,7 @@ Mermaid への書き出し、セッション記録から作る系譜。一家に
 
 ## 物差しは2つ
 
-- [適合の案内](https://taisukey.github.io/keifu/conformance.ja.md)
+- [適合の案内](https://taisukey.github.io/keifu/conformance.ja.html)
   は文法そのものの物差しです。このデータは通る、このデータは
   名前を挙げて断る、を測ります。
 - 変換ペアは変換器の物差しです。この入力からはこの文法が
@@ -46,7 +46,7 @@ keifu-tui のテストの一部として回ります。
    運べない形式では、潰す前に名前を挙げて知らせます。
 8. **文法の版は勝手に上げない**：出力の `grammar` は現行の1
    です。知らない番号の入力は推測で読まず、名前を挙げて
-   断ります（[版の約束](https://taisukey.github.io/keifu/grammar.ja.md)
+   断ります（[版の約束](https://taisukey.github.io/keifu/grammar.ja.html)
    に従います）。
 
 ## CSV：往復が閉じた入口
@@ -88,7 +88,7 @@ keifu-tui の core には両方向があります。
 
 ## 関連
 
-- [keifu 文法 1](https://taisukey.github.io/keifu/grammar.ja.md) — 言葉での仕様
-- [適合の案内](https://taisukey.github.io/keifu/conformance.ja.md) — 文法そのものの物差し
+- [keifu 文法 1](https://taisukey.github.io/keifu/grammar.ja.html) — 言葉での仕様
+- [適合の案内](https://taisukey.github.io/keifu/conformance.ja.html) — 文法そのものの物差し
 - [変換ペアフィクスチャ](https://github.com/taisukey/keifu-tui/blob/main/examples/converter-pairs.json) — keifu-tui にあるペア
-- [Converters (English)](https://taisukey.github.io/keifu/converters.md)
+- [Converters (English)](https://taisukey.github.io/keifu/converters.html)

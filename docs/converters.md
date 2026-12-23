@@ -11,7 +11,7 @@ one is checked the same way: with input / output pairs.
 
 ## The two yardsticks
 
-- [Conformance](https://taisukey.github.io/keifu/conformance.md)
+- [Conformance](https://taisukey.github.io/keifu/conformance.html)
   measures the grammar itself: this data is accepted, that data
   is refused by name.
 - Converter pairs measure a converter: this input produces this
@@ -50,7 +50,7 @@ It runs as part of keifu-tui's test suite.
 8. **The grammar version is not raised in passing.** Output
    carries grammar 1. An unknown version number is refused by
    name, never guessed at. (See
-   [versioning](https://taisukey.github.io/keifu/grammar.md).)
+   [versioning](https://taisukey.github.io/keifu/grammar.html).)
 
 ## CSV: the round trip that is closed
 
@@ -92,7 +92,7 @@ parentless row when no edge carries it.
 
 ## See also
 
-- [keifu grammar 1](https://taisukey.github.io/keifu/grammar.md) — the spec in words
-- [Conformance guide](https://taisukey.github.io/keifu/conformance.md) — the grammar's own yardstick
+- [keifu grammar 1](https://taisukey.github.io/keifu/grammar.html) — the spec in words
+- [Conformance guide](https://taisukey.github.io/keifu/conformance.html) — the grammar's own yardstick
 - [Converter pair fixture](https://github.com/taisukey/keifu-tui/blob/main/examples/converter-pairs.json) — the pairs, in keifu-tui
-- [変換器の型（日本語）](https://taisukey.github.io/keifu/converters.ja.md)
+- [変換器の型（日本語）](https://taisukey.github.io/keifu/converters.ja.html)

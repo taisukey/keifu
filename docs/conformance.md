@@ -53,7 +53,7 @@ checks structure only. Split of the 7 reject cases:
 Quantity answers are also the implementation's side: the
 `unchanged` block above, and `missing` edges counted as
 not-yet-known rather than as 1 or 0, per the
-[grammar spec](https://taisukey.github.io/keifu/grammar.md).
+[grammar spec](https://taisukey.github.io/keifu/grammar.html).
 
 ## Running it against your implementation
 
@@ -99,7 +99,7 @@ them as worked examples:
 
 ## See also
 
-- [keifu grammar 1](https://taisukey.github.io/keifu/grammar.md) — the spec in words
+- [keifu grammar 1](https://taisukey.github.io/keifu/grammar.html) — the spec in words
 - [JSON Schema for grammar 1](https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json) — the structure, machine-readable
-- [適合の案内（日本語）](https://taisukey.github.io/keifu/conformance.ja.md)
-- [Converters](https://taisukey.github.io/keifu/converters.md) — the promises for data in and out, and the pair fixture that checks converters
+- [適合の案内（日本語）](https://taisukey.github.io/keifu/conformance.ja.html)
+- [Converters](https://taisukey.github.io/keifu/converters.html) — the promises for data in and out, and the pair fixture that checks converters
