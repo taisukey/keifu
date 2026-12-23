@@ -1,0 +1,42 @@
+:root{
+  --vp-font-family-base: ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Hiragino Kaku Gothic ProN",monospace;
+  --vp-c-brand-1:#070708; --vp-c-brand-2:#070708; --vp-c-brand-3:#070708;
+  --vp-c-bg:#f7f7f8; --vp-c-text-1:#070708; --vp-c-text-2:#8e8e95;
+}
+.dark{ --vp-c-bg:#151516; --vp-c-text-1:#e8e8ea; --vp-c-brand-1:#e8e8ea; --vp-c-brand-2:#e8e8ea; --vp-c-brand-3:#e8e8ea; }
+.vp-doc{ font-size:14px; line-height:24px; }
+.vp-doc a:hover{ background:#ffff00; color:#000; text-decoration:none; }
+.dark .vp-doc a:hover{ background:#ffff00; color:#000; }
+::selection{ background:#ffff00; color:#000; }
+/* house footer (st-foot), same face as the Pages */
+.st-foot{ max-width:688px; margin:0; padding:0 0 8px; font-size:11.5px; line-height:18px; color:var(--vp-c-text-2); }
+.st-foot .frow{ display:flex; align-items:center; margin-top:7px; }
+.st-foot .frow:first-child{ margin-top:30px; }
+.st-foot .frow .mark{ flex:none; margin-right:12px; color:var(--vp-c-text-1); }
+.st-foot .frow .mark svg{ height:19px; width:auto; display:block; }
+.st-foot .ckglyph{ flex:none; margin-right:12px; display:inline-flex; opacity:.6; }
+.st-foot .ckglyph svg{ width:14px; height:14px; display:block; }
+.st-foot .ficons{ display:inline-flex; align-items:center; }
+.st-foot .ficons a{ color:inherit; opacity:.6; line-height:0; margin-right:15px; }
+.st-foot .ficons a:last-child{ margin-right:0; }
+.st-foot .ficons a:hover{ opacity:1; background:none; }
+.st-foot .ficons svg{ width:14px; height:14px; display:block; }
+.st-foot .muted{ opacity:.65; }
+/* language pair link (successor of the langline on the static pages) */
+.pair-link{ font-size:13px; }
+/* recipes figure sheets: the formal sheets keep their own paper face */
+.vp-doc .sheet{ max-width:1020px; margin:26px auto; background:#fdfcf9; color:#1a1a1a; padding:28px 34px 22px; box-shadow:0 1px 6px rgba(0,0,0,.18); font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif; }
+.vp-doc .sheet.narrow{ max-width:880px; }
+.vp-doc .sheet figure{ margin:0; }
+.vp-doc .sheet .fighead{ border-bottom:2.5px solid #1a1a1a; padding-bottom:8px; margin-bottom:4px; }
+.vp-doc .sheet .fighead .no{ font-size:12px; letter-spacing:.2em; }
+.vp-doc .sheet h1{ font-size:21px; line-height:1.4; margin:2px 0 0; padding:0; font-weight:600; letter-spacing:.06em; border:0; }
+.vp-doc .sheet h2{ font-size:15px; margin:20px 0 4px; padding:0; font-weight:600; letter-spacing:.04em; border:0; }
+.vp-doc .sheet #fig svg{ width:100%; height:auto; display:block; }
+.vp-doc .sheet figcaption{ border-top:1px solid #1a1a1a; margin-top:6px; padding-top:10px; font-size:13px; line-height:1.9; }
+.vp-doc .sheet .legend{ display:flex; flex-wrap:wrap; gap:6px 22px; font-size:12px; margin-top:10px; padding:9px 12px; border:1px solid #999; }
+.vp-doc .sheet .legend b{ font-weight:600; }
+.vp-doc .sheet ul{ margin:4px 0 0; padding-left:20px; font-size:13px; line-height:1.9; }
+.vp-doc .sheet p.note{ font-size:13px; line-height:1.9; margin:6px 0 0; }
+.vp-doc .sheet .src{ font-size:11px; color:#555; margin-top:14px; text-align:right; }
+.vp-doc .sheet a:hover{ background:none; color:inherit; }

@@ -1,0 +1,290 @@
+# keifu
+
+> Lineage visualization, dependency-free and in a single file. keifu draws the family tree of parts and revisions: pass nodes and edges as JSON, get graph / cards / tree / matrix views, a lineage timeline when the data carries days, and a diff mode that lights up only what changed between two days. One JavaScript file (28.6 KiB gzipped), zero dependencies, no build step, runs in old browsers (verified on iPad 3, iOS 9). MIT licensed.
+
+keifu-family: foundation layer, stable. One grammar, a renderer for each role; the same `{ nodes, edges }` data passes unchanged to ohgi (sunburst/icicle), holon (drill-in tree), keifu-tui (terminal), keifu-3d, and keifu-mcp (MCP server for agents).
+
+## Install
+
+- npm: `npm install @taisukey/keifu`
+- CDN (complete page, one script tag, one mount call):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.21/keifu.js"></script>
+<div id="app"></div>
+<script>
+  keifu.mount(document.getElementById("app"), {
+    nodes: [{ id: "a", label: "Parent" }, { id: "b", label: "Child" }],
+    edges: [{ from: "a", to: "b", type: "derive" }]
+  });
+</script>
+```
+
+- ESM: `import { mount } from "@taisukey/keifu";` — UMD global is `keifu`.
+- TypeScript definitions ship as `keifu.d.ts`.
+- For coding agents: `npx skills add taisukey/keifu` teaches the nodes/edges grammar and the common mistakes.
+
+## Data format
+
+```js
+{
+  nodes: [{ id: "asm", label: "Assembly", kind: "assembly", day: 0 },
+          { id: "prt", label: "Part", kind: "part", day: 1 }],
+  edges: [{ from: "asm", to: "prt", qty: 2, day: 1 }],
+  dates: ["2026-01-01", "2026-01-02"]   // optional labels for day indices
+}
+```
+
+- Node: `id`, `label`, optional `kind`, `group`, `day`, `meta`, `superseded` (ghost display).
+- Edge: `from`, `to`, optional `qty`, `label`, `type` (`"derive"` renders dashed, lineage derivation), `day`.
+- Optional `events: [{ day, text, node? }]`.
+- Missing values are a grammar, not a blank: blank, 0, and missing-with-reason (`unweighed` / `unpriced` / `unknown`) are distinct. Input the library cannot use is reported via `handle.issues()`, never silently dropped.
+
+## API summary
+
+- `mount(el, data, opts?)` returns a handle: `setData`, `setDay`, `play`/`pause`, `setDiff(from, to)` / `diffSummary()` / `diffDetail()`, `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`, `setLayout` (`"force" | "hierarchy" | "timeline"`), `setTone`, `setTheme`, `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()`, `issues()`, `destroy()`.
+- Text in/out: `keifu.fromMermaid(text)`, `keifu.fromDOT(text)`, `keifu.fromTimeline(text)`, `keifu.toMermaid(nodes, edges)`, `keifu.toTimeline(nodes, dates)`. Unsupported input returns `null`.
+- `keifu.registerView({ id, label, when, render })` adds a view from outside the core.
+- Options include `transport: "below"`, `tools: false`, callbacks (`onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`), render hooks (`renderNode`, `renderDetail`), `nodeStyle`, `theme`.
+
+## What it does not do
+
+- No finished deliverables (reports/orders), no framework wrappers in the core, no data fetching/server/tracking, no editing in the core, no subject-specific charts, no 3D (that is keifu-3d's seat).
+
+## Links
+
+- [Live demo](https://taisukey.github.io/keifu/): drives the whole API from buttons
+- [Playground](https://taisukey.github.io/keifu/playground.html): shape data, open in CodePen with the CDN build
+- [Guide](https://taisukey.github.io/keifu/guide.html)
+- [README (English)](https://github.com/taisukey/keifu/blob/main/README.md)
+- [README (Japanese)](https://github.com/taisukey/keifu/blob/main/README.ja.md)
+- [README (Simplified Chinese)](https://github.com/taisukey/keifu/blob/main/README.zh-CN.md)
+- [README (Traditional Chinese)](https://github.com/taisukey/keifu/blob/main/README.zh-TW.md)
+- [npm](https://www.npmjs.com/package/@taisukey/keifu)
+- [DeepWiki (AI-generated overview)](https://deepwiki.com/taisukey/keifu)
+
+## Optional
+
+- [llms-full.txt](https://taisukey.github.io/keifu/llms-full.txt): fuller API and data-format reference for agents
+
+---
+
+# Full README (English)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="keifu logo" width="88">
+  </picture>
+</p>
+
+# keifu
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@taisukey/keifu"><img src="https://img.shields.io/npm/v/@taisukey/keifu" alt="npm version"></a>
+  <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a>
+</p>
+<p align="center">
+  <a href="https://taisukey.github.io/keifu/"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
+
+- DeepWiki (AI-generated overview): https://deepwiki.com/taisukey/keifu
+</p>
+
+> keifu-family: foundation layer · stable
+
+keifu （系譜, "lineage"):
+
+**Lineage visualization, dependency-free and in a single file** — keifu draws the family tree of parts and revisions: who came from whom, and what changed between two days.
+
+- A small viewer for network data — pass nodes and edges as JSON, get four views: graph, cards, tree, matrix
+- One JavaScript file, 28.6 KiB gzipped, no build step — runs in old browsers too (verified on an iPad 3, iOS 9)
+- Data with days draws the lineage: timeline playback, derivation edges, ghost display for superseded nodes
+- Diff mode compares two days: only what changed in between lights up — new, replaced, gone, and left-on-an-unknown-day — while the rest sinks back
+- Graph navigation: wheel, pinch or the + / − buttons to zoom; drag the background to pan
+- Toolbar search dims non-matches — substring match on labels, ids and group names, case-insensitive
+- Depth selector caps the generations shown: All, or 1–5 down from the roots
+- Layout switches glide into place instead of jump-cutting; the selection stays marked (and centred, in the graph) across view and layout switches
+- The counts line in the toolbar — nodes · edges · days — stays the same in every view
+- Matrix view prints the same data as an adjacency table — filled dots for composition edges, rings for derivation — for exact reading; superseded nodes stay, marked and dimmed. Matrix is a core view, one of the four: when the picture must be checked cell by cell, this is the seat
+- The toolbar's transport row (fit / play / slider / date) can move under the picture with `transport: "below"`, and its search and counts tools can be hidden with `tools: false` when the host page provides its own
+
+**Live demo: [taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
+
+## Install
+
+Three ways in, no build step in any of them:
+
+- npm:
+
+  ```sh
+  npm install @taisukey/keifu
+  ```
+
+- Copy `keifu.js` into your project and load it with a script tag — there is nothing else to install
+- Load it from a CDN:
+
+  ```html
+  <script src="https://cdn.jsdelivr.net/npm/@taisukey/keifu@0.21/keifu.js"></script>
+  <div id="app"></div>
+  <script>
+    keifu.mount(document.getElementById("app"), {
+      nodes: [{ id: "a", label: "Parent" }, { id: "b", label: "Child" }],
+      edges: [{ from: "a", to: "b", type: "derive" }]
+    });
+  </script>
+  ```
+
+That is a complete page: one script tag, one mount call.
+
+- No download at all: open the [Playground](https://taisukey.github.io/keifu/playground.html), shape your data, and press **open in CodePen** — the pen is created in your own session with the CDN build loaded, no account needed
+
+**For coding agents:** a skill is included — `npx skills add taisukey/keifu`
+teaches your agent the nodes/edges grammar, the non-features, and the common
+mistakes, so it writes keifu data without guessing.
+
+## Use
+
+```js
+import { mount } from "@taisukey/keifu";        // or: const h = keifu.mount(...) with the UMD file
+
+const h = mount(document.getElementById("app"), {
+  nodes: [
+    { id: "asm", label: "Assembly", kind: "assembly", day: 0 },
+    { id: "prt", label: "Part",     kind: "part",     day: 1 }
+  ],
+  edges: [ { from: "asm", to: "prt", qty: 2, day: 1 } ],
+  dates: ["2026-01-01", "2026-01-02"]
+}, {});
+
+h.setLayout("hierarchy");   // "force" | "hierarchy" | "timeline"
+h.focus("prt");
+```
+
+The mount returns a handle:
+
+- `setData` — positions of surviving nodes are kept
+- `setDay(day)` — drive the timeline from the host; the value snaps to the latest day not after it, and `null` means the latest day
+- `play()` / `pause()` — the same playback as the toolbar button, driven from the host
+- `setDiff(from, to)` / `diffSummary()` / `diffDetail()` — highlight what changed in the window (from, to]; a node that left without a successor can carry the day in `meta.out`, and the mount option `diff: [from, to]` applies a diff from the first paint
+- `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`
+- `keifu.registerView({id, label, when, render})` — register an extra view from outside the core; a view whose `when(data)` returns a string instead of `true` keeps its button visible but disabled, with that string as the reason
+- `setLayout`, `setTone` (`std` / `dark` / `mono`), `setTheme`
+- Exports: `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()` — the full dataset as DOT, Mermaid or timeline text; the timeline export returns `null` when the dataset cannot be expressed in the notation
+
+Text comes in as well:
+
+- `keifu.fromMermaid(text)` — the common subset of Mermaid flowchart syntax: shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups, `click` statements as node links in `meta.url`
+- `keifu.fromDOT(text)` — the DOT subset that `exportDOT()` emits, so DOT round-trips: clusters as groups, `×N` labels as quantities, dashed edges as derive edges, bold nodes as roots, `URL` attributes as node links. Undirected graphs, HTML-like labels and port specifications are outside the subset and return `null`
+- `keifu.fromTimeline(text)` — a plain-text timeline notation, one `YYYY-MM-DD label` entry per line: `#` headings as section groups, consecutive entries in a section chained as derive edges. An entry may end with `@id` to fix its node id, and with a URL (after the `@id` when both are present) carried as `meta.url`. Invalid calendar dates, unrecognised lines and duplicate ids return `null`
+- `keifu.toMermaid(nodes, edges)` and `keifu.toTimeline(nodes, dates)` — the pure twins of the handle's `exportMermaid()` / `exportTimeline()`, so text round-trips in all three formats
+- One honest limit: the timeline notation has no place for free-standing event text, so a round-trip through it regenerates events from the node labels — arbitrary edge sets and original event wording are not preserved (Mermaid and DOT keep their shapes exactly)
+
+Options:
+
+- `transport` — `"bar"` (default) keeps every control in the top bar; `"below"` moves the transport controls under the stage and groups the bar into fixed one-line strips whose heights never change
+- `tools` — `false` hides the toolbar's search box, hit count, counts line and depth selector
+- Callbacks: `onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`
+- Render hooks: `renderNode` (used by the graph and, as a thumbnail, by the cards view) and `renderDetail`
+- `renderDetail` may return an Element (recommended) or a string; a string is inserted as HTML, so escape any untrusted values before including them
+- `nodeStyle` — a per-property dictionary; host-supplied strings and colours
+- Layout display names lean to purpose — the `layoutForce` / `layoutHierarchy` / `layoutTimeline` strings, Spread / Hierarchy / Time by default — while the API keeps the names `force` / `hierarchy` / `timeline`
+- TypeScript definitions are included (`keifu.d.ts`)
+
+## Theming
+
+The viewer's colours and font are a small, stable contract:
+
+- A **theme** is an object `{vars, colors}`, passed as `opts.theme` at mount time or applied later with `handle.setTheme(theme)`; `null` clears it
+- `vars` — CSS custom properties from the table below, applied inline on the viewer root, so they outrank the tone presets; keys may be written with or without the leading `--`
+- `colors` — node colours by group/kind key (the same keys as `opts.colors`)
+
+| Variable | Role | Default |
+|---|---|---|
+| `--kf-bg` | viewer background | transparent |
+| `--kf-fg` | text colour | inherited |
+| `--kf-muted` | secondary text | `#777` |
+| `--kf-border` | borders and dividers | `#8886` |
+| `--kf-edge` | edge lines | `#999` |
+| `--kf-accent` | active buttons and highlights | `#151516` |
+| `--kf-on-accent` | text on the accent colour | `#f7f7f8` |
+| `--kf-font` | font family | `ui-monospace, SFMono-Regular, Menlo, monospace` |
+
+- Precedence for vars, strongest first: theme vars → tone preset (`std` / `dark` / `mono`) → CSS variables set by the host page on the mount element or an ancestor → built-in defaults
+- Precedence for node colours: `nodeStyle` → theme `colors` → `opts.colors` → the built-in palette
+
+Two ready-made recipes (Blueprint, Paper) are in [docs/theming-recipes.md](docs/theming-recipes.md), wired to buttons in the [live demo](https://taisukey.github.io/keifu/demo.html).
+
+## Files
+
+- `keifu.js` — the component (UMD, works with a plain script tag; 28.6 KiB gzipped, zero dependencies)
+- `keifu.mjs` — the ES module build (generated by `build-esm.mjs` from `keifu.js`)
+- `keifu-diff.js` — an optional add-on file, deliberately not a core view: load it after `keifu.js`, merge two datasets with `keifuDiff.merge(before, after)`, and it registers a Diff view — added, removed and changed nodes and edges in one tree, colour as sign only, counts on a note line. The same judgement rules as keifu-tui's `--diff` and keifu-mcp's `diff` tool
+- `keifu-sankey.js` — an optional add-on file, deliberately not a core view: load it after `keifu.js` and it registers a Sankey view for quantity-bearing data (flows follow the recipe in `docs/recipes/sankey.html`; what it assumes or folds is reported on a note line under the figure). Sankey answers only "how much flows where" — data without quantities does not need it, so it stays out of the core file
+- `keifu.d.ts` — TypeScript definitions
+- `ACCESSIBILITY.md` — what the component does and does not do about accessibility
+- `CHANGELOG.md` — what changed in each version
+- `RELEASE-CHECKLIST.md` — the release pattern distilled from this project's own first release cycle (in Japanese)
+- `docs/` — the demo site served at taisukey.github.io/keifu
+
+## Non-Features
+
+In order to stay small and focused, the following will not be added:
+
+- **No finished deliverables.** No reports, orders or documents are generated. The library ends at handing over: views, diffs and exports that your own tools continue from.
+- **No framework wrappers in the core.** keifu is one plain JavaScript file. React/Vue/etc. skins, if any, live outside the core.
+- **No data fetching, no server, no tracking.** You pass data in; nothing is sent anywhere.
+- **No silent data loss.** Input the library cannot use is reported via `issues()`, never quietly dropped or rewritten.
+- **No new option without removing an existing one.** The option count is part of the signboard.
+- **No editing in the core.** keifu is for reading and deciding; authoring lives in text (the Playground edits text, not the graph). A separate editor was considered and deliberately shelved.
+- **No subject-specific charts.** Genealogies, school lineages and part revisions are recipes — documents of data, legend and notes — not library features. The core grows only through a gate: useful for every subject, small, zero-dependency.
+- **No new views or layouts beyond the caps** (4 views, 6 layouts) unless one is removed in exchange.
+- **No relation vocabulary in the grammar.** Edge types stay free-form; conventions such as marriage, adoption or teacher–student live in recipes.
+- **No 3D in keifu.js.** Spatial viewing is keifu-3d's role.
+
+## Where it comes from
+
+- Began as the viewer underneath [chatmap](https://github.com/taisukey/chatmap), a Muse skill that maps chat threads
+- Extracted as a standalone component on 2026-11-26, and later moved into this repository of its own
+- Draws anything with nodes and edges — a bill of materials, a site tree, a family tree — and chatmap keeps using it from here
+
+## The family
+
+One grammar, a renderer for each role:
+
+- keifu — 2D in the browser, to read (this repo)
+- [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D, to look at
+- [keifu-tui](https://github.com/taisukey/keifu-tui) — the terminal, to check from a shell
+- [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP, for agents to ask the lineage
+- [ohgi](https://github.com/taisukey/ohgi) — sunburst / icicle views of the same trees
+- [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
+
+One grammar. Many small tools. The data passes between them unchanged.
+
+## Development
+
+The demo page has an end-to-end regression gate built on
+[e2e](https://github.com/e2e-inc/e2e) (dev-only; the library itself stays
+zero-dependency). Deterministic tests live in `tests/e2e/demo.e2e.ts`, and
+one natural-language step in `tests/e2e/agent.e2e.ts` is recorded in
+`.e2e/cache/`, so CI replays it with no model key:
+
+```sh
+npm ci
+npx e2e-web install chromium   # first time only
+npm run test:e2e               # e2e run --strict-cache
+```
+
+To re-record the agent step after the demo page changes, run it once with a
+model key in the environment and commit the updated `.e2e/cache/`:
+
+```sh
+DEEPSEEK_API_KEY=... npx e2e run tests/e2e/agent.e2e.ts
+```
+
+## License
+
+MIT

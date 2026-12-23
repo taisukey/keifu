@@ -7,3 +7,6 @@ node_modules/
 .env.*
 .claude/
 .cursor/
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

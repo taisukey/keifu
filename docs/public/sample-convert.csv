@@ -1,0 +1,10 @@
+id,label,kind,group,day,parent,qty,missing,code,note
+pump,ポンプ本体,root,本体,0,,,,PMP-0,架空の小型ポンプ
+motor,モーター,part,駆動,0,pump,1,,MTR-1,
+case,ポンプケース,assembly,本体,0,pump,1,,PMP-100,
+imp,インペラ,part,駆動,1,motor,1,,IMP-10,
+shaft,シャフト,part,駆動,1,motor,2,,SHF-20,
+cover,ケースカバー,part,本体,1,case,1,,CVR-30,
+screw,止めねじ,part,締結,2,case,4,,SCR-M4,共用部品
+screw,,,,,cover,2,,
+seal,シール材,part,締結,2,case,,unpriced,SEL-40,価格は未確認

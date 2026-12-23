@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "edge": {
+      "additionalProperties": true,
+      "not": {
+        "description": "qty and missing together are refused by name: when the qty becomes known, delete missing; when it becomes unknown, delete the qty.",
+        "required": [
+          "qty",
+          "missing"
+        ]
+      },
+      "properties": {
+        "day": {
+          "type": "number"
+        },
+        "from": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "missing": {
+          "description": "Why the qty is not known yet. Family vocabulary, the same three words in every tool. Never together with qty.",
+          "enum": [
+            "unweighed",
+            "unpriced",
+            "unknown"
+          ]
+        },
+        "qty": {
+          "description": "Finite number, never negative. Absent (with no missing) means 1; 0 means known to be none.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "to": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "event": {
+      "additionalProperties": true,
+      "properties": {
+        "day": {
+          "type": "number"
+        },
+        "node": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "day",
+        "text"
+      ],
+      "type": "object"
+    },
+    "node": {
+      "additionalProperties": true,
+      "not": {
+        "description": "Quantity lives on the edge, never on the node: a node carrying `missing` is refused by name.",
+        "required": [
+          "missing"
+        ]
+      },
+      "properties": {
+        "day": {
+          "type": "number"
+        },
+        "group": {
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "meta": {
+          "additionalProperties": true,
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "superseded": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://taisukey.github.io/keifu/schema/keifu-grammar-1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "Structural schema for keifu grammar version 1 data files: { grammar?: 1, nodes, edges, events?, dates? }. This is the family's canonical spec copy, published from the keifu repository. It mirrors the load-time structural checks in keifu-tui src/keifu-core.ts (loadData). Semantic checks are OUT OF SCOPE for this schema and stay with each implementation's validate(): duplicate node ids, dangling edge endpoints, cycles. Quantity semantics: an edge with no qty and no missing means qty 1; qty 0 means known to be none; missing means not known yet, with a reason from the family vocabulary.",
+  "properties": {
+    "dates": {
+      "description": "Optional day labels; dates[day] names the calendar day for a numeric day.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "type": "array"
+    },
+    "grammar": {
+      "const": 1,
+      "description": "Grammar version. Absent means 1 (every file written before versioning). Any other value is refused."
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "nodes",
+    "edges"
+  ],
+  "title": "keifu grammar 1",
+  "type": "object"
+}

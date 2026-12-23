@@ -1,33 +1,7 @@
-<!doctype html><meta charset="utf-8"><title>数量の流れ — Sankey の規則（レシピ）</title>
-<style>
-  body { margin:0; background:#e8e6e1; color:#1a1a1a; font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif; }
-  .sheet { max-width:1020px; margin:26px auto; background:#fdfcf9; padding:28px 34px 22px; box-shadow:0 1px 6px rgba(0,0,0,.18); }
-  figure { margin:0; }
-  .fighead { border-bottom:2.5px solid #1a1a1a; padding-bottom:8px; margin-bottom:4px; }
-  .fighead .no { font-size:12px; letter-spacing:.2em; }
-  h1 { font-size:21px; margin:2px 0 0; font-weight:600; letter-spacing:.06em; }
-  #fig svg { width:100%; height:auto; display:block; }
-  figcaption { border-top:1px solid #1a1a1a; margin-top:6px; padding-top:10px; font-size:13px; line-height:1.9; }
-  h2 { font-size:15px; margin:20px 0 4px; font-weight:600; letter-spacing:.04em; }
-  ul { margin:4px 0 0; padding-left:20px; font-size:13px; line-height:1.9; }
-  p.note { font-size:13px; line-height:1.9; margin:6px 0 0; }
-  .src { font-size:11px; color:#555; margin-top:14px; text-align:right; }
+---
+title: "数量の流れ — Sankey の規則（レシピ）"
+---
 
-  /* Motion: blocks rise in quietly on load. Screen only;
-     reduced-motion readers get none of it. */
-  @media screen and (prefers-reduced-motion: no-preference) {
-    @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .col > *, .sheet > *, .st-foot { animation: kf-rise .55s cubic-bezier(.2,.7,.2,1) both; }
-    .col > *:nth-child(2), .sheet > *:nth-child(2) { animation-delay: .04s; }
-    .col > *:nth-child(3), .sheet > *:nth-child(3) { animation-delay: .08s; }
-    .col > *:nth-child(4), .sheet > *:nth-child(4) { animation-delay: .12s; }
-    .col > *:nth-child(5), .sheet > *:nth-child(5) { animation-delay: .16s; }
-    .col > *:nth-child(6), .sheet > *:nth-child(6) { animation-delay: .20s; }
-    .col > *:nth-child(7), .sheet > *:nth-child(7) { animation-delay: .24s; }
-    .col > *:nth-child(8), .sheet > *:nth-child(8) { animation-delay: .28s; }
-    .col > *:nth-child(n+9), .sheet > *:nth-child(n+9) { animation-delay: .32s; }
-  }
-</style>
 <div class="sheet"><figure>
   <div class="fighead"><div class="no">レシピ</div><h1>数量の流れ — Sankey の規則</h1></div>
   <div id="fig"><svg width="868" height="508"><path d="M86,50 C157,50 157,26 228,26 L228,228 C157,228 157,252 86,252 Z" fill="#a3762a" opacity="0.32"></path><path d="M86,252 C157,252 157,244 228,244 L228,311.3333333333333 C157,311.3333333333333 157,319.3333333333333 86,319.3333333333333 Z" fill="#5f7d95" opacity="0.32"></path><path d="M86,319.3333333333333 C157,319.3333333333333 157,327.3333333333333 228,327.3333333333333 L228,394.66666666666663 C157,394.66666666666663 157,386.66666666666663 86,386.66666666666663 Z" fill="#6d8155" opacity="0.32"></path><path d="M86,386.66666666666663 C157,386.66666666666663 157,410.66666666666663 228,410.66666666666663 L228,477.99999999999994 C157,477.99999999999994 157,453.99999999999994 86,453.99999999999994 Z" fill="#8a6472" opacity="0.32"></path><path d="M244,26 C315,26 315,109.33333333333334 386,109.33333333333334 L386,311.33333333333337 C315,311.33333333333337 315,228 244,228 Z" fill="#a3762a" opacity="0.32"></path><path d="M402,109.33333333333334 C473,109.33333333333334 473,101.33333333333334 544,101.33333333333334 L544,168.66666666666669 C473,168.66666666666669 473,176.66666666666669 402,176.66666666666669 Z" fill="#a3762a" opacity="0.32"></path><path d="M402,176.66666666666669 C473,176.66666666666669 473,184.66666666666669 544,184.66666666666669 L544,319.33333333333337 C473,319.33333333333337 473,311.33333333333337 402,311.33333333333337 Z" fill="#a3762a" opacity="0.32"></path><path d="M560,184.66666666666669 C631,184.66666666666669 631,184.66666666666669 702,184.66666666666669 L702,319.33333333333337 C631,319.33333333333337 631,319.33333333333337 560,319.33333333333337 Z" fill="#a3762a" opacity="0.32"></path><path d="M244,327.3333333333333 C315,327.3333333333333 315,327.33333333333337 386,327.33333333333337 L386,394.6666666666667 C315,394.6666666666667 315,394.66666666666663 244,394.66666666666663 Z" fill="#6d8155" opacity="0.32"></path><path d="M402,327.33333333333337 C473,327.33333333333337 473,335.33333333333337 544,335.33333333333337 L544,402.6666666666667 C473,402.6666666666667 473,394.6666666666667 402,394.6666666666667 Z" fill="#6d8155" opacity="0.32"></path><rect x="70" y="50" width="16" height="404" fill="#151516" opacity="0.9" rx="2"></rect><text x="94" y="256" font-size="12.5" fill="#151516">エンジンASSY ×6</text><rect x="228" y="26" width="16" height="202" fill="#a3762a" opacity="0.9" rx="2"></rect><text x="252" y="131" font-size="12.5" fill="#151516">シリンダー ×3</text><rect x="228" y="244" width="16" height="67.33333333333333" fill="#5f7d95" opacity="0.9" rx="2"></rect><text x="252" y="281.6666666666667" font-size="12.5" fill="#151516">ヘッド ×1</text><rect x="228" y="327.3333333333333" width="16" height="67.33333333333333" fill="#6d8155" opacity="0.9" rx="2"></rect><text x="252" y="365" font-size="12.5" fill="#151516">クランク ×1</text><rect x="228" y="410.66666666666663" width="16" height="67.33333333333333" fill="#8a6472" opacity="0.9" rx="2"></rect><text x="252" y="448.3333333333333" font-size="12.5" fill="#151516">ガスケット ×1</text><rect x="386" y="109.33333333333334" width="16" height="202" fill="#a3762a" opacity="0.9" rx="2"></rect><text x="410" y="214.33333333333334" font-size="12.5" fill="#151516">ピストン φ52.5 ×3</text><rect x="386" y="327.33333333333337" width="16" height="67.33333333333333" fill="#6d8155" opacity="0.9" rx="2"></rect><text x="410" y="365.00000000000006" font-size="12.5" fill="#151516">コンロッド ×1</text><rect x="544" y="101.33333333333334" width="16" height="67.33333333333333" fill="#a3762a" opacity="0.9" rx="2"></rect><text x="568" y="139" font-size="12.5" fill="#151516">リングセット ×1</text><rect x="544" y="184.66666666666669" width="16" height="134.66666666666666" fill="#a3762a" opacity="0.9" rx="2"></rect><text x="568" y="256" font-size="12.5" fill="#151516">軽量ピン ×2</text><rect x="544" y="335.33333333333337" width="16" height="67.33333333333333" fill="#6d8155" opacity="0.9" rx="2"></rect><text x="568" y="373.00000000000006" font-size="12.5" fill="#151516">ピストンピン ×1</text><rect x="702" y="184.66666666666669" width="16" height="134.66666666666666" fill="#a3762a" opacity="0.9" rx="2"></rect><text x="726" y="256" font-size="12.5" fill="#151516">サークリップ ×2</text></svg></div>
