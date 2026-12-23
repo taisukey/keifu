@@ -204,8 +204,8 @@ viewer.setTheme({
 - [ohgi](https://github.com/taisukey/ohgi) — 相同树的旭日图 / 冰柱图视图
 - [holon](https://github.com/taisukey/holon) — 树探索，其中每个局部都可以成为整体
 - [chatmap](https://github.com/taisukey/chatmap) — 将聊天线程绘制成地图的技能
-- 语法本身：[keifu 语法 1](https://taisukey.github.io/keifu/grammar.md) — 用文字写成的规范。JSON Schema 与符合性指南也可以从这里找到
-- 转换器：[转换器的约定](https://taisukey.github.io/keifu/converters.md) — 数据进出语法的方式，以及转换器所遵守的约定
+- 语法本身：[keifu 语法 1](https://taisukey.github.io/keifu/grammar.html) — 用文字写成的规范。JSON Schema 与符合性指南也可以从这里找到
+- 转换器：[转换器的约定](https://taisukey.github.io/keifu/converters.html) — 数据进出语法的方式，以及转换器所遵守的约定
 
 一种语法。许多小工具，各做一件事。数据在它们之间原样传递。
 
