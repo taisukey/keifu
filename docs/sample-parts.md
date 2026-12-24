@@ -21,13 +21,11 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-sample-parts-ja .card { border:1px solid var(--color-line); border-radius:12px; padding:8px 12px; text-align:left; min-width:128px; }
 .pg-sample-parts-ja .card b { display:block; font-size:13px; }
 .pg-sample-parts-ja .card span { color:var(--color-fg3); font-size:12px; }
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }}
-html[data-mode="dark"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }}
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
+html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
+html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 @keyframes kfblink {50%{opacity:0}}
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -39,21 +37,15 @@ html[data-mode="system"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a
 .pg-sample-parts-ja .col > *:nth-child(7), .pg-sample-parts-ja .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-sample-parts-ja .col > *:nth-child(8), .pg-sample-parts-ja .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-sample-parts-ja .col > *:nth-child(n+9), .pg-sample-parts-ja .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-sample-parts-ja #modeBtn { display:inline-block; font:inherit; font-size:13px; line-height:22px; padding:6px 14px; border:1px solid currentColor; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-sample-parts-ja #modeBtn:hover { background:#ffff00; color:#000; border-color:#ffff00; }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
 .pg-sample-parts-ja .kflogo-l, .pg-sample-parts-ja .kflogo-d { display: block; }
 .pg-sample-parts-ja .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-sample-parts-ja .kflogo-l { display: none; }
-.pg-sample-parts-ja .kflogo-d { display: block; }}
+html.dark .pg-sample-parts-ja .kflogo-l { display: none; }
+html.dark .pg-sample-parts-ja .kflogo-d { display: block; }
 </style>
 
 <div class="pg pg-sample-parts-ja">
 <div class="col">
-<p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — サンプル: データベースから作る部品カタログ</h1>
 <p class="muted">小さな製品ページに keifu を埋め込む実例です。部品カタログや BOM 画面で行うのと同じ形になります。要点はデータの流れにあります。SQLite データベース（<a href="sample-parts.db" target="_blank" rel="noreferrer">sample-parts.db</a>）を短いスクリプト（<a href="sample-parts.py" target="_blank" rel="noreferrer">sample-parts.py</a>）で JSON（<a href="sample-parts.json">sample-parts.json</a>）に書き出し、このページがその JSON を取得して <b>keifu.mount</b> に渡します。グラフの周りにあるもの — フェーズのチップ、カード、詳細リンク — はすべて、ハンドルを操作するだけの素のホスト UI です。</p>

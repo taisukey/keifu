@@ -36,23 +36,20 @@ title: "量の流れ（Flow）— keifu サンプル"
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-flow .sg-head { margin:0 0 26px; }
 .pg-sample-flow #stage svg { max-width:100%; height:auto; }
-html[data-mode="dark"] { color-scheme:dark; }
-html[data-mode="dark"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="dark"] #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html[data-mode="dark"] #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html[data-mode="dark"] select, html[data-mode="dark"] button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="system"] #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html[data-mode="system"] #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html[data-mode="system"] select, html[data-mode="system"] button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }}
-html[data-mode="system"] { color-scheme:light dark; }
-.pg-sample-flow #modeBtn { font:inherit; font-size:13px; padding:8px 15px; border:1px solid #e2e2e6; border-radius:8px; background:#fff; color:#2a2a2c; cursor:pointer; }
-html[data-mode="dark"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="dark"] .sg-note { color:#b9b9be; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="system"] .sg-note { color:#b9b9be; }}
+html.dark { color-scheme:dark; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark { color-scheme:dark; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark .sg-note { color:#b9b9be; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark .sg-note { color:#b9b9be; }
 .pg-sample-flow { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-flow .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-flow h1 { font-size:15px; margin:28px 0 6px; }
@@ -71,15 +68,21 @@ html[data-mode="system"] .sg-note { color:#b9b9be; }}
 .pg-sample-flow .col > *:nth-child(n+9), .pg-sample-flow .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-sample-flow .kflogo-l, .pg-sample-flow .kflogo-d { display: block; }
 .pg-sample-flow .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-sample-flow .kflogo-l { display: none; }
-.pg-sample-flow .kflogo-d { display: block; }}
+html.dark .pg-sample-flow .kflogo-l { display: none; }
+html.dark .pg-sample-flow .kflogo-d { display: block; }
+
+/* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
+html.dark .pg-sample-flow { background:#151516; color:#e8e8ea; }
+html.dark .pg-sample-flow .sg-note { color:#b9b9be; }
+html.dark .pg-sample-flow .sg-lang { color:#b9b9be; }
+html.dark .pg-sample-flow .sg-foot { color:#9a9aa0; }
+html.dark .pg-sample-flow #textFace { color:#2a2a2c; }
 </style>
 
 <div class="pg pg-sample-flow">
 <div class="col">
 <div class="sg-head">
-<p><button type="button" id="modeBtn">mode: system</button></p></div>
+</div>
 <p class="sg-lang"><b>日本語</b> · <a href="sample-flow.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h2>量の流れ（Flow）— 帯の太さが、そのまま量</h2>

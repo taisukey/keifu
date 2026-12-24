@@ -35,27 +35,20 @@ title: "コーヒー1杯の来歴 — keifu 見本"
 :root { --color-fg:#151516; --color-fg3:#8a8a90; --hl:#ffff00; }
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-coffee #stage svg { max-width:100%; height:auto; }
-html[data-mode="dark"] { color-scheme:dark; }
-html[data-mode="dark"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="dark"] #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html[data-mode="dark"] #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html[data-mode="dark"] select, html[data-mode="dark"] button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="system"] #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html[data-mode="system"] #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html[data-mode="system"] select, html[data-mode="system"] button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }}
-html[data-mode="system"] { color-scheme:light dark; }
-.pg-sample-coffee #modeBtn { display:inline-block; font:inherit; font-size:13px; padding:6px 14px; border:1px solid #151516; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-sample-coffee #modeBtn:hover { background:var(--hl); color:#000; border-color:var(--hl); }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
-html[data-mode="dark"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="dark"] .sg-note { color:#b9b9be; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="system"] .sg-note { color:#b9b9be; }}
+html.dark { color-scheme:dark; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark { color-scheme:dark; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark .sg-note { color:#b9b9be; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark .sg-note { color:#b9b9be; }
 .pg-sample-coffee { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-coffee .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-coffee h1 { font-size:15px; margin:28px 0 6px; }
@@ -73,24 +66,30 @@ html[data-mode="system"] .sg-note { color:#b9b9be; }}
 .pg-sample-coffee .col > *:nth-child(8), .pg-sample-coffee .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-sample-coffee .col > *:nth-child(n+9), .pg-sample-coffee .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-sample-coffee #app { background:#fffdf8; border:1px solid #e7dcc8; border-radius:16px; padding:18px 14px 10px; }
-html[data-mode="dark"] #app { background:#fbfbfc; border-color:#333336; }
+html.dark #app { background:#fbfbfc; border-color:#333336; }
 .pg-sample-coffee table.u { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0 4px; }
 .pg-sample-coffee table.u th, .pg-sample-coffee table.u td { border:1px solid #e2e2e6; padding:6px 10px; text-align:left; }
 .pg-sample-coffee table.u th { background:#f3e7d3; color:#6b4226; }
-html[data-mode="dark"] table.u th { background:#2a2019; color:#e8c9a0; }
-html[data-mode="dark"] table.u th, html[data-mode="dark"] table.u td { border-color:#333336; }
+html.dark table.u th { background:#2a2019; color:#e8c9a0; }
+html.dark table.u th, html.dark table.u td { border-color:#333336; }
 .pg-sample-coffee .kf-detail h4 { margin:0 0 6px; color:#6b4226; }
 .pg-sample-coffee .kflogo-l, .pg-sample-coffee .kflogo-d { display: block; }
 .pg-sample-coffee .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-sample-coffee .kflogo-l { display: none; }
-.pg-sample-coffee .kflogo-d { display: block; }}
+html.dark .pg-sample-coffee .kflogo-l { display: none; }
+html.dark .pg-sample-coffee .kflogo-d { display: block; }
+
+/* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
+html.dark .pg-sample-coffee { background:#151516; color:#e8e8ea; }
+html.dark .pg-sample-coffee .sg-note { color:#b9b9be; }
+html.dark .pg-sample-coffee .sg-lang { color:#b9b9be; }
+html.dark .pg-sample-coffee .sg-foot { color:#9a9aa0; }
+html.dark .pg-sample-coffee [style*="color:#6b4226"] { color:#e8c9a0 !important; }
 </style>
 
 <div class="pg pg-sample-coffee">
 <div class="col">
 <div class="sg-head">
-<p><button type="button" id="modeBtn">mode: system</button></p></div>
+</div>
 <p class="sg-lang"><b>日本語</b> · <a href="sample-coffee.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <img src="./public/coffee.webp" alt="朝の光の中で、コーヒー1杯と生豆の袋と手挽きミル" style="display:block;width:100%;height:auto;border-radius:16px;margin:18px 0 6px">

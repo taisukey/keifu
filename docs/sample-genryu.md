@@ -38,27 +38,20 @@ title: "源流（genryū）— keifu サンプル"
 :root { --color-fg:#151516; --color-fg3:#8a8a90; --hl:#ffff00; }
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-genryu #stage svg { max-width:100%; height:auto; }
-html[data-mode="dark"] { color-scheme:dark; }
-html[data-mode="dark"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="dark"] #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html[data-mode="dark"] #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html[data-mode="dark"] select, html[data-mode="dark"] button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="system"] #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html[data-mode="system"] #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html[data-mode="system"] select, html[data-mode="system"] button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }}
-html[data-mode="system"] { color-scheme:light dark; }
-.pg-sample-genryu #modeBtn { display:inline-block; font:inherit; font-size:13px; padding:6px 14px; border:1px solid #151516; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-sample-genryu #modeBtn:hover { background:var(--hl); color:#000; border-color:var(--hl); }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
-html[data-mode="dark"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="dark"] .sg-note { color:#b9b9be; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="system"] .sg-note { color:#b9b9be; }}
+html.dark { color-scheme:dark; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark { color-scheme:dark; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark .sg-note { color:#b9b9be; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark .sg-note { color:#b9b9be; }
 .pg-sample-genryu { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-genryu .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-genryu h1 { font-size:15px; margin:28px 0 6px; }
@@ -77,15 +70,22 @@ html[data-mode="system"] .sg-note { color:#b9b9be; }}
 .pg-sample-genryu .col > *:nth-child(n+9), .pg-sample-genryu .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-sample-genryu .kflogo-l, .pg-sample-genryu .kflogo-d { display: block; }
 .pg-sample-genryu .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-sample-genryu .kflogo-l { display: none; }
-.pg-sample-genryu .kflogo-d { display: block; }}
+html.dark .pg-sample-genryu .kflogo-l { display: none; }
+html.dark .pg-sample-genryu .kflogo-d { display: block; }
+
+/* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
+html.dark .pg-sample-genryu { background:#151516; color:#e8e8ea; }
+html.dark .pg-sample-genryu .sg-note { color:#b9b9be; }
+html.dark .pg-sample-genryu .sg-lang { color:#b9b9be; }
+html.dark .pg-sample-genryu .sg-foot { color:#9a9aa0; }
+html.dark .pg-sample-genryu .badge { color:#e88a7d; border-color:rgba(232,138,125,.55); }
+html.dark .pg-sample-genryu select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8e8ea' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }
 </style>
 
 <div class="pg pg-sample-genryu">
 <div class="col">
 <div class="sg-head">
-<p><button type="button" id="modeBtn">mode: system</button></p></div>
+</div>
 <p class="sg-lang"><b>日本語</b> · <a href="sample-genryu.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h2>源流（genryū）— 影響の来歴を辿る<span class="badge" id="badge">源流: ステップ4</span></h2>

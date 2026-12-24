@@ -63,23 +63,19 @@ title: "keifu sample: a site tree — one map, three views (fictional data)"
 .pg-sample-site-tree-en .gcard .name { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
 .pg-sample-site-tree-en .gcard .to { color: var(--color-fg3); font-size: 11px; margin-top: 2px; }
 .pg-sample-site-tree-en h2 { scroll-margin-top:16px; }
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
-html[data-mode="system"] body { background:#151516; color:#e8e8ea; }}
-html[data-mode="dark"] body { background:#151516; color:#e8e8ea; }
-.pg-sample-site-tree-en #modeBtn { font:inherit; font-size:12px; padding:5px 12px; border:1px solid var(--color-line); border-radius:999px; background:transparent; color:inherit; cursor:pointer; }
-html[data-mode="dark"] a { color:#e8e8ea; }
-html[data-mode="dark"] .note { color:#b9b9be; }
-html[data-mode="dark"] .tree .name { color:var(--color-fg); }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] a { color:#e8e8ea; }
-html[data-mode="system"] .note { color:#b9b9be; }
-html[data-mode="system"] .tree .name { color:var(--color-fg); }}
-html[data-mode="dark"] p, html[data-mode="dark"] li { color:#d8d8dc; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] p, html[data-mode="system"] li { color:#d8d8dc; }}
+html.dark { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark a { color:#e8e8ea; }
+html.dark .note { color:#b9b9be; }
+html.dark .tree .name { color:var(--color-fg); }
+html.dark a { color:#e8e8ea; }
+html.dark .note { color:#b9b9be; }
+html.dark .tree .name { color:var(--color-fg); }
+html.dark p, html.dark li { color:#d8d8dc; }
+html.dark p, html.dark li { color:#d8d8dc; }
 .pg-sample-site-tree-en { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-site-tree-en .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-site-tree-en h1 { font-size:15px; margin:28px 0 6px; }
@@ -94,17 +90,18 @@ html[data-mode="system"] p, html[data-mode="system"] li { color:#d8d8dc; }}
 .pg-sample-site-tree-en .col > *:nth-child(7), .pg-sample-site-tree-en .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-sample-site-tree-en .col > *:nth-child(8), .pg-sample-site-tree-en .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-sample-site-tree-en .col > *:nth-child(n+9), .pg-sample-site-tree-en .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-sample-site-tree-en #modeBtn { display:inline-block; font:inherit; font-size:13px; line-height:22px; padding:6px 14px; border:1px solid currentColor; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-sample-site-tree-en #modeBtn:hover { background:#ffff00; color:#000; border-color:#ffff00; }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
+
+/* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
+html.dark .pg-sample-site-tree-en { background:#151516; color:#e8e8ea; }
+html.dark .pg-sample-site-tree-en a { color:#e8e8ea; }
+html.dark .pg-sample-site-tree-en p, html.dark .pg-sample-site-tree-en li { color:#d8d8dc; }
+html.dark .pg-sample-site-tree-en img { border-color:var(--color-line-soft); }
 </style>
 
 <div class="pg pg-sample-site-tree-en">
 <div class="col">
 <div class="sg-head">
-<p><button type="button" id="modeBtn">mode: system</button></p></div>
+</div>
 <p class="sg-lang"><a href="sample-site-tree.html">日本語</a> · <b>English</b> · <a href="./">keifu</a></p>
 <h1>Site tree — one map, three views</h1>
 <ul class="note">

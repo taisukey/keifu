@@ -33,22 +33,17 @@ title: "keifu sample: from CSV to a lineage — a parent–child table, converte
 .pg-sample-convert-en .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-convert-en h1 { font-size:15px; margin:28px 0 6px; }
 .pg-sample-convert-en h2 { font-size:13px; margin:30px 0 6px; }
-.pg-sample-convert-en #modeBtn { font:inherit; font-size:13px; padding:8px 15px; border:1px solid #e2e2e6; border-radius:8px; background:#fff; color:#2a2a2c; cursor:pointer; }
-html[data-mode="dark"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; color-scheme:dark; }
-html[data-mode="dark"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="dark"] pre, html[data-mode="dark"] table { color:#2a2a2c; }
-html[data-mode="dark"] .sg-note { color:#b9b9be; }
-html[data-mode="dark"] #modeBtn { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html[data-mode="system"] body { background:#151516; color:#e8e8ea; }
-html[data-mode="system"] pre, html[data-mode="system"] table { color:#2a2a2c; }
-html[data-mode="system"] .sg-note { color:#b9b9be; }
-html[data-mode="system"] #modeBtn { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }}
-html[data-mode="dark"] p, html[data-mode="dark"] li { color:#d8d8dc; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] p, html[data-mode="system"] li { color:#d8d8dc; }}
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; color-scheme:dark; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark pre, html.dark table { color:#2a2a2c; }
+html.dark .sg-note { color:#b9b9be; }
+html.dark { color-scheme:dark; }
+html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
+html.dark body { background:#151516; color:#e8e8ea; }
+html.dark pre, html.dark table { color:#2a2a2c; }
+html.dark .sg-note { color:#b9b9be; }
+html.dark p, html.dark li { color:#d8d8dc; }
+html.dark p, html.dark li { color:#d8d8dc; }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pg-sample-convert-en .col > *:nth-child(2), .pg-sample-convert-en .sheet > *:nth-child(2) { animation-delay: .04s; }
@@ -59,22 +54,24 @@ html[data-mode="system"] p, html[data-mode="system"] li { color:#d8d8dc; }}
 .pg-sample-convert-en .col > *:nth-child(7), .pg-sample-convert-en .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-sample-convert-en .col > *:nth-child(8), .pg-sample-convert-en .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-sample-convert-en .col > *:nth-child(n+9), .pg-sample-convert-en .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-sample-convert-en #modeBtn { display:inline-block; font:inherit; font-size:13px; line-height:22px; padding:6px 14px; border:1px solid currentColor; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-sample-convert-en #modeBtn:hover { background:#ffff00; color:#000; border-color:#ffff00; }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
 .pg-sample-convert-en .kflogo-l, .pg-sample-convert-en .kflogo-d { display: block; }
 .pg-sample-convert-en .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-sample-convert-en .kflogo-l { display: none; }
-.pg-sample-convert-en .kflogo-d { display: block; }}
+html.dark .pg-sample-convert-en .kflogo-l { display: none; }
+html.dark .pg-sample-convert-en .kflogo-d { display: block; }
+
+/* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
+html.dark .pg-sample-convert-en { background:#151516; color:#e8e8ea; }
+html.dark .pg-sample-convert-en .sg-note { color:#b9b9be; }
+html.dark .pg-sample-convert-en .sg-lang { color:#b9b9be; }
+html.dark .pg-sample-convert-en .sg-foot { color:#9a9aa0; }
+html.dark .pg-sample-convert-en .tree { color:#2a2a2c; }
+html.dark .pg-sample-convert-en .tree li, html.dark .pg-sample-convert-en .tree p { color:#2a2a2c; }
 </style>
 
 <div class="pg pg-sample-convert-en">
 <div class="col">
 <div class="sg-head">
-<p><button type="button" id="modeBtn">mode: system</button></p></div>
+</div>
 <p class="sg-lang"><a href="sample-convert.html">日本語</a> · <b>English</b> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:0 0 14px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:0 0 14px" aria-hidden="true">
 <h2>From CSV to a lineage — a parent–child table, converted</h2>

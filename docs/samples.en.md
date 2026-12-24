@@ -41,40 +41,35 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-samples-en table.u { border-collapse:collapse; width:100%; font-size:13px; margin:8px 0 6px; }
 .pg-samples-en table.u th, .pg-samples-en table.u td { border:1px solid var(--color-line-soft); padding:6px 10px; text-align:left; }
 .pg-samples-en table.u th { border-bottom:2px solid var(--color-line); }
-html[data-mode="dark"] .pg-samples-en table.u th, html[data-mode="dark"] .pg-samples-en table.u td { background:transparent; color:var(--color-fg); }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] .pg-samples-en table.u th, html[data-mode="system"] .pg-samples-en table.u td { background:transparent; color:var(--color-fg); }}
+html.dark .pg-samples-en table.u, html.dark .pg-samples-en table.u tr, html.dark .pg-samples-en table.u th, html.dark .pg-samples-en table.u td { background:transparent; color:var(--color-fg); }
+html.dark .pg-samples-en table.u, html.dark .pg-samples-en table.u tr, html.dark .pg-samples-en table.u th, html.dark .pg-samples-en table.u td { background:transparent; color:var(--color-fg); }
 .pg-samples-en .terms { border:1px solid var(--color-line); padding:4px 14px; margin:10px 0 14px; }
 .pg-samples-en .terms p { margin:8px 0; }
 .pg-samples-en .kflogo-l, .pg-samples-en .kflogo-d { display:block; }
 .pg-samples-en .kflogo-d { display:none; }
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }}
-html[data-mode="dark"] .acc-camera .total { color:#9db8e8; }
-html[data-mode="dark"] .acc-coffee .total { color:#e8c9a0; }
-html[data-mode="dark"] .acc-curry .total { color:#e8a75c; }
-html[data-mode="dark"] .acc-pump .total { color:#7fb5a8; }
-html[data-mode="dark"] .miss { border-color:#e88a7d; color:#e88a7d; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] .acc-camera .total { color:#9db8e8; }
-html[data-mode="system"] .acc-coffee .total { color:#e8c9a0; }
-html[data-mode="system"] .acc-curry .total { color:#e8a75c; }
-html[data-mode="system"] .acc-pump .total { color:#7fb5a8; }
-html[data-mode="system"] .miss { border-color:#e88a7d; color:#e88a7d; }}
-html[data-mode="dark"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }}
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
+html.dark .acc-camera .total { color:#9db8e8; }
+html.dark .acc-coffee .total { color:#e8c9a0; }
+html.dark .acc-curry .total { color:#e8a75c; }
+html.dark .acc-pump .total { color:#7fb5a8; }
+html.dark .miss { border-color:#e88a7d; color:#e88a7d; }
+html.dark .acc-camera .total { color:#9db8e8; }
+html.dark .acc-coffee .total { color:#e8c9a0; }
+html.dark .acc-curry .total { color:#e8a75c; }
+html.dark .acc-pump .total { color:#7fb5a8; }
+html.dark .miss { border-color:#e88a7d; color:#e88a7d; }
+html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
+html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 @keyframes kfblink {50%{opacity:0}}
-@media (prefers-color-scheme: dark) {
-.pg-samples-en .kflogo-l { display:none; }
-.pg-samples-en .kflogo-d { display:block; }}
+html.dark .pg-samples-en .kflogo-l { display:none; }
+html.dark .pg-samples-en .kflogo-d { display:block; }
 </style>
 
 <div class="pg pg-samples-en">
 <div class="col">
-<p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu samples — reading lineages in the units of daily life</h1>
 <p>A keifu (lineage) is a small grammar for tracing what something is made of, as a tree. It does not need machinery to be useful. The price of a set of camera gear, the cost of one cup of coffee, the ingredients of tonight's curry, the parts of a small pump — each one reads in the same shape, down to how much, how many, and what is still unknown.</p>
