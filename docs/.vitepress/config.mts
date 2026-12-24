@@ -67,7 +67,8 @@ const sidebarEn = [
       { text: 'Grammar', link: '/grammar' },
       { text: 'Converters', link: '/converters' },
       { text: 'Conformance', link: '/conformance' },
-      { text: 'Theming recipes', link: '/theming-recipes' }
+      { text: 'Theming recipes', link: '/theming-recipes' },
+      { text: 'Samples', link: '/samples.en' }
     ]
   },
   {
@@ -86,7 +87,8 @@ const sidebarJa = [
       { text: 'ガイド', link: '/guide.ja' },
       { text: '文法', link: '/grammar.ja' },
       { text: '変換', link: '/converters.ja' },
-      { text: '適合', link: '/conformance.ja' }
+      { text: '適合', link: '/conformance.ja' },
+      { text: '見本', link: '/samples' }
     ]
   },
   {
