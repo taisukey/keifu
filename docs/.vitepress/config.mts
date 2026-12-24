@@ -152,6 +152,41 @@ export default defineConfig({
       { text: 'Editor', link: 'https://taisukey.github.io/keifu/edit.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],
+    // Custom field: the Japanese nav items. The replacement nav menus
+    // (theme/NavBarMenu.vue / NavScreenMenu.vue, wired via the vite
+    // aliases below) pick this set when the current page is Japanese,
+    // per langMap. Labels are the site's own Japanese words, as used
+    // in the pages' in-body link lines (ガイド / デモ / エディタ);
+    // 'Home' (the portal, Japanese only) and the studiotico.com brand
+    // link are the same in both languages.
+    navJa: [
+      { text: 'Home', link: 'https://taisukey.github.io/' },
+      { text: 'ガイド', link: '/guide.ja' },
+      { text: 'デモ', link: '/demo.ja.html' },
+      { text: 'エディタ', link: 'https://taisukey.github.io/keifu/edit.ja.html' },
+      { text: 'studiotico.com', link: 'https://studiotico.com' }
+    ],
     sidebar: sidebarByKey
+  },
+  // Replace the default theme's two nav menus with route-aware ones
+  // that follow the page language (see theme/nav-items.ts). Every
+  // other default component is untouched.
+  vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^.*\/VPNavBarMenu\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/NavBarMenu.vue', import.meta.url)
+          )
+        },
+        {
+          find: /^.*\/VPNavScreenMenu\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/NavScreenMenu.vue', import.meta.url)
+          )
+        }
+      ]
+    }
   }
 })
