@@ -54,31 +54,31 @@ same — <span class="muted">nodes / edges / day / group</span> — only the fac
 11 people, 15 relations, 3 generations. The same
 <a href="people-data.json">people-data.json</a> feeds every face.</p>
 <h2>## The faces</h2>
-<div class="face"><b><a href="people.html">People — three faces of one family</a></b><span class="ja">相関図・家系図・世代で再生</span>
+<div class="face"><b><a href="people.html">People — three faces of one family</a></b><span class="ja">A relationship map, a family tree, playback by generation</span>
 <img class="thumb" src="../public/recipes/thumbs/people.svg" alt="">
 <p>One screen, three readings of the same family — a relationship map, a
 family tree, and a generation-by-generation playback. Switching the view
 never changes the data: 11 people, 15 relations, 3 generations, throughout.</p></div>
-<div class="face"><b><a href="print.html">Print figure (colour)</a></b><span class="ja">出版物の図版（カラー）</span>
+<div class="face"><b><a href="print.html">Print figure (colour)</a></b><span class="ja">Print figure (colour)</span>
 <img class="thumb" src="../public/recipes/thumbs/print.svg" alt="">
 <p>A still figure for articles and CMS pages: title, caption, legend and
 source in one SVG (exportSVG). Nothing to operate — it is meant to be read,
 not touched.</p></div>
-<div class="face"><b><a href="print-mono.html">Print figure (mono)</a></b><span class="ja">出版物の図版（モノクロ）</span>
+<div class="face"><b><a href="print-mono.html">Print figure (mono)</a></b><span class="ja">Print figure (mono)</span>
 <img class="thumb" src="../public/recipes/thumbs/print-mono.svg" alt="">
 <p>The same figure in the mono tone, for newspapers and print, where it
 must survive black-and-white reproduction.</p></div>
-<div class="face"><b><a href="keizu.html">Keizu — the formal genealogy</a></b><span class="ja">系図（本式）</span>
+<div class="face"><b><a href="keizu.html">Keizu — the formal genealogy</a></b><span class="ja">Keizu (the formal genealogy)</span>
 <img class="thumb" src="../public/recipes/thumbs/keizu.svg" alt="">
 <p>The formal Japanese genealogy style: name boxes with orthogonal
 connectors, marriage as a double horizontal line, a birth child as a single
 vertical line, an adopted child as a double one.</p></div>
-<div class="face"><b><a href="pedigree.html">Pedigree — the ancestor chart</a></b><span class="ja">ペディグリー（先祖図）</span>
+<div class="face"><b><a href="pedigree.html">Pedigree — the ancestor chart</a></b><span class="ja">Pedigree (the ancestor chart)</span>
 <img class="thumb" src="../public/recipes/thumbs/pedigree.svg" alt="">
 <p>The Western ancestor chart: the person on the left, ancestors doubling
 to the right, each carrying an Ahnentafel number (1 = the person,
 2 = father, 3 = mother, 2n / 2n+1 from there).</p></div>
-<div class="face"><b><a href="sankey.html">Flow of quantities — the Sankey rule</a></b><span class="ja">数量の流れ（Sankey の規則）</span>
+<div class="face"><b><a href="sankey.html">Flow of quantities — the Sankey rule</a></b><span class="ja">Flow of quantities (the Sankey rule)</span>
 <img class="thumb" src="../public/recipes/thumbs/sankey.svg" alt="">
 <p>Not a face but a rule: when the edges carry real quantities — a parts
 list above all — flow is the root's qty multiplied down the edges and
