@@ -12,7 +12,7 @@
   <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a> <a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/keifu/"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
+  <a href="https://taisukey.github.io/keifu/demo.html"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
 </p>
 
 <p align="center">

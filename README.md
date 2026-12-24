@@ -12,7 +12,7 @@
   <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a> <a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/keifu/"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
+  <a href="https://taisukey.github.io/keifu/demo.html"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ keifu （系譜, "lineage"):
 - Matrix view prints the same data as an adjacency table — filled dots for composition edges, rings for derivation — for exact reading; superseded nodes stay, marked and dimmed. Matrix is a core view, one of the four: when the picture must be checked cell by cell, this is the seat
 - The toolbar's transport row (fit / play / slider / date) can move under the picture with `transport: "below"`, and its search and counts tools can be hidden with `tools: false` when the host page provides its own
 
-**Live demo: [taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
+**Live demo: [taisukey.github.io/keifu/demo.html](https://taisukey.github.io/keifu/demo.html)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
 
 - **Sample — genryū （源流）: [taisukey.github.io/keifu/sample-genryu.en.html](https://taisukey.github.io/keifu/sample-genryu.en.html)** — a prototype view that traces how far an influence spreads, and where it stops. Fictional data only.
 

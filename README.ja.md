@@ -12,7 +12,7 @@
   <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a> <a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/keifu/"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
+  <a href="https://taisukey.github.io/keifu/demo.html"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ keifu（系譜）：
 - ツールバーの再生行（全体表示／再生／スライダー／日付）は `transport: "below"` で絵の下へ移せる。検索・件数・深さの道具は `tools: false` で隠せる（ホスト側に検索がある時など）
 - ダウンロードすら不要の入口もある：[Playground](https://taisukey.github.io/keifu/playground.ja.html) でデータを整えて「CodePen で開く」を押せば、CDN 版を読み込んだ Pen が自分のセッションに作られる（アカウント不要）
 
-**ライブデモ：[taisukey.github.io/keifu](https://taisukey.github.io/keifu/)** — デモページでは API の全部をボタンから試せます。コードを書かずに触れます。
+**ライブデモ：[taisukey.github.io/keifu/demo.html](https://taisukey.github.io/keifu/demo.html)** — デモページでは API の全部をボタンから試せます。コードを書かずに触れます。
 
 - **サンプル — 源流（genryū）：[taisukey.github.io/keifu/sample-genryu.html](https://taisukey.github.io/keifu/sample-genryu.html)** — 影響がどこまで波及し、どこで止まったかを辿る試作の見方。データはすべて架空です。
 
