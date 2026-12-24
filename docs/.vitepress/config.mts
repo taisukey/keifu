@@ -33,6 +33,7 @@ export default defineConfig({
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg' },
     search: { provider: 'local' },
     nav: [
+      { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'Guide', link: '/guide' },
       { text: 'Demo', link: '/demo.html' },
       { text: 'Editor', link: '/edit.html' },
