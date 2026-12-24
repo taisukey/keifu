@@ -41,6 +41,9 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-samples table.u { border-collapse:collapse; width:100%; font-size:13px; margin:8px 0 6px; }
 .pg-samples table.u th, .pg-samples table.u td { border:1px solid var(--color-line-soft); padding:6px 10px; text-align:left; }
 .pg-samples table.u th { border-bottom:2px solid var(--color-line); }
+html[data-mode="dark"] .pg-samples table.u th, html[data-mode="dark"] .pg-samples table.u td { background:transparent; color:var(--color-fg); }
+@media (prefers-color-scheme:dark) {
+html[data-mode="system"] .pg-samples table.u th, html[data-mode="system"] .pg-samples table.u td { background:transparent; color:var(--color-fg); }}
 .pg-samples .terms { border:1px solid var(--color-line); padding:4px 14px; margin:10px 0 14px; }
 .pg-samples .terms p { margin:8px 0; }
 .pg-samples .kflogo-l, .pg-samples .kflogo-d { display:block; }
