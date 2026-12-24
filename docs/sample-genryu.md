@@ -110,7 +110,7 @@ html[data-mode="system"] .sg-note { color:#b9b9be; }}
 <label>水門 <input type="color" id="cGate" value="#151516" onchange="setColors()"></label>
 <label>背景 <input type="color" id="cBg" value="#f7f7f8" onchange="setColors()"></label></div>
 <div id="reason"></div><div id="stage"></div><pre id="textFace" style="display:none;font-size:13.5px;line-height:1.75"></pre>
-<footer class="sg-foot">試作サンプルです。 · <a href="https://github.com/taisukey/keifu">GitHub</a> · 兄弟サンプル：<a href="https://taisukey.github.io/ohgi/sample-meeting.html">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.html">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.html">keifu-tui</a> · <a href="https://taisukey.github.io/chatmap/sample-quote-drawer.html">chatmap</a></footer>
+<footer class="sg-foot">試作サンプルです。 · <a href="https://github.com/taisukey/keifu">GitHub</a> · 兄弟サンプル：<a href="https://taisukey.github.io/ohgi/sample-meeting.html" target="_blank" rel="noreferrer">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.html" target="_blank" rel="noreferrer">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.html" target="_blank" rel="noreferrer">keifu-tui</a> · <a href="https://taisukey.github.io/chatmap/sample-quote-drawer.html" target="_blank" rel="noreferrer">chatmap</a></footer>
 </div>
 </div>
 

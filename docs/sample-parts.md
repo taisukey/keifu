@@ -56,7 +56,7 @@ html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; backgro
 <p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — sample: a parts catalogue from a database</h1>
-<p class="muted">A worked example of embedding keifu in a small product page, the way a parts catalogue or a BOM screen would. The data path is the point: a SQLite database (<a href="sample-parts.db">sample-parts.db</a>) is exported by a short script (<a href="sample-parts.py">sample-parts.py</a>) to JSON (<a href="sample-parts.json">sample-parts.json</a>), and this page fetches the JSON and hands it to <b>keifu.mount</b>. Everything around the graph — the phase chips, the cards, the detail links — is plain host UI driving the handle.</p>
+<p class="muted">A worked example of embedding keifu in a small product page, the way a parts catalogue or a BOM screen would. The data path is the point: a SQLite database (<a href="sample-parts.db" target="_blank" rel="noreferrer">sample-parts.db</a>) is exported by a short script (<a href="sample-parts.py" target="_blank" rel="noreferrer">sample-parts.py</a>) to JSON (<a href="sample-parts.json">sample-parts.json</a>), and this page fetches the JSON and hands it to <b>keifu.mount</b>. Everything around the graph — the phase chips, the cards, the detail links — is plain host UI driving the handle.</p>
 <p><b>English</b> · <a href="sample-parts.ja.html">日本語</a></p>
 <h2>## Phase filter (host UI → handle.filter)</h2>
 <p>
@@ -69,7 +69,7 @@ html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; backgro
 <p class="muted" id="msg">loading sample-parts.json…</p>
 <h2>## Parts (host UI → handle.focus / select)</h2>
 <div class="cards" id="cards"></div>
-<p class="muted">← <a href="./">keifu</a> · <a href="demo.html">demo</a> · <a href="https://taisukey.github.io/keifu/edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="./">keifu</a> · <a href="demo.html">demo</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">editor</a> · <a href="guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 

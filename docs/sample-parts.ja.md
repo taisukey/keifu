@@ -56,7 +56,7 @@ html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; backgro
 <p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — サンプル: データベースから作る部品カタログ</h1>
-<p class="muted">小さな製品ページに keifu を埋め込む実例です。部品カタログや BOM 画面で行うのと同じ形になります。要点はデータの流れにあります。SQLite データベース（<a href="sample-parts.db">sample-parts.db</a>）を短いスクリプト（<a href="sample-parts.py">sample-parts.py</a>）で JSON（<a href="sample-parts.json">sample-parts.json</a>）に書き出し、このページがその JSON を取得して <b>keifu.mount</b> に渡します。グラフの周りにあるもの — フェーズのチップ、カード、詳細リンク — はすべて、ハンドルを操作するだけの素のホスト UI です。</p>
+<p class="muted">小さな製品ページに keifu を埋め込む実例です。部品カタログや BOM 画面で行うのと同じ形になります。要点はデータの流れにあります。SQLite データベース（<a href="sample-parts.db" target="_blank" rel="noreferrer">sample-parts.db</a>）を短いスクリプト（<a href="sample-parts.py" target="_blank" rel="noreferrer">sample-parts.py</a>）で JSON（<a href="sample-parts.json">sample-parts.json</a>）に書き出し、このページがその JSON を取得して <b>keifu.mount</b> に渡します。グラフの周りにあるもの — フェーズのチップ、カード、詳細リンク — はすべて、ハンドルを操作するだけの素のホスト UI です。</p>
 <p><a href="sample-parts.html">English</a> · <b>日本語</b></p>
 <h2>## フェーズフィルタ（ホスト UI → handle.filter）</h2>
 <p>
@@ -69,7 +69,7 @@ html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; backgro
 <p class="muted" id="msg">sample-parts.json を読み込み中…</p>
 <h2>## 部品（ホスト UI → handle.focus / select）</h2>
 <div class="cards" id="cards"></div>
-<p class="muted">← <a href="index.ja.html">keifu</a> · <a href="demo.ja.html">デモ</a> · <a href="https://taisukey.github.io/keifu/edit.ja.html">エディタ</a> · <a href="guide.ja.html">ガイド</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="index.ja.html">keifu</a> · <a href="demo.ja.html">デモ</a> · <a href="https://taisukey.github.io/keifu/edit.ja.html" target="_blank" rel="noreferrer">エディタ</a> · <a href="guide.ja.html">ガイド</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 
