@@ -24,10 +24,8 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-index footer { margin-top:44px; color:var(--color-fg3); border-top:1px solid var(--color-line-soft); padding-top:10px; }
 .pg-index button.btn { font:inherit; background:none; color:inherit; cursor:pointer; }
 @keyframes kfblink {50%{opacity:0}}
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }}
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pg-index .col > *:nth-child(2), .pg-index .sheet > *:nth-child(2) { animation-delay: .04s; }
@@ -40,9 +38,8 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 .pg-index .col > *:nth-child(n+9), .pg-index .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-index .kflogo-l, .pg-index .kflogo-d { display: block; }
 .pg-index .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-index .kflogo-l { display: none; }
-.pg-index .kflogo-d { display: block; }}
+html.dark .pg-index .kflogo-l { display: none; }
+html.dark .pg-index .kflogo-d { display: block; }
 </style>
 
 <div class="pg pg-index">
@@ -54,7 +51,7 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 One JavaScript file, 28.6 KiB gzipped — runs in old browsers too (verified on an iPad 3).
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
 <p><span class="muted">Try it:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">Playground</a><a class="btn" href="demo.html">Live demo</a><a class="btn" href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a></p>
-<p><span class="muted">Read:</span><a class="btn" href="guide.html">Guide</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="sample-parts.en.html">Sample</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+<p><span class="muted">Read:</span><a class="btn" href="guide.html">Guide</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="sample-parts.en.html">Sample</a></p>
 <p><span class="muted">Samples:</span><a class="btn" href="samples.en.html">Collection</a><a class="btn" href="sample-parts.en.html">Parts list</a><a class="btn" href="sample-genryu.en.html">Genryū</a><a class="btn" href="sample-site-tree.en.html">Site tree</a><a class="btn" href="sample-convert.en.html">CSV conversion</a><a class="btn" href="sample-coffee.en.html">Coffee</a><a class="btn" href="sample-flow.en.html">Flow</a></p>
 <p><b>English</b> · <a href="index.ja.html">日本語</a></p>
 <div id="topfig" style="margin:20px 0 4px"></div>

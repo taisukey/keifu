@@ -19,10 +19,8 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-recipes-index-ja .face .thumb { float:right; width:190px; height:auto; margin:2px 0 8px 12px; border:1px solid var(--color-line-soft); border-radius:6px; background:#fff; }
 .pg-recipes-index-ja .face::after { content:""; display:block; clear:both; }
 .pg-recipes-index-ja .ja { display:block; color:var(--color-fg3); font-size:12px; margin-top:2px; }
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }}
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 @keyframes kfblink {50%{opacity:0}}
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -34,15 +32,10 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 .pg-recipes-index-ja .col > *:nth-child(7), .pg-recipes-index-ja .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-recipes-index-ja .col > *:nth-child(8), .pg-recipes-index-ja .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-recipes-index-ja .col > *:nth-child(n+9), .pg-recipes-index-ja .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-recipes-index-ja #modeBtn { display:inline-block; font:inherit; font-size:13px; line-height:22px; padding:6px 14px; border:1px solid currentColor; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-recipes-index-ja #modeBtn:hover { background:#ffff00; color:#000; border-color:#ffff00; }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
 </style>
 
 <div class="pg pg-recipes-index-ja">
-<p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+
 <div class="col">
 <p class="muted"><a href="../">keifu</a> / レシピ</p>
 <p><a href="index.html">English</a> · <b>日本語</b></p>

@@ -24,10 +24,8 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-index-ja footer { margin-top:44px; color:var(--color-fg3); border-top:1px solid var(--color-line-soft); padding-top:10px; }
 .pg-index-ja button.btn { font:inherit; background:none; color:inherit; cursor:pointer; }
 @keyframes kfblink {50%{opacity:0}}
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }}
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pg-index-ja .col > *:nth-child(2), .pg-index-ja .sheet > *:nth-child(2) { animation-delay: .04s; }
@@ -40,9 +38,8 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 .pg-index-ja .col > *:nth-child(n+9), .pg-index-ja .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-index-ja .kflogo-l, .pg-index-ja .kflogo-d { display: block; }
 .pg-index-ja .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-index-ja .kflogo-l { display: none; }
-.pg-index-ja .kflogo-d { display: block; }}
+html.dark .pg-index-ja .kflogo-l { display: none; }
+html.dark .pg-index-ja .kflogo-d { display: block; }
 </style>
 
 <div class="pg pg-index-ja">
@@ -54,7 +51,7 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 JavaScriptファイルはひとつ、gzip 28.6 KiB——古いブラウザでも動く（iPad 3 で実機確認）。
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
 <p><span class="muted">触ってみる:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a><a class="btn" href="demo.ja.html">ライブデモ</a><a class="btn" href="https://taisukey.github.io/keifu/edit.ja.html" target="_blank" rel="noreferrer">エディタ</a></p>
-<p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.html">サンプル</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+<p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.html">サンプル</a></p>
 <p><span class="muted">サンプル:</span><a class="btn" href="samples.html">サンプル集</a><a class="btn" href="sample-parts.html">部品表</a><a class="btn" href="sample-genryu.html">源流</a><a class="btn" href="sample-site-tree.html">サイトツリー</a><a class="btn" href="sample-convert.html">CSV変換</a><a class="btn" href="sample-coffee.html">コーヒー1杯</a><a class="btn" href="sample-flow.html">量の流れ</a></p>
 <p><a href="index.html">English</a> · <b>日本語</b></p>
 <div id="topfig" style="margin:20px 0 4px"></div>

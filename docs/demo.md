@@ -18,13 +18,10 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-demo button { font:inherit; padding:4px 10px; border:1px solid var(--color-line); border-radius:8px; background:transparent; color:inherit; cursor:pointer; margin:0 4px 6px 0; }
 .pg-demo button:hover { background:var(--color-fg); color:var(--color-bg); border-color:var(--color-fg); }
 .pg-demo button:focus-visible { outline:2px solid var(--color-fg); outline-offset:2px; }
-html[data-mode="dark"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html[data-mode="system"] { color-scheme:light dark; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }}
-html[data-mode="dark"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }}
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
+html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
+html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
+html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 @keyframes kfblink {50%{opacity:0}}
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -36,23 +33,17 @@ html[data-mode="system"] .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a
 .pg-demo .col > *:nth-child(7), .pg-demo .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-demo .col > *:nth-child(8), .pg-demo .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-demo .col > *:nth-child(n+9), .pg-demo .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-demo #modeBtn { display:inline-block; font:inherit; font-size:13px; line-height:22px; padding:6px 14px; border:1px solid currentColor; border-radius:0; background:none; color:inherit; cursor:pointer; }
-.pg-demo #modeBtn:hover { background:#ffff00; color:#000; border-color:#ffff00; }
-html[data-mode="dark"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }
-@media (prefers-color-scheme:dark) {
-html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; background:none; }}
 .pg-demo .kflogo-l, .pg-demo .kflogo-d { display: block; }
 .pg-demo .kflogo-d { display: none; }
-@media (prefers-color-scheme: dark) {
-.pg-demo .kflogo-l { display: none; }
-.pg-demo .kflogo-d { display: block; }}
+html.dark .pg-demo .kflogo-l { display: none; }
+html.dark .pg-demo .kflogo-d { display: block; }
 </style>
 
 <div class="pg pg-demo">
 <div class="col">
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — the extracted component, live</h1>
-<p><button id="modeBtn" type="button">mode: system</button></p>
+
 <p><b>English</b> · <a href="demo.ja.html">日本語</a></p>
 <p class="muted">The two mounts below are drawn by <b>keifu.js</b> alone — the component extracted from chatmap. One script tag, one JSON object each. No build, no dependencies. Source: <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a> in this repository (this page loads a copy of the same file).</p>
 <h2>## A bill of materials (DAG, quantities, a shared part)</h2>
