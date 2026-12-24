@@ -7,7 +7,7 @@ import { usePageLang } from './page-lang'
 const lang = usePageLang()
 const note = computed(() =>
   lang.value === 'ja'
-    ? '訪問は、クッキーも個人情報も使わずに数えています。'
+    ? '訪問者数は、クッキーも個人情報も使わずに数えています。'
     : 'Visits are counted without cookies or personal data.'
 )
 </script>
