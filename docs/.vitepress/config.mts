@@ -1,9 +1,120 @@
 import { defineConfig } from 'vitepress'
+import { readdirSync, statSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-// keifu Pages, built with VitePress (migration branch).
+// keifu Pages, built with VitePress.
 // Language scheme: filename pairs, no locale routing —
 // guide.md -> guide.html, guide.ja.md -> guide.ja.html,
 // so every URL stays exactly as it was before the migration.
+
+const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+// --- language pair map ---------------------------------------------------
+// A page's language is derived from the actual set of source files,
+// never from the filename alone: the convention is inverted per section
+// (documents: bare = EN, .ja = JA; samples: bare = JA, .en = EN).
+// Scan the sources and build stem -> { en, ja } (values: source paths).
+// PairLink reads this map to offer only the languages a page exists in.
+const EXCLUDED_DIRS = new Set(['public', '.vitepress', 'node_modules'])
+const EXCLUDED_FILES = new Set(['recipes/figures/README.md']) // in srcExclude
+
+function scanMarkdown(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    if (EXCLUDED_DIRS.has(name)) continue
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) scanMarkdown(full, out)
+    else if (name.endsWith('.md'))
+      out.push(relative(srcDir, full).split('\\').join('/'))
+  }
+  return out
+}
+
+type LangMap = Record<string, { en?: string; ja?: string }>
+const langMap: LangMap = {}
+const bareFiles: string[] = []
+for (const rel of scanMarkdown(srcDir)) {
+  if (EXCLUDED_FILES.has(rel)) continue
+  const suffixed = rel.match(/^(.*)\.(ja|en)\.md$/)
+  if (suffixed) {
+    ;(langMap[suffixed[1]] ??= {})[suffixed[2] as 'en' | 'ja'] = rel
+  } else {
+    bareFiles.push(rel)
+  }
+}
+for (const rel of bareFiles) {
+  const stem = rel.replace(/\.md$/, '')
+  const entry = (langMap[stem] ??= {})
+  // A bare file next to a ".en" sibling is the Japanese page (the sample
+  // pages); otherwise the bare file is the English page.
+  if (entry.en && !entry.ja) entry.ja = rel
+  else if (!entry.en) entry.en = rel
+}
+
+// --- per-language sidebars -----------------------------------------------
+// The same two sections in the same order as the old single sidebar,
+// split by language: a page lists only pages of its own language.
+// VitePress resolves the multi-sidebar object by '/'-segment count and,
+// among keys of equal length, in config order (first prefix match wins),
+// so keys are emitted longest-first within each segment group: suffixed
+// keys ('/guide.ja', '/sample-coffee.en') precede the bare stem keys
+// they would also prefix-match, and 'print-mono' precedes 'print'.
+const sidebarEn = [
+  {
+    text: 'keifu',
+    items: [
+      { text: 'Guide', link: '/guide' },
+      { text: 'Grammar', link: '/grammar' },
+      { text: 'Converters', link: '/converters' },
+      { text: 'Conformance', link: '/conformance' },
+      { text: 'Theming recipes', link: '/theming-recipes' }
+    ]
+  },
+  {
+    text: 'Recipes',
+    items: [
+      { text: 'Keizu', link: '/recipes/keizu' },
+      { text: 'Pedigree', link: '/recipes/pedigree' },
+      { text: 'Sankey', link: '/recipes/sankey' }
+    ]
+  }
+]
+const sidebarJa = [
+  {
+    text: 'keifu',
+    items: [
+      { text: 'ガイド', link: '/guide.ja' },
+      { text: '文法', link: '/grammar.ja' },
+      { text: '変換', link: '/converters.ja' },
+      { text: '適合', link: '/conformance.ja' }
+    ]
+  },
+  {
+    text: 'Recipes',
+    items: [
+      { text: '系図', link: '/recipes/keizu.ja' },
+      { text: 'ペディグリー', link: '/recipes/pedigree.ja' },
+      { text: 'Sankey（数量の流れ）', link: '/recipes/sankey.ja' }
+    ]
+  }
+]
+
+const sidebarByKey: Record<string, typeof sidebarEn> = {}
+{
+  const entries: [string, typeof sidebarEn][] = []
+  for (const langs of Object.values(langMap)) {
+    if (langs.en) entries.push(['/' + langs.en.replace(/\.md$/, ''), sidebarEn])
+    if (langs.ja) entries.push(['/' + langs.ja.replace(/\.md$/, ''), sidebarJa])
+  }
+  // Catch-all for any future page filed under recipes/ (English face).
+  entries.push(['/recipes/', sidebarEn])
+  entries.sort((a, b) => {
+    const seg = b[0].split('/').length - a[0].split('/').length
+    return seg !== 0 ? seg : b[0].length - a[0].length
+  })
+  for (const [key, sidebar] of entries) sidebarByKey[key] = sidebar
+}
+
 export default defineConfig({
   base: '/keifu/',
   title: 'keifu',
@@ -32,6 +143,8 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg' },
     search: { provider: 'local' },
+    // Custom field: the language pair map built above, read by PairLink.
+    langMap,
     nav: [
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'Guide', link: '/guide' },
@@ -39,32 +152,6 @@ export default defineConfig({
       { text: 'Editor', link: '/edit.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],
-    sidebar: [
-      {
-        text: 'keifu',
-        items: [
-          { text: 'Guide', link: '/guide' },
-          { text: 'ガイド', link: '/guide.ja' },
-          { text: 'Grammar', link: '/grammar' },
-          { text: '文法', link: '/grammar.ja' },
-          { text: 'Converters', link: '/converters' },
-          { text: '変換', link: '/converters.ja' },
-          { text: 'Conformance', link: '/conformance' },
-          { text: '適合', link: '/conformance.ja' },
-          { text: 'Theming recipes', link: '/theming-recipes' }
-        ]
-      },
-      {
-        text: 'Recipes',
-        items: [
-          { text: 'Keizu', link: '/recipes/keizu' },
-          { text: '系図', link: '/recipes/keizu.ja' },
-          { text: 'Pedigree', link: '/recipes/pedigree' },
-          { text: 'ペディグリー', link: '/recipes/pedigree.ja' },
-          { text: 'Sankey', link: '/recipes/sankey' },
-          { text: 'Sankey（数量の流れ）', link: '/recipes/sankey.ja' }
-        ]
-      }
-    ]
+    sidebar: sidebarByKey
   }
 })
