@@ -66,7 +66,7 @@ html.dark .sg-note { color:#b9b9be; }
 .pg-sample-coffee .col > *:nth-child(8), .pg-sample-coffee .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-sample-coffee .col > *:nth-child(n+9), .pg-sample-coffee .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-sample-coffee #app { background:#fffdf8; border:1px solid #e7dcc8; border-radius:16px; padding:18px 14px 10px; }
-html.dark #app { background:#fbfbfc; border-color:#333336; }
+html.dark .pg-sample-coffee #app { background:#fbfbfc; border-color:#333336; }
 .pg-sample-coffee table.u { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0 4px; }
 .pg-sample-coffee table.u th, .pg-sample-coffee table.u td { border:1px solid #e2e2e6; padding:6px 10px; text-align:left; }
 .pg-sample-coffee table.u th { background:#f3e7d3; color:#6b4226; }
