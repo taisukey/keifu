@@ -12,7 +12,7 @@ Three notations in, one JSON out. You write text, keifu draws — and refuses te
 
 ## Workflow
 
-- Write in the [editor](./edit.html) — start from a sample, change one line at a time.
+- Write in the [editor](https://taisukey.github.io/keifu/edit.html) — start from a sample, change one line at a time.
 
 - The graph re-renders as you type. On a refusal, the last good picture stays.
 

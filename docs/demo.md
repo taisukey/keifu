@@ -148,7 +148,7 @@ html[data-mode="system"] #modeBtn { border-color:#e8e8ea; color:#e8e8ea; backgro
 <span id="dayMsg" class="muted"></span>
 </p>
 <div class="box" id="drive"></div>
-<p class="muted">← <a href="./">keifu</a> · <a href="edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://taisukey.github.io/chatmap/">chatmap</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="./">keifu</a> · <a href="https://taisukey.github.io/keifu/edit.html">editor</a> · <a href="guide.html">guide</a> · <a href="https://taisukey.github.io/chatmap/">chatmap</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 

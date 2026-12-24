@@ -53,12 +53,12 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 <p>One JSON in — graph, cards, tree and matrix out, lineage included.
 One JavaScript file, 28.6 KiB gzipped — runs in old browsers too (verified on an iPad 3).
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
-<p><span class="muted">Try it:</span><a class="btn" href="playground.html">Playground</a><a class="btn" href="demo.html">Live demo</a><a class="btn" href="edit.html">Editor</a></p>
+<p><span class="muted">Try it:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.html">Playground</a><a class="btn" href="demo.html">Live demo</a><a class="btn" href="https://taisukey.github.io/keifu/edit.html">Editor</a></p>
 <p><span class="muted">Read:</span><a class="btn" href="guide.html">Guide</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="sample-parts.html">Sample</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <p><span class="muted">Samples:</span><a class="btn" href="sample-parts.html">Parts list</a><a class="btn" href="sample-genryu.en.html">Genryū</a><a class="btn" href="sample-site-tree.en.html">Site tree</a><a class="btn" href="sample-convert.en.html">CSV conversion</a><a class="btn" href="sample-coffee.en.html">Coffee</a><a class="btn" href="sample-flow.en.html">Flow</a></p>
 <p><b>English</b> · <a href="index.ja.html">日本語</a></p>
 <div id="topfig" style="margin:20px 0 4px"></div>
-<p class="muted">The library itself, live on this page — drag the nodes, press play, switch the view (Graph / Cards / Tree / Matrix). For room to play: <a href="playground.html">Playground</a>.</p>
+<p class="muted">The library itself, live on this page — drag the nodes, press play, switch the view (Graph / Cards / Tree / Matrix). For room to play: <a href="https://taisukey.github.io/keifu/playground.html">Playground</a>.</p>
 <h2>## What it is</h2>
 <p>A tiny viewer for relationship data — parts, pages, notes, anything with nodes and edges. Feed it one JSON object and it renders four reading views of the same data: an interactive graph (drag, zoom, five layouts), cards for scanning, a tree for reading structure, and a matrix for exact cross-reading. When the data carries days, a fourth layer appears: the lineage — a timeline with playback, derivation edges, and ghost display for what was superseded.
 No build step, no dependencies, no CDN, no tracking. It runs from a single file, even offline or from file://, and the nodes stay in the DOM as plain SVG.</p>

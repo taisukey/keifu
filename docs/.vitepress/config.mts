@@ -149,7 +149,7 @@ export default defineConfig({
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'Guide', link: '/guide' },
       { text: 'Demo', link: '/demo.html' },
-      { text: 'Editor', link: '/edit.html' },
+      { text: 'Editor', link: 'https://taisukey.github.io/keifu/edit.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],
     sidebar: sidebarByKey
