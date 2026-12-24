@@ -89,7 +89,7 @@ the rule is still the recipe.</p></div>
 <p>Write your data in the keifu format, pick the face that matches the
 purpose — reading on screen, printing, or following the formal conventions —
 and keep the heading, legend and notes with the data. That set is the recipe.</p>
-<p class="muted"><a href="../demo.html">Live demo</a> · <a href="../guide.html">Guide</a> · <a href="../sample-parts.html">Sample: parts catalogue</a></p>
+<p class="muted"><a href="../demo.html">Live demo</a> · <a href="../guide.html">Guide</a> · <a href="../sample-parts.en.html">Sample: parts catalogue</a></p>
 </div>
 </div>
 

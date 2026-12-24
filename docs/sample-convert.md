@@ -274,7 +274,7 @@ seal,シール材,part,締結,2,case,,unpriced,SEL-40,価格は未確認</pre>
    └─ シール材 [SEL-40] ×? (unpriced)</pre>
 <pre><code>npx @taisukey/keifu-tui sample-convert.csv --print
 npx @taisukey/keifu-tui sample-convert.csv --query qty pump</code></pre>
-<footer class="sg-foot">サンプルです。 · <a href="https://github.com/taisukey/keifu">GitHub</a> · 兄弟サンプル：<a href="sample-parts.ja.html">部品表</a> · <a href="sample-genryu.html">源流</a> · <a href="sample-site-tree.html">サイトツリー</a></footer>
+<footer class="sg-foot">サンプルです。 · <a href="https://github.com/taisukey/keifu">GitHub</a> · 兄弟サンプル：<a href="sample-parts.html">部品表</a> · <a href="sample-genryu.html">源流</a> · <a href="sample-site-tree.html">サイトツリー</a></footer>
 </div>
 </div>
 

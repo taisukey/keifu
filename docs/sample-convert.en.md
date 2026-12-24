@@ -274,7 +274,7 @@ seal,Sealing material,part,Fasteners,2,case,,unpriced,SEL-40,Price not confirmed
    └─ Sealing material [SEL-40] ×? (unpriced)</pre>
 <pre><code>npx @taisukey/keifu-tui sample-convert.en.csv --print
 npx @taisukey/keifu-tui sample-convert.en.csv --query qty pump</code></pre>
-<footer class="sg-foot">A sample. · <a href="https://github.com/taisukey/keifu">GitHub</a> · Sibling samples: <a href="sample-parts.html">Parts list</a> · <a href="sample-genryu.en.html">Genryū</a> · <a href="sample-site-tree.en.html">Site tree</a></footer>
+<footer class="sg-foot">A sample. · <a href="https://github.com/taisukey/keifu">GitHub</a> · Sibling samples: <a href="sample-parts.en.html">Parts list</a> · <a href="sample-genryu.en.html">Genryū</a> · <a href="sample-site-tree.en.html">Site tree</a></footer>
 </div>
 </div>
 

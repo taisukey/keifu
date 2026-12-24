@@ -54,8 +54,8 @@ html[data-mode="system"] { --color-bg:#151516; --color-fg:var(--color-gray100); 
 JavaScriptファイルはひとつ、gzip 28.6 KiB——古いブラウザでも動く（iPad 3 で実機確認）。
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
 <p><span class="muted">触ってみる:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a><a class="btn" href="demo.ja.html">ライブデモ</a><a class="btn" href="https://taisukey.github.io/keifu/edit.ja.html" target="_blank" rel="noreferrer">エディタ</a></p>
-<p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.ja.html">サンプル</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
-<p><span class="muted">サンプル:</span><a class="btn" href="sample-parts.ja.html">部品表</a><a class="btn" href="sample-genryu.html">源流</a><a class="btn" href="sample-site-tree.html">サイトツリー</a><a class="btn" href="sample-convert.html">CSV変換</a><a class="btn" href="sample-coffee.html">コーヒー1杯</a><a class="btn" href="sample-flow.html">量の流れ</a></p>
+<p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.html">サンプル</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+<p><span class="muted">サンプル:</span><a class="btn" href="sample-parts.html">部品表</a><a class="btn" href="sample-genryu.html">源流</a><a class="btn" href="sample-site-tree.html">サイトツリー</a><a class="btn" href="sample-convert.html">CSV変換</a><a class="btn" href="sample-coffee.html">コーヒー1杯</a><a class="btn" href="sample-flow.html">量の流れ</a></p>
 <p><a href="index.html">English</a> · <b>日本語</b></p>
 <div id="topfig" style="margin:20px 0 4px"></div>
 <p class="muted">このページで実際に動いている、ライブラリそのものです — ノードを引っ張り、再生を押し、見方（グラフ／カード／ツリー／行列）を切り替えてみてください。広い場所で遊ぶなら:<a href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a>。</p>
