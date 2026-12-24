@@ -40,3 +40,6 @@
 .vp-doc .sheet p.note{ font-size:13px; line-height:1.9; margin:6px 0 0; }
 .vp-doc .sheet .src{ font-size:11px; color:#555; margin-top:14px; text-align:right; }
 .vp-doc .sheet a:hover{ background:none; color:inherit; }
+/* language switcher at the top of the sidebar */
+.side-lang{ padding:0 0 6px; }
+.side-lang .pair-link{ margin:0; }

@@ -2,39 +2,46 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
-const { page } = useData()
+const { page, theme } = useData()
 
-// Filename-pair language scheme (no locale routing, URLs unchanged).
-// Default: guide.md (EN) <-> guide.ja.md (JA).
-// Inverted stems (the sample pages): sample-coffee.md (JA) <-> sample-coffee.en.md (EN).
-const INVERTED = ['sample-coffee', 'sample-convert', 'sample-flow', 'sample-genryu', 'sample-site-tree']
+// Language switcher for the filename-pair scheme (no locale routing,
+// URLs unchanged). Which languages the current page exists in comes from
+// theme.langMap, which config.mts builds from the actual source files —
+// only languages whose file is really there are offered, so a page with
+// no pair (e.g. theming-recipes, English only) shows its own language
+// alone instead of a dead link.
+type LangMap = Record<string, { en?: string; ja?: string }>
+const LABELS = { en: 'English', ja: '日本語' } as const
 
-const pair = computed(() => {
+const entries = computed(() => {
   const rel = page.value.relativePath
-  const suffixed = rel.match(/^(.*)\.(ja|en)\.md$/)
-  let current: 'en' | 'ja'
-  let pairRel: string
-  if (suffixed) {
-    current = suffixed[2] as 'en' | 'ja'
-    pairRel = suffixed[1] + '.md'
-  } else {
-    const stem = rel.replace(/\.md$/, '')
-    const name = stem.split('/').pop() as string
-    if (INVERTED.includes(name)) {
-      current = 'ja'
-      pairRel = stem + '.en.md'
-    } else {
-      current = 'en'
-      pairRel = stem + '.ja.md'
+  const map = (theme.value as { langMap?: LangMap }).langMap ?? {}
+  for (const langs of Object.values(map)) {
+    for (const lang of ['en', 'ja'] as const) {
+      if (langs[lang] === rel) {
+        return (['en', 'ja'] as const)
+          .filter((l) => langs[l])
+          .map((l) => ({
+            lang: l,
+            label: LABELS[l],
+            current: l === lang,
+            href: withBase(
+              '/' + (langs[l] as string).replace(/\.md$/, '.html')
+            )
+          }))
+      }
     }
   }
-  return { current, href: withBase('/' + pairRel.replace(/\.md$/, '.html')) }
+  return []
 })
 </script>
 
 <template>
-  <p class="pair-link">
-    <template v-if="pair.current === 'en'"><b>English</b> · <a :href="pair.href">日本語</a></template>
-    <template v-else><a :href="pair.href">English</a> · <b>日本語</b></template>
+  <p v-if="entries.length" class="pair-link">
+    <template v-for="(e, i) in entries" :key="e.lang">
+      <span v-if="i"> · </span
+      ><b v-if="e.current">{{ e.label }}</b
+      ><a v-else :href="e.href">{{ e.label }}</a>
+    </template>
   </p>
 </template>
