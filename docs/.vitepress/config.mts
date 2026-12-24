@@ -140,6 +140,19 @@ export default defineConfig({
       }
     ]
   ],
+  // Per-page <html lang>: the SSG template stamps the site-wide lang
+  // on every page, so rewrite it here from the same langMap the
+  // sidebars and switcher are built from (transformHtml receives the
+  // page's own data). English pages get "en", Japanese pages "ja".
+  transformHtml(code, _id, ctx) {
+    const rel = ctx.pageData.relativePath
+    let lang = 'en'
+    for (const langs of Object.values(langMap)) {
+      if (langs.ja === rel) { lang = 'ja'; break }
+      if (langs.en === rel) { lang = 'en'; break }
+    }
+    return code.replace('<html lang="en-US"', `<html lang="${lang}"`)
+  },
   themeConfig: {
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg' },
     search: { provider: 'local' },
@@ -178,6 +191,12 @@ export default defineConfig({
           find: /^.*\/VPNavBarMenu\.vue$/,
           replacement: fileURLToPath(
             new URL('./theme/NavBarMenu.vue', import.meta.url)
+          )
+        },
+        {
+          find: /^.*\/VPSidebar\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/VPSidebar.vue', import.meta.url)
           )
         },
         {
