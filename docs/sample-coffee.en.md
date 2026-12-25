@@ -64,8 +64,8 @@ html.dark .sg-note { color:#b9b9be; }
 .pg-sample-coffee-en .col > *:nth-child(7), .pg-sample-coffee-en .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-sample-coffee-en .col > *:nth-child(8), .pg-sample-coffee-en .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-sample-coffee-en .col > *:nth-child(n+9), .pg-sample-coffee-en .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-sample-coffee-en #app { background:#fffdf8; border:1px solid #e7dcc8; border-radius:16px; padding:18px 14px 10px; }
-html.dark .pg-sample-coffee-en #app { background:#fbfbfc; border-color:#333336; }
+.pg-sample-coffee-en #kf-app { background:#fffdf8; border:1px solid #e7dcc8; border-radius:16px; padding:18px 14px 10px; }
+html.dark .pg-sample-coffee-en #kf-app { background:#fbfbfc; border-color:#333336; }
 .pg-sample-coffee-en table.u { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0 4px; }
 .pg-sample-coffee-en table.u th, .pg-sample-coffee-en table.u td { border:1px solid #e2e2e6; padding:6px 10px; text-align:left; }
 .pg-sample-coffee-en table.u th { background:#f3e7d3; color:#6b4226; }
@@ -97,7 +97,7 @@ html.dark .pg-sample-coffee-en [style*="color:#6b4226"] { color:#e8c9a0 !importa
 <li>From picking to the cup: about half a year. In your own hands: about 15 minutes.</li>
 <li>Press a box in the chart to see that step's breakdown (amount, money, time).</li>
 </ul>
-<div id="app"></div>
+<div id="kf-app"></div>
 <p class="muted" id="msg">Press a box to see that step's breakdown.</p>
 <h3 style="color:#6b4226">The breakdown - grams, yen, minutes</h3>
 <table class="u">

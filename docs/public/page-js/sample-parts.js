@@ -10,7 +10,7 @@ fetch("sample-parts.json")
   .then(function (data) {
     document.getElementById("msg").textContent =
       data.nodes.length + " parts, " + data.edges.length + " edges — served from sample-parts.json";
-    handle = keifu.mount(document.getElementById("app"), data, {
+    handle = keifu.mount(document.getElementById("kf-app"), data, {
       renderDetail: function (n, d) {
         var m = n.meta || {};
         return "<div class='kf-detail'><h4>" + esc(m.code || n.id) + " — " + esc(n.label) + "</h4>" +

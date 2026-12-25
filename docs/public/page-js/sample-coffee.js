@@ -20,7 +20,7 @@ var DATA = {
   ]
 };
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\"/g,"&quot;");}
-var handle = keifu.mount(document.getElementById("app"), DATA, {
+var handle = keifu.mount(document.getElementById("kf-app"), DATA, {
   layout: "hierarchy",
   renderDetail: function(n, d){
     var m = n.meta || {};

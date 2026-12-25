@@ -14,8 +14,8 @@ title: "keifu recipe — people: one family, three faces"
 .pg-recipes-people-ja button.preset[aria-pressed="true"] { border-color:#ffff00; color:#ffff00; }
 .pg-recipes-people-ja .selchip { border:1px solid #39415a; border-radius:999px; padding:3px 12px; color:#8a93a5; }
 .pg-recipes-people-ja .selchip b { color:#ffff00; font-weight:normal; }
-.pg-recipes-people-ja #app { position:relative; width:100vw; height:calc(100vh - 118px); }
-.pg-recipes-people-ja #app svg.dissolve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.pg-recipes-people-ja #kf-app { position:relative; width:100vw; height:calc(100vh - 118px); }
+.pg-recipes-people-ja #kf-app svg.dissolve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pg-recipes-people-ja .col > *:nth-child(2), .pg-recipes-people-ja .sheet > *:nth-child(2) { animation-delay: .04s; }
@@ -26,7 +26,7 @@ title: "keifu recipe — people: one family, three faces"
 .pg-recipes-people-ja .col > *:nth-child(7), .pg-recipes-people-ja .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-recipes-people-ja .col > *:nth-child(8), .pg-recipes-people-ja .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-recipes-people-ja .col > *:nth-child(n+9), .pg-recipes-people-ja .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
-.pg-recipes-people-ja #app { width: 100%; height: calc(100vh - 260px); min-height: 420px; }
+.pg-recipes-people-ja #kf-app { width: 100%; height: calc(100vh - 260px); min-height: 420px; }
 .pg-recipes-people-ja .kflogo-d { display: block; }
 </style>
 
@@ -41,7 +41,7 @@ title: "keifu recipe — people: one family, three faces"
     <span class="selchip">選択中：<b id="selName">なし</b></span><span class="sign"><a href="./index.ja.html" style="color:inherit">← recipes</a> · data: <a href="people-data.json" style="color:inherit">people-data.json</a></span>
   </div>
 </header>
-<div id="app"></div>
+<div id="kf-app"></div>
 </div>
 
 <PageScript src="/page-js/recipes-people-ja.js" :deps="['/keifu.js']" />

@@ -56,7 +56,7 @@ html.dark .pg-sample-parts .kflogo-d { display: block; }
 <button class="chip" data-phase="proto" aria-pressed="false">proto</button>
 <button class="chip" data-phase="verify" aria-pressed="false">verify</button>
 </p>
-<div class="box" id="app"></div>
+<div class="box" id="kf-app"></div>
 <p class="muted" id="msg">loading sample-parts.json…</p>
 <h2>## Parts (host UI → handle.focus / select)</h2>
 <div class="cards" id="cards"></div>

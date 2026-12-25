@@ -90,7 +90,7 @@ html.dark .pg-sample-flow-en #textFace { color:#2a2a2c; }
 <li>All data is fictional. No real data is included.</li>
 </ul>
 </div>
-<div id="stage"><div id="app"></div>
+<div id="stage"><div id="kf-app"></div>
 <p style="font-size:12px;color:#666;line-height:1.8;margin-top:12px"><span style="display:inline-block;width:22px;height:9px;border-radius:2px;vertical-align:middle;margin:0 4px 0 0;background:#2e7d6b"></span>Answered by cache<span style="display:inline-block;width:22px;height:9px;border-radius:2px;vertical-align:middle;margin:0 4px 0 10px;background:#e8a100"></span>Sent to the model<span style="display:inline-block;width:22px;height:9px;border-radius:2px;vertical-align:middle;margin:0 4px 0 10px;background:#c0392b"></span>Errors<span style="display:inline-block;width:22px;height:9px;border-radius:2px;vertical-align:middle;margin:0 4px 0 10px;background:repeating-linear-gradient(45deg,#f3d9d7 0 3px,#c0392b 3px 4px)"></span>A striped band with "?" = the quantity is not known yet (missing). Its thickness is nominal only, and it is not counted into the total.</p>
 </div>
 <div class="col">

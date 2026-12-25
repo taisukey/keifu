@@ -31,7 +31,7 @@ var DATA = { nodes: [
   {from:"model", to:"ok", qty:28, day:1, meta:{dayLabel:"今週（平均）"}},
   {from:"model", to:"err", missing:"unknown", day:1, meta:{dayLabel:"今週（平均）"}}
 ] };
-keifu.mount(document.getElementById("app"), DATA, { view: "flow" });
+keifu.mount(document.getElementById("kf-app"), DATA, { view: "flow" });
 
 ;
 

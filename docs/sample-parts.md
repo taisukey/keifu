@@ -56,7 +56,7 @@ html.dark .pg-sample-parts-ja .kflogo-d { display: block; }
 <button class="chip" data-phase="proto" aria-pressed="false">試作</button>
 <button class="chip" data-phase="verify" aria-pressed="false">検証</button>
 </p>
-<div class="box" id="app"></div>
+<div class="box" id="kf-app"></div>
 <p class="muted" id="msg">sample-parts.json を読み込み中…</p>
 <h2>## 部品（ホスト UI → handle.focus / select）</h2>
 <div class="cards" id="cards"></div>
