@@ -2,8 +2,6 @@
 title: "keifu — editing by text"
 ---
 
-An open-source library from [studiotico.com](https://studiotico.com/)
-
 # Editing keifu by text
 
 Three notations in, one JSON out. You write text, keifu draws — and refuses text it cannot read instead of guessing.

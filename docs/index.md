@@ -45,7 +45,6 @@ html.dark .pg-index .kflogo-d { display: block; }
 
 <div class="pg pg-index">
 <div class="col">
-<p class="muted" style="margin-top:14px">An open-source library from <a href="https://studiotico.com/">studiotico.com</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu</h1>
 <p>One JSON in — graph, cards, tree and matrix out, lineage included.

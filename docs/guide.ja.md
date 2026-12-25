@@ -2,8 +2,6 @@
 title: "keifu — テキストで編集する"
 ---
 
-[studiotico.com](https://studiotico.com/) が公開するオープンソースライブラリ
-
 # テキストでkeifuを編集する
 
 3つの記法を入れると、JSONひとつが出てきます。あなたがテキストを書き、keifuが描く — 読めないテキストは推測せずに拒否します。

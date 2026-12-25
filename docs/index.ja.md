@@ -45,7 +45,6 @@ html.dark .pg-index-ja .kflogo-d { display: block; }
 
 <div class="pg pg-index-ja">
 <div class="col">
-<p class="muted" style="margin-top:14px"><a href="https://studiotico.com/">studiotico.com</a> が公開するオープンソースライブラリ</p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu</h1>
 <p>JSONひとつを入れる — グラフ、カード、ツリー、行列が出てくる。系譜も込み。
