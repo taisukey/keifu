@@ -38,7 +38,6 @@ html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rg
 
 <div class="col">
 <p class="muted"><a href="../">keifu</a> / recipes</p>
-<p><b>English</b> · <a href="index.ja.html">日本語</a></p>
 <h1># Recipes</h1>
 <p>A recipe is not a library. It is a document: one dataset, plus the heading,
 legend and notes that make it readable for a purpose. The grammar stays the

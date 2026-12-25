@@ -83,7 +83,6 @@ html.dark .pg-sample-flow #textFace { color:#2a2a2c; }
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><b>日本語</b> · <a href="sample-flow.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h2>量の流れ（Flow）— 帯の太さが、そのまま量</h2>
 <ul class="sg-note">

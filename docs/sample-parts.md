@@ -49,7 +49,6 @@ html.dark .pg-sample-parts-ja .kflogo-d { display: block; }
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — サンプル: データベースから作る部品カタログ</h1>
 <p class="muted">小さな製品ページに keifu を埋め込む実例です。部品カタログや BOM 画面で行うのと同じ形になります。要点はデータの流れにあります。SQLite データベース（<a href="sample-parts.db" target="_blank" rel="noreferrer">sample-parts.db</a>）を短いスクリプト（<a href="sample-parts.py" target="_blank" rel="noreferrer">sample-parts.py</a>）で JSON（<a href="sample-parts.json">sample-parts.json</a>）に書き出し、このページがその JSON を取得して <b>keifu.mount</b> に渡します。グラフの周りにあるもの — フェーズのチップ、カード、詳細リンク — はすべて、ハンドルを操作するだけの素のホスト UI です。</p>
-<p><a href="sample-parts.en.html">English</a> · <b>日本語</b></p>
 <h2>## フェーズフィルタ（ホスト UI → handle.filter）</h2>
 <p>
 <button class="chip" data-phase="" aria-pressed="true">すべてのフェーズ</button>

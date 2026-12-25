@@ -90,7 +90,6 @@ html.dark .pg-sample-coffee [style*="color:#6b4226"] { color:#e8c9a0 !important;
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><b>日本語</b> · <a href="sample-coffee.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <img src="./public/coffee.webp" alt="朝の光の中で、コーヒー1杯と生豆の袋と手挽きミル" style="display:block;width:100%;height:auto;border-radius:16px;margin:18px 0 6px">
 <h2 style="color:#6b4226">コーヒー1杯の来歴 — 豆から、カップまで</h2>

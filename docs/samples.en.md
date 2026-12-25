@@ -74,7 +74,6 @@ html.dark .pg-samples-en .kflogo-d { display:block; }
 <h1># keifu samples — reading lineages in the units of daily life</h1>
 <p>A keifu (lineage) is a small grammar for tracing what something is made of, as a tree. It does not need machinery to be useful. The price of a set of camera gear, the cost of one cup of coffee, the ingredients of tonight's curry, the parts of a small pump — each one reads in the same shape, down to how much, how many, and what is still unknown.</p>
 <p class="note">Note: every item, price and amount on this page is fictional sample data, not a real product or price. The photographs are images of the subjects.</p>
-<p><b>English</b> · <a href="samples.html">日本語</a></p>
 <div class="cards">
 <a class="card" href="#camera"><img src="./public/samples-camera.webp" alt="Camera lenses lined up on a wooden desk"><b>Camera gear</b><span>Unit: yen</span><span class="ctot" id="ctot-camera">Loading…</span></a>
 <a class="card" href="#coffee"><img src="./public/samples-coffee.webp" alt="Coffee being poured into a cup, with coffee beans"><b>One cup of coffee</b><span>Unit: yen</span><span class="ctot" id="ctot-coffee">Loading…</span></a>

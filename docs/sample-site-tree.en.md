@@ -102,7 +102,6 @@ html.dark .pg-sample-site-tree-en img { border-color:var(--color-line-soft); }
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><a href="sample-site-tree.html">日本語</a> · <b>English</b> · <a href="./">keifu</a></p>
 <h1>Site tree — one map, three views</h1>
 <ul class="note">
 <li>A sample that shows a site's structure in three views — tree, graph and cards. It is the same component used on the Studio Tico site and portal, packaged so you can copy it.</li><li>The data is a fictional workshop site (atelier.example). It is not a real site.</li><li>Single file, zero dependencies. Copy this page's source and replace the tree items and link targets with your own.</li>

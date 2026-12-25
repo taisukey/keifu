@@ -90,7 +90,6 @@ html.dark .pg-sample-coffee-en [style*="color:#6b4226"] { color:#e8c9a0 !importa
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><b>English</b> · <a href="sample-coffee.html">日本語</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <img src="./public/coffee.webp" alt="A cup of coffee, a sack of green beans and a hand grinder in morning light" style="display:block;width:100%;height:auto;border-radius:16px;margin:18px 0 6px">
 <h2 style="color:#6b4226">The lineage of a cup of coffee - from bean to cup</h2>

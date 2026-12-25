@@ -74,7 +74,6 @@ html.dark .pg-samples .kflogo-d { display:block; }
 <h1># keifu サンプル集 — 生活の単位で読む系譜</h1>
 <p>系譜（けいふ）は、ものごとの内訳を木の形でたどるための小さな文法です。難しい機械の話でなくても使えます。カメラ機材の値段、コーヒー1杯の原価、今夜のカレーの材料、小さなポンプの部品——どれも「いくら・どれだけ・あと何が分からないか」まで、同じ形で読めます。</p>
 <p class="note">ご注意：登場する品目・値段・分量はすべて架空の見本データで、実在の製品や価格ではありません。写真は題材のイメージです。</p>
-<p><a href="samples.en.html">English</a> · <b>日本語</b></p>
 <div class="cards">
 <a class="card" href="#camera"><img src="./public/samples-camera.webp" alt="木の机に並んだカメラレンズ"><b>カメラ機材</b><span>単位は「円」</span><span class="ctot" id="ctot-camera">読み込み中…</span></a>
 <a class="card" href="#coffee"><img src="./public/samples-coffee.webp" alt="カップに注がれるコーヒーとコーヒー豆"><b>コーヒー1杯</b><span>単位は「円」</span><span class="ctot" id="ctot-coffee">読み込み中…</span></a>

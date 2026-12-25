@@ -86,7 +86,6 @@ html.dark .pg-sample-genryu select { background-image:url("data:image/svg+xml,%3
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><b>日本語</b> · <a href="sample-genryu.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h2>源流（genryū）— 影響の来歴を辿る<span class="badge" id="badge">源流: ステップ4</span></h2>
 <ul class="sg-note">

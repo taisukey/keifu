@@ -83,7 +83,6 @@ html.dark .pg-sample-flow-en #textFace { color:#2a2a2c; }
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><a href="sample-flow.html">日本語</a> · <b>English</b> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h2>Flow — the band's thickness is the quantity itself</h2>
 <ul class="sg-note">

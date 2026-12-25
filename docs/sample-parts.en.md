@@ -49,7 +49,6 @@ html.dark .pg-sample-parts .kflogo-d { display: block; }
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — sample: a parts catalogue from a database</h1>
 <p class="muted">A worked example of embedding keifu in a small product page, the way a parts catalogue or a BOM screen would. The data path is the point: a SQLite database (<a href="sample-parts.db" target="_blank" rel="noreferrer">sample-parts.db</a>) is exported by a short script (<a href="sample-parts.py" target="_blank" rel="noreferrer">sample-parts.py</a>) to JSON (<a href="sample-parts.json">sample-parts.json</a>), and this page fetches the JSON and hands it to <b>keifu.mount</b>. Everything around the graph — the phase chips, the cards, the detail links — is plain host UI driving the handle.</p>
-<p><b>English</b> · <a href="sample-parts.html">日本語</a></p>
 <h2>## Phase filter (host UI → handle.filter)</h2>
 <p>
 <button class="chip" data-phase="" aria-pressed="true">all phases</button>

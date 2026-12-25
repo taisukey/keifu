@@ -72,7 +72,6 @@ html.dark .pg-sample-convert-en .tree li, html.dark .pg-sample-convert-en .tree 
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><a href="sample-convert.html">日本語</a> · <b>English</b> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:0 0 14px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:0 0 14px" aria-hidden="true">
 <h2>From CSV to a lineage — a parent–child table, converted</h2>
 <ul class="sg-note">

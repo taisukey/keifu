@@ -72,7 +72,6 @@ html.dark .pg-sample-convert .tree li, html.dark .pg-sample-convert .tree p { co
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><b>日本語</b> · <a href="sample-convert.en.html">English</a> · <a href="./">keifu</a></p>
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:0 0 14px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:0 0 14px" aria-hidden="true">
 <h2>CSV から系譜へ — 親子表の変換例</h2>
 <ul class="sg-note">

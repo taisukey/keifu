@@ -102,7 +102,6 @@ html.dark .pg-sample-site-tree img { border-color:var(--color-line-soft); }
 <div class="col">
 <div class="sg-head">
 </div>
-<p class="sg-lang"><b>日本語</b> · <a href="sample-site-tree.en.html">English</a> · <a href="./">keifu</a></p>
 <h1>サイトツリー — 1つの地図、3つの見せ方</h1>
 <ul class="note">
 <li>自分のサイトの構成を、ツリー／グラフ／カードの3つの見せ方で出す見本です。Studio Tico のサイトとポータルで実際に使っている部品を、写して使える形にしました。</li><li>データはすべて架空の工房サイト（atelier.example）です。実在のサイトではありません。</li><li>単一ファイル・依存ゼロ。このページのソースを写し、ツリーの項目とリンク先を自分のサイトに差し替えるだけで使えます。</li>
