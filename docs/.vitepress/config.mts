@@ -90,6 +90,7 @@ const sidebarJa = [
       { text: '文法', link: '/grammar.ja' },
       { text: '変換', link: '/converters.ja' },
       { text: '適合', link: '/conformance.ja' },
+      { text: 'テーマのレシピ', link: '/theming-recipes.ja' },
       { text: '見本', link: '/samples' },
       { text: 'コーヒー・試作事例', link: '/sample-coffee-touch' }
     ]
