@@ -27,6 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Install docs dependencies (the e2e server builds the site)
+        run: npm install --prefix docs
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright

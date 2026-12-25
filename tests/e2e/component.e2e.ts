@@ -1,9 +1,9 @@
 import { test } from '@e2e-dev/web';
 import { expect } from 'e2e';
 
-test.describe('keifu demo page', () => {
+test.describe('keifu component recipe page', () => {
   test.beforeEach(async ({ app }) => {
-    await app.open('/demo.html');
+    await app.open('/keifu/recipes/component.html');
   });
 
   test('draws the BOM graph on open', async ({ browser }) => {
@@ -31,9 +31,10 @@ test.describe('keifu demo page', () => {
     await expect(browser.locator('#bom').getByText('ENG-000')).toBeVisible();
   });
 
-  test('mode button cycles the color mode', async ({ screen, browser }) => {
-    await screen.getByRole('button', 'mode: system').tap();
+  test('export DOT writes the graph as DOT text', async ({ screen, browser }) => {
+    await screen.getByRole('button', 'export DOT').tap();
 
-    await expect(browser.locator('#modeBtn')).not.toContainText('mode: system');
+    await expect(browser.locator('#c1Out')).toBeVisible();
+    await expect(browser.locator('#c1Out')).toContainText('digraph');
   });
 });
