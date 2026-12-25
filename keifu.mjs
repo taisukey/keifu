@@ -89,7 +89,7 @@
         e + (e === 1 ? " edge" : " edges") + " · " +
         d + (d === 1 ? " day" : " days");
     },
-    layoutForce: "Spread", layoutHierarchy: "Hierarchy", layoutTimeline: "Time", layoutLayered: "Layers", layoutPlaced: "Placed",
+    layoutForce: "Spread", layoutHierarchy: "Hierarchy", layoutTimeline: "Time", layoutLayered: "Layers", layoutPlaced: "Placed", layoutLabel: "Layout",
     depth: "Depth", depthAll: "All"
   };
   var PALETTE = ["#d97706", "#2563eb", "#dc2626", "#059669", "#7c3aed", "#0891b2", "#be185d", "#65a30d"];
@@ -405,15 +405,18 @@
       b.addEventListener("click", function () { setView(pair[0]); });
       viewBtns[pair[0]] = b; (stripViews || bar).appendChild(b);
     });
-    var layBtns = {};
     var layGrp = document.createElement("span"); layGrp.className = "kf-laygrp";
+    var laySel = document.createElement("select");
+    laySel.className = "kf-layout";
+    laySel.setAttribute("aria-label", S.layoutLabel);
     [["force", S.layoutForce], ["hierarchy", S.layoutHierarchy], ["timeline", S.layoutTimeline], ["layered", S.layoutLayered], ["placed", S.layoutPlaced]].forEach(function (pair) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = pair[1];
-      b.setAttribute("aria-pressed", state.layout === pair[0] ? "true" : "false");
-      b.addEventListener("click", function () { applyLayout(pair[0]); });
-      layBtns[pair[0]] = b; layGrp.appendChild(b);
+      var o = document.createElement("option");
+      o.value = pair[0]; o.textContent = pair[1];
+      laySel.appendChild(o);
     });
+    laySel.value = state.layout;
+    laySel.addEventListener("change", function () { applyLayout(laySel.value); });
+    layGrp.appendChild(laySel);
     layGrp.style.display = state.view === "graph" ? "" : "none";
     (stripLay || bar).appendChild(layGrp);
     var fitBtn = document.createElement("button");
@@ -557,7 +560,7 @@
     function applyLayout(name) {
       if (["force", "hierarchy", "timeline", "layered", "placed"].indexOf(name) < 0) return;
       state.layout = name;
-      Object.keys(layBtns).forEach(function (k) { layBtns[k].setAttribute("aria-pressed", k === name ? "true" : "false"); });
+      laySel.value = name;
       if (state.view === "graph") renderBody();
     }
     function setView(v) {

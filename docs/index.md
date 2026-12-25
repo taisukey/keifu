@@ -17,6 +17,7 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-index p { margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
 .pg-index .btn { display:inline-block; border:1px solid var(--color-fg); padding:6px 14px; text-decoration:none; margin:0 8px 8px 0; }
 .pg-index .btn:hover { background:var(--hl); color:#000; border-color:var(--hl); }
+.pg-index .btnsel { font:inherit; padding:6px 10px; border:1px solid var(--color-fg); background:transparent; color:inherit; margin:0 8px 8px 0; cursor:pointer; }
 .pg-index .card { border:1px solid var(--color-line); padding:10px 14px; margin:0 0 10px; }
 .pg-index .card b { display:block; }
 .pg-index .card span { color:var(--color-fg3); }
@@ -52,8 +53,7 @@ One JavaScript file, 28.6 KiB gzipped — runs in old browsers too (verified on 
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
 <p><span class="muted">Try it:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">Playground</a><a class="btn" href="demo.html">Live demo</a><a class="btn" href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a></p>
 <p><span class="muted">Read:</span><a class="btn" href="guide.html">Guide</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="sample-parts.en.html">Sample</a></p>
-<p><span class="muted">Samples:</span><a class="btn" href="samples.en.html">Collection</a><a class="btn" href="sample-parts.en.html">Parts list</a><a class="btn" href="sample-genryu.en.html">Genryū</a><a class="btn" href="sample-site-tree.en.html">Site tree</a><a class="btn" href="sample-convert.en.html">CSV conversion</a><a class="btn" href="sample-coffee.en.html">Coffee</a><a class="btn" href="sample-flow.en.html">Flow</a></p>
-<p><b>English</b> · <a href="index.ja.html">日本語</a></p>
+<p><span class="muted">Samples:</span><select class="btnsel" aria-label="Samples" onchange="if(this.value){location.href=this.value}"><option value="" selected>Choose…</option><option value="samples.en.html">Collection</option><option value="sample-parts.en.html">Parts list</option><option value="sample-genryu.en.html">Genryū</option><option value="sample-site-tree.en.html">Site tree</option><option value="sample-convert.en.html">CSV conversion</option><option value="sample-coffee.en.html">Coffee</option><option value="sample-flow.en.html">Flow</option></select></p>
 <div id="topfig" style="margin:20px 0 4px"></div>
 <p class="muted">The library itself, live on this page — drag the nodes, press play, switch the view (Graph / Cards / Tree / Matrix). For room to play: <a href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">Playground</a>.</p>
 <h2>## What it is</h2>

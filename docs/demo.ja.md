@@ -44,7 +44,6 @@ html.dark .pg-demo-ja .kflogo-d { display: block; }
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — 抽出されたコンポーネントをライブで</h1>
 
-<p><a href="demo.html">English</a> · <b>日本語</b></p>
 <p class="muted">下の 2 つのマウントは <b>keifu.js</b> だけで描画されています — chatmap から抽出されたコンポーネントです。スクリプトタグ 1 つ、それぞれ JSON オブジェクト 1 つ。ビルドなし、依存関係なし。ソース: このリポジトリの <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a>（このページは同じファイルのコピーを読み込みます）。</p>
 <h2>## 部品表（DAG、数量、共有部品）</h2>
 <p class="muted">v0.2 でプログラマティック API を追加しました。外部から操作できます:</p>

@@ -17,6 +17,7 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-index-ja p { margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
 .pg-index-ja .btn { display:inline-block; border:1px solid var(--color-fg); padding:6px 14px; text-decoration:none; margin:0 8px 8px 0; }
 .pg-index-ja .btn:hover { background:var(--hl); color:#000; border-color:var(--hl); }
+.pg-index-ja .btnsel { font:inherit; padding:6px 10px; border:1px solid var(--color-fg); background:transparent; color:inherit; margin:0 8px 8px 0; cursor:pointer; }
 .pg-index-ja .card { border:1px solid var(--color-line); padding:10px 14px; margin:0 0 10px; }
 .pg-index-ja .card b { display:block; }
 .pg-index-ja .card span { color:var(--color-fg3); }
@@ -52,8 +53,7 @@ JavaScriptファイルはひとつ、gzip 28.6 KiB——古いブラウザでも
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
 <p><span class="muted">触ってみる:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a><a class="btn" href="demo.ja.html">ライブデモ</a><a class="btn" href="https://taisukey.github.io/keifu/edit.ja.html" target="_blank" rel="noreferrer">エディタ</a></p>
 <p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.html">サンプル</a></p>
-<p><span class="muted">サンプル:</span><a class="btn" href="samples.html">サンプル集</a><a class="btn" href="sample-parts.html">部品表</a><a class="btn" href="sample-genryu.html">源流</a><a class="btn" href="sample-site-tree.html">サイトツリー</a><a class="btn" href="sample-convert.html">CSV変換</a><a class="btn" href="sample-coffee.html">コーヒー1杯</a><a class="btn" href="sample-flow.html">量の流れ</a></p>
-<p><a href="index.html">English</a> · <b>日本語</b></p>
+<p><span class="muted">サンプル:</span><select class="btnsel" aria-label="サンプル" onchange="if(this.value){location.href=this.value}"><option value="" selected>選ぶ…</option><option value="samples.html">サンプル集</option><option value="sample-parts.html">部品表</option><option value="sample-genryu.html">源流</option><option value="sample-site-tree.html">サイトツリー</option><option value="sample-convert.html">CSV変換</option><option value="sample-coffee.html">コーヒー1杯</option><option value="sample-flow.html">量の流れ</option></select></p>
 <div id="topfig" style="margin:20px 0 4px"></div>
 <p class="muted">このページで実際に動いている、ライブラリそのものです — ノードを引っ張り、再生を押し、見方（グラフ／カード／ツリー／行列）を切り替えてみてください。広い場所で遊ぶなら:<a href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a>。</p>
 <h2>## これは何か</h2>

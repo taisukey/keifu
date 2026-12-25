@@ -153,12 +153,11 @@ var h3 = keifu.mount(div3, {
   ],
   edges: [{ from: "pa", to: "pb" }, { from: "pa", to: "pc" }]
 }, { layout: "placed" });
-var layBtns = div3.querySelectorAll(".kf-laygrp button");
-check("layout group has 5 buttons", layBtns.length === 5);
-var placedBtn = null;
-layBtns.forEach(function (b) { if (b.textContent === "Placed") placedBtn = b; });
-check("Placed button is present and pressed",
-  !!placedBtn && placedBtn.getAttribute("aria-pressed") === "true");
+var laySel = div3.querySelector(".kf-laygrp select");
+check("layout group is a select with 5 options",
+  !!laySel && laySel.options.length === 5);
+check("Placed layout is the selected option",
+  !!laySel && laySel.value === "placed");
 
 setTimeout(function () {
   var posOf = function (label) {

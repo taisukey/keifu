@@ -44,7 +44,6 @@ html.dark .pg-demo .kflogo-d { display: block; }
 <img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu — the extracted component, live</h1>
 
-<p><b>English</b> · <a href="demo.ja.html">日本語</a></p>
 <p class="muted">The two mounts below are drawn by <b>keifu.js</b> alone — the component extracted from chatmap. One script tag, one JSON object each. No build, no dependencies. Source: <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a> in this repository (this page loads a copy of the same file).</p>
 <h2>## A bill of materials (DAG, quantities, a shared part)</h2>
 <p class="muted">v0.2 adds a programmatic API. Drive it from outside:</p>
