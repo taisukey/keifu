@@ -8,7 +8,6 @@ test.describe('keifu playground page', () => {
 
   test('draws a graph for the starting data', async ({ browser }) => {
     await expect(browser.locator('#view svg')).toBeVisible();
-    await expect(browser.locator('#stats')).toContainText('nodes');
   });
 
   test('Engine BOM preset draws the engine graph', async ({ screen, browser }) => {
@@ -16,6 +15,7 @@ test.describe('keifu playground page', () => {
 
     await expect(browser.locator('#view')).toContainText('ENG-000');
     await expect(browser.locator('#view')).toContainText('Circlip');
+    await expect(browser.locator('#stats')).toContainText('nodes');
   });
 
   test('mode button cycles the color mode', async ({ screen, browser }) => {
