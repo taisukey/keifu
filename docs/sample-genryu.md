@@ -31,7 +31,6 @@ title: "源流（genryū）— keifu サンプル"
 .pg-sample-genryu #colorGui label { margin-right:12px; }
 .pg-sample-genryu #colorGui input[type=color] { border:none; background:none; width:26px; height:20px; vertical-align:middle; cursor:pointer; }
 .pg-sample-genryu #textFace { background:#fff; border:1px solid #e8e8ea; border-radius:16px; padding:16px 20px; color:#2a2a2c; white-space:pre-wrap; overflow-wrap:break-word; }
-.pg-sample-genryu .sg-lang { font-size:13px; margin:0 0 12px; color:#3a3a3c; }
 .pg-sample-genryu .sg-note { font-size:13.5px; line-height:1.75; color:#3a3a3c; margin:0 0 16px; padding-left:18px; }
 .pg-sample-genryu .sg-foot { font-size:12.5px; color:#6b6b70; margin-top:20px; }
 .pg-sample-genryu a { color:inherit; }
@@ -76,7 +75,6 @@ html.dark .pg-sample-genryu .kflogo-d { display: block; }
 /* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
 html.dark .pg-sample-genryu { background:#151516; color:#e8e8ea; }
 html.dark .pg-sample-genryu .sg-note { color:#b9b9be; }
-html.dark .pg-sample-genryu .sg-lang { color:#b9b9be; }
 html.dark .pg-sample-genryu .sg-foot { color:#9a9aa0; }
 html.dark .pg-sample-genryu .badge { color:#e88a7d; border-color:rgba(232,138,125,.55); }
 html.dark .pg-sample-genryu select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8e8ea' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }

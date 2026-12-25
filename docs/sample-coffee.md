@@ -28,7 +28,6 @@ title: "コーヒー1杯の来歴 — keifu 見本"
 .pg-sample-coffee #colorGui label { margin-right:12px; }
 .pg-sample-coffee #colorGui input[type=color] { border:none; background:none; width:26px; height:20px; vertical-align:middle; cursor:pointer; }
 .pg-sample-coffee #textFace { background:#fff; border:1px solid #e8e8ea; border-radius:16px; padding:16px 20px; color:#2a2a2c; white-space:pre-wrap; overflow-wrap:break-word; }
-.pg-sample-coffee .sg-lang { font-size:13px; margin:0 0 12px; color:#3a3a3c; }
 .pg-sample-coffee .sg-note { font-size:13.5px; line-height:1.75; color:#3a3a3c; margin:0 0 16px; padding-left:18px; }
 .pg-sample-coffee .sg-foot { font-size:12.5px; color:#6b6b70; margin-top:20px; }
 .pg-sample-coffee a { color:inherit; }
@@ -81,7 +80,6 @@ html.dark .pg-sample-coffee .kflogo-d { display: block; }
 /* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
 html.dark .pg-sample-coffee { background:#151516; color:#e8e8ea; }
 html.dark .pg-sample-coffee .sg-note { color:#b9b9be; }
-html.dark .pg-sample-coffee .sg-lang { color:#b9b9be; }
 html.dark .pg-sample-coffee .sg-foot { color:#9a9aa0; }
 html.dark .pg-sample-coffee [style*="color:#6b4226"] { color:#e8c9a0 !important; }
 </style>

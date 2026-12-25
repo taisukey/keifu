@@ -22,7 +22,6 @@ title: "keifu サンプル：CSV から系譜へ — 親子表の変換例（架
 .pg-sample-convert .tree>ul { padding-left:0; }
 .pg-sample-convert .tree .qty { color:#6b6b70; font-size:12.5px; margin-left:8px; }
 .pg-sample-convert .tree .miss { color:#a33; font-size:12.5px; margin-left:8px; }
-.pg-sample-convert .sg-lang { font-size:13px; margin:0 0 12px; color:#3a3a3c; }
 .pg-sample-convert .sg-note { font-size:13.5px; line-height:1.75; color:#3a3a3c; margin:0 0 16px; padding-left:18px; }
 .pg-sample-convert .sg-foot { font-size:12.5px; color:#6b6b70; margin-top:20px; }
 .pg-sample-convert a { color:inherit; }
@@ -62,7 +61,6 @@ html.dark .pg-sample-convert .kflogo-d { display: block; }
 /* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
 html.dark .pg-sample-convert { background:#151516; color:#e8e8ea; }
 html.dark .pg-sample-convert .sg-note { color:#b9b9be; }
-html.dark .pg-sample-convert .sg-lang { color:#b9b9be; }
 html.dark .pg-sample-convert .sg-foot { color:#9a9aa0; }
 html.dark .pg-sample-convert .tree { color:#2a2a2c; }
 html.dark .pg-sample-convert .tree li, html.dark .pg-sample-convert .tree p { color:#2a2a2c; }

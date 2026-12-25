@@ -28,7 +28,6 @@ title: "Flow — a keifu sample"
 .pg-sample-flow-en #colorGui label { margin-right:12px; }
 .pg-sample-flow-en #colorGui input[type=color] { border:none; background:none; width:26px; height:20px; vertical-align:middle; cursor:pointer; }
 .pg-sample-flow-en #textFace { background:#fff; border:1px solid #e8e8ea; border-radius:16px; padding:16px 20px; }
-.pg-sample-flow-en .sg-lang { font-size:13px; margin:0 0 12px; color:#3a3a3c; }
 .pg-sample-flow-en .sg-note { font-size:13.5px; line-height:1.75; color:#3a3a3c; margin:0 0 16px; padding-left:18px; }
 .pg-sample-flow-en .sg-foot { font-size:12.5px; color:#6b6b70; margin-top:20px; }
 .pg-sample-flow-en a { color:inherit; }
@@ -74,7 +73,6 @@ html.dark .pg-sample-flow-en .kflogo-d { display: block; }
 /* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
 html.dark .pg-sample-flow-en { background:#151516; color:#e8e8ea; }
 html.dark .pg-sample-flow-en .sg-note { color:#b9b9be; }
-html.dark .pg-sample-flow-en .sg-lang { color:#b9b9be; }
 html.dark .pg-sample-flow-en .sg-foot { color:#9a9aa0; }
 html.dark .pg-sample-flow-en #textFace { color:#2a2a2c; }
 </style>
