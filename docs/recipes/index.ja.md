@@ -73,11 +73,15 @@ html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rg
 その最たるもの — では、流量は根の qty を辺ごとに掛け下ろし、親ごとに
 合計したもの、帯の太さは流量に比例します。描き手は 0.20.0 から追加ファイル keifu-sankey.js として同梱されています。
 規則がレシピであることに変わりはありません。</p></div>
+<div class="face"><b><a href="component.ja.html">コンポーネント — ライブラリその物をボタンで駆動</a></b><span class="ja">コンポーネント（ライブラリその物をボタンで駆動）</span>
+<p>データのレシピではない。抽出されたコンポーネントに、ハンドルへの
+ボタン（focus、filter、collapse、書き出し）を付けたもの。カスタム描画、
+トーンとテーマ、ホスト側からの時間の駆動もここにある。</p></div>
 <h2>## 自分のレシピを作るには</h2>
 <p>データを keifu の形式で書き、目的に合う顔（画面で読む、印刷する、
 正式な様式に沿う）を選び、見出し・凡例・注記をデータと一緒に保つ。
 その一式がレシピです。</p>
-<p class="muted"><a href="../demo.html">ライブデモ</a> · <a href="../guide.html">ガイド</a> · <a href="../sample-parts.html">サンプル：部品カタログ</a></p>
+<p class="muted"><a href="component.ja.html">コンポーネント</a> · <a href="../guide.html">ガイド</a> · <a href="../sample-parts.html">サンプル：部品カタログ</a></p>
 </div>
 </div>
 

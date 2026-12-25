@@ -86,28 +86,6 @@ document.getElementById("bShare").onclick = function () {
   }
 };
 if (location.hash.indexOf("#d=") === 0) log("共有リンクのデータを表示しています");
-keifu.mount(document.getElementById("lin"), {
-  nodes: [
-    {id:"v1", label:"Draft A", kind:"design", group:"design", day:0},
-    {id:"v2", label:"Draft B", kind:"design", group:"design", day:1},
-    {id:"old", label:"Draft A'", kind:"design", group:"design", day:1, superseded:true},
-    {id:"fin", label:"Final", kind:"design", group:"design", day:2}
-  ],
-  edges: [
-    {from:"v1", to:"v2", type:"derive", day:1},
-    {from:"v1", to:"old", type:"derive", day:1},
-    {from:"v2", to:"fin", type:"derive", day:2}
-  ],
-  dates: ["2026-02-01","2026-02-02","2026-02-03"],
-  events: [
-    {day:0, text:"First draft"},
-    {day:1, text:"Diverged into two drafts"},
-    {day:2, text:"Converged on the final"}
-  ]
-}, {});
-
-;
-
 var custom = keifu.mount(document.getElementById("custom"), {
   nodes: [
     {id:"proj", label:"Project", kind:"root", group:"bom", day:0, meta:{role:"Project root", url:"https://github.com/taisukey/keifu"}},
@@ -161,48 +139,6 @@ document.getElementById("bThemePaper").onclick = function () {
   });
 };
 document.getElementById("bThemeOff").onclick = function () { custom.setTheme(null); };
-
-;
-
-var mmHandle = null;
-function renderMm() {
-  var data = keifu.fromMermaid(document.getElementById("mmText").value);
-  var msg = document.getElementById("mmMsg");
-  if (!data) { msg.textContent = "フローチャートのヘッダーが見つかりません"; return; }
-  if (mmHandle) mmHandle.destroy();
-  mmHandle = keifu.mount(document.getElementById("mm"), data, {});
-  msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ";
-}
-document.getElementById("bMm").onclick = renderMm;
-renderMm();
-
-;
-
-var dotHandle = null;
-function renderDot() {
-  var data = keifu.fromDOT(document.getElementById("dotText").value);
-  var msg = document.getElementById("dotMsg");
-  if (!data) { msg.textContent = "digraph のヘッダーが見つかりません（または対応サブセット外です）"; return; }
-  if (dotHandle) dotHandle.destroy();
-  dotHandle = keifu.mount(document.getElementById("dot"), data, {});
-  msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ";
-}
-document.getElementById("bDotIn").onclick = renderDot;
-renderDot();
-
-;
-
-var tlHandle = null;
-function renderTl() {
-  var data = keifu.fromTimeline(document.getElementById("tlText").value);
-  var msg = document.getElementById("tlMsg");
-  if (!data) { msg.textContent = "日付付きエントリが見つかりません（または対応サブセット外です）"; return; }
-  if (tlHandle) tlHandle.destroy();
-  tlHandle = keifu.mount(document.getElementById("tl"), data, {});
-  msg.textContent = data.nodes.length + " ノード、" + data.edges.length + " エッジ、" + data.dates.length + " 日";
-}
-document.getElementById("bTl").onclick = renderTl;
-renderTl();
 
 ;
 

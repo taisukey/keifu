@@ -82,7 +82,7 @@ History → timeline text. Structure → Mermaid. Existing .dot files → DOT. A
 <script>keifu.mount(document.getElementById("here"), DATA, {});</script>
 ```
 
-One file, no build step. The [demo](./demo.html) drives every handle method from buttons.
+One file, no build step. The [component recipe](./recipes/component.html) drives every handle method from buttons.
 
 ## When it refuses
 

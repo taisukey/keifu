@@ -1,6 +1,6 @@
 # Theming recipes
 
-Two ready-made recipes (also wired to buttons in the [live demo](https://taisukey.github.io/keifu/demo.html)):
+Two ready-made recipes (also wired to buttons on the [component recipe](https://taisukey.github.io/keifu/recipes/component.html)):
 
 ```js
 // Blueprint — navy board, pale lines, signal yellow

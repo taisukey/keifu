@@ -90,7 +90,7 @@ html.dark .pg-samples-en .kflogo-d { display:block; }
 </div>
 
 <p style="margin-top:44px">Every item, price and amount is fictional sample data. Totals are written as "the known part + the unknown part (?)", and what is unknown stays under the name unknown. The diagram is drawn with keifu 0.21.1.</p>
-<p class="muted">← <a href="samples.en.html">Samples</a> · <a href="index.html">keifu</a> · <a href="demo.html">Demo</a> · <a href="guide.html">Guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="samples.en.html">Samples</a> · <a href="index.html">keifu</a> · <a href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">Playground</a> · <a href="guide.html">Guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 

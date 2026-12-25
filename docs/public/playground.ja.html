@@ -102,7 +102,7 @@ html[data-mode="dark"] #modeBtn{border-color:#e8e8ea;color:#e8e8ea;background:no
 <h1># keifu プレイグラウンド</h1>
 <p>keifu が読める形なら何でも貼り付けてください — タイムライン、Mermaid、GraphViz（DOT）、JSON、CSV — 入力するそばからグラフが描き直されます。ファイルをこのページのどこへでもドロップしても読み込めます（.json / .mmd / .dot / .gv / .csv / .txt）。読み込みはローカルで完結し、アップロードはされません。しっくりきたら持ち帰りましょう: テキストをそのまま運ぶ共有リンクか、自分のページに貼る埋め込みコードです。データに day があれば、グラフ下の比較行で、2つの日のあいだに変わった部分だけを光らせられます。</p>
 <p>
-<button class="btn" type="button" id="presetParts">部品リスト（JSON）</button><button class="btn" type="button" id="presetFamily">家系図（Mermaid）</button><button class="btn" type="button" id="presetVersions">版の系譜（タイムライン）</button><button class="btn" type="button" id="presetStory">改訂の物語（JSON）</button><button class="btn" type="button" id="presetBlank">白紙から</button><button class="btn" type="button" id="modeBtn">mode: system</button>
+<button class="btn" type="button" id="presetParts">部品リスト（JSON）</button><button class="btn" type="button" id="presetFamily">家系図（Mermaid）</button><button class="btn" type="button" id="presetVersions">版の系譜（タイムライン）</button><button class="btn" type="button" id="presetStory">改訂の物語（JSON）</button><button class="btn" type="button" id="presetEngBom">エンジン部品表（JSON）</button><button class="btn" type="button" id="presetLineage">下書きの系譜（JSON）</button><button class="btn" type="button" id="presetBlank">白紙から</button><button class="btn" type="button" id="modeBtn">mode: system</button>
 </p>
 <p><a href="playground.html">English</a> · <b>日本語</b></p>
 <div class="split">
@@ -193,6 +193,47 @@ var PRESETS = {
       { from: "pin2", to: "cir", qty: 2, day: 2 },
       { from: "crk", to: "rod", qty: 1, day: 1 },
       { from: "rod", to: "pin", qty: 1, day: 1 }
+    ]
+  }, null, 2),
+  engbom: JSON.stringify({
+    nodes: [
+      { id: "proj", label: "プロジェクト", kind: "root", group: "bom", day: 0, meta: { role: "プロジェクトの根" } },
+      { id: "eng", label: "ENG-000", kind: "assembly", group: "bom", day: 0, meta: { role: "エンジン組立" } },
+      { id: "pst", label: "PST-201", kind: "part", group: "bom", day: 1, meta: { role: "ピストン" } },
+      { id: "crank", label: "CRK-100", kind: "assembly", group: "bom", day: 1, meta: { role: "クランク組立" } },
+      { id: "clip", label: "サークリップ", kind: "part", group: "bom", day: 2, meta: { role: "共用の留め具" } }
+    ],
+    edges: [
+      { from: "proj", to: "eng", qty: 1, day: 0 },
+      { from: "eng", to: "pst", qty: 1, day: 1 },
+      { from: "eng", to: "crank", qty: 1, day: 1 },
+      { from: "pst", to: "clip", qty: 2, day: 2 },
+      { from: "crank", to: "clip", qty: 2, day: 2 }
+    ],
+    dates: ["2026-01-01", "2026-01-02", "2026-01-03"],
+    events: [
+      { day: 0, text: "設計 \u2014 全体の構成を決める" },
+      { day: 1, text: "試作 \u2014 部品を足し、直す" },
+      { day: 2, text: "検証 \u2014 数量を確認して採用する" }
+    ]
+  }, null, 2),
+  lineage: JSON.stringify({
+    nodes: [
+      { id: "v1", label: "下書きA", kind: "design", group: "design", day: 0 },
+      { id: "v2", label: "下書きB", kind: "design", group: "design", day: 1 },
+      { id: "old", label: "下書きA'", kind: "design", group: "design", day: 1, superseded: true },
+      { id: "fin", label: "決定稿", kind: "design", group: "design", day: 2 }
+    ],
+    edges: [
+      { from: "v1", to: "v2", type: "derive", day: 1 },
+      { from: "v1", to: "old", type: "derive", day: 1 },
+      { from: "v2", to: "fin", type: "derive", day: 2 }
+    ],
+    dates: ["2026-02-01", "2026-02-02", "2026-02-03"],
+    events: [
+      { day: 0, text: "最初の下書き" },
+      { day: 1, text: "2つの下書きに分かれた" },
+      { day: 2, text: "決定稿に集約した" }
     ]
   }, null, 2),
   blank: "# my lineage\n2026-01-01 first step @a\n2026-02-01 second step @b"
@@ -286,7 +327,7 @@ srcEl.addEventListener("input", function () {
   timer = setTimeout(render, 250);
 });
 var presetName = null;
-var PRESET_NAMES = { parts: "部品リスト（JSON）", family: "家系図（Mermaid）", versions: "版の系譜（タイムライン）", story: "改訂の物語（JSON）", blank: "白紙から" };
+var PRESET_NAMES = { parts: "部品リスト（JSON）", family: "家系図（Mermaid）", versions: "版の系譜（タイムライン）", story: "改訂の物語（JSON）", engbom: "エンジン部品表（JSON）", lineage: "下書きの系譜（JSON）", blank: "白紙から" };
 function dayLabel(d) { return (current && current.dates && current.dates[d]) ? current.dates[d] : String(d); }
 function updateTake(failed) {
   var nameEl = document.getElementById("takeName"), restEl = document.getElementById("takeRest");
@@ -311,6 +352,8 @@ document.getElementById("presetParts").onclick = function () { loadPreset("parts
 document.getElementById("presetFamily").onclick = function () { loadPreset("family"); };
 document.getElementById("presetVersions").onclick = function () { loadPreset("versions"); };
 document.getElementById("presetStory").onclick = function () { loadPreset("story"); };
+document.getElementById("presetEngBom").onclick = function () { loadPreset("engbom"); };
+document.getElementById("presetLineage").onclick = function () { loadPreset("lineage"); };
 document.getElementById("presetBlank").onclick = function () { loadPreset("blank"); };
 
 var diffWin = null, pendingDiff = false;

@@ -51,7 +51,7 @@ html.dark .pg-index .kflogo-d { display: block; }
 <p>One JSON in — graph, cards, tree and matrix out, lineage included.
 One JavaScript file, 28.6 KiB gzipped — runs in old browsers too (verified on an iPad 3).
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
-<p><span class="muted">Try it:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">Playground</a><a class="btn" href="demo.html">Live demo</a><a class="btn" href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a></p>
+<p><span class="muted">Try it:</span><a class="btn" href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">Playground</a><a class="btn" href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a></p>
 <p><span class="muted">Read:</span><a class="btn" href="guide.html">Guide</a><a class="btn" href="recipes/">Recipes</a><a class="btn" href="sample-parts.en.html">Sample</a></p>
 <p><span class="muted">Samples:</span><select class="btnsel" aria-label="Samples" onchange="if(this.value){location.href=this.value}"><option value="" selected>Choose…</option><option value="samples.en.html">Collection</option><option value="sample-parts.en.html">Parts list</option><option value="sample-genryu.en.html">Genryū</option><option value="sample-site-tree.en.html">Site tree</option><option value="sample-convert.en.html">CSV conversion</option><option value="sample-coffee.en.html">Coffee</option><option value="sample-flow.en.html">Flow</option></select></p>
 <div id="topfig" style="margin:20px 0 4px"></div>

@@ -78,11 +78,15 @@ list above all — flow is the root's qty multiplied down the edges and
 summed per parent, and band thickness is proportional to flow. The
 Since 0.20.0 the renderer ships as an add-on file, keifu-sankey.js;
 the rule is still the recipe.</p></div>
+<div class="face"><b><a href="component.html">Component — the library itself, driven live</a></b><span class="ja">Component (the library itself, driven live)</span>
+<p>Not a dataset recipe: the extracted component with buttons on its
+handle — focus, filter, collapse, export — plus custom rendering,
+tones and themes, and the timeline driven from the host.</p></div>
 <h2>## Making your own</h2>
 <p>Write your data in the keifu format, pick the face that matches the
 purpose — reading on screen, printing, or following the formal conventions —
 and keep the heading, legend and notes with the data. That set is the recipe.</p>
-<p class="muted"><a href="../demo.html">Live demo</a> · <a href="../guide.html">Guide</a> · <a href="../sample-parts.en.html">Sample: parts catalogue</a></p>
+<p class="muted"><a href="component.html">Component</a> · <a href="../guide.html">Guide</a> · <a href="../sample-parts.en.html">Sample: parts catalogue</a></p>
 </div>
 </div>
 

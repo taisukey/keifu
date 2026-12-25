@@ -56,7 +56,8 @@ keifu-family: foundation layer, stable. One grammar, a renderer for each role; t
 
 ## Links
 
-- [Live demo](https://taisukey.github.io/keifu/): drives the whole API from buttons
+- [Playground](https://taisukey.github.io/keifu/playground.html): paste data, see the lineage
+- [Component recipe](https://taisukey.github.io/keifu/recipes/component.html): drives the whole API from buttons
 - [Playground](https://taisukey.github.io/keifu/playground.html): shape data, open in CodePen with the CDN build
 - [Guide](https://taisukey.github.io/keifu/guide.html)
 - [README (English)](https://github.com/taisukey/keifu/blob/main/README.md)

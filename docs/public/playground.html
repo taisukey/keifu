@@ -102,7 +102,7 @@ html[data-mode="dark"] #modeBtn{border-color:#e8e8ea;color:#e8e8ea;background:no
 <h1># keifu playground</h1>
 <p>Paste data in any shape keifu reads — timeline text, Mermaid, GraphViz (DOT), JSON or CSV — and the graph redraws as you type. Or drop a file anywhere on this page (.json / .mmd / .dot / .gv / .csv / .txt); it is read locally, never uploaded. When it looks right, take it away: a share link that carries your text, or the embed code for your own page. If the data carries days, the compare row under the graph lights up only what changed between two days.</p>
 <p>
-<button class="btn" type="button" id="presetParts">Parts list (JSON)</button><button class="btn" type="button" id="presetFamily">Family tree (Mermaid)</button><button class="btn" type="button" id="presetVersions">Version lineage (timeline)</button><button class="btn" type="button" id="presetStory">Revision story (JSON)</button><button class="btn" type="button" id="presetBlank">Blank start</button><button class="btn" type="button" id="modeBtn">mode: system</button>
+<button class="btn" type="button" id="presetParts">Parts list (JSON)</button><button class="btn" type="button" id="presetFamily">Family tree (Mermaid)</button><button class="btn" type="button" id="presetVersions">Version lineage (timeline)</button><button class="btn" type="button" id="presetStory">Revision story (JSON)</button><button class="btn" type="button" id="presetEngBom">Engine BOM (JSON)</button><button class="btn" type="button" id="presetLineage">Draft lineage (JSON)</button><button class="btn" type="button" id="presetBlank">Blank start</button><button class="btn" type="button" id="modeBtn">mode: system</button>
 </p>
 <p><b>English</b> · <a href="playground.ja.html">日本語</a></p>
 <div class="split">
@@ -193,6 +193,47 @@ var PRESETS = {
       { from: "pin2", to: "cir", qty: 2, day: 2 },
       { from: "crk", to: "rod", qty: 1, day: 1 },
       { from: "rod", to: "pin", qty: 1, day: 1 }
+    ]
+  }, null, 2),
+  engbom: JSON.stringify({
+    nodes: [
+      { id: "proj", label: "Project", kind: "root", group: "bom", day: 0, meta: { role: "Project root" } },
+      { id: "eng", label: "ENG-000", kind: "assembly", group: "bom", day: 0, meta: { role: "Engine assembly" } },
+      { id: "pst", label: "PST-201", kind: "part", group: "bom", day: 1, meta: { role: "Piston" } },
+      { id: "crank", label: "CRK-100", kind: "assembly", group: "bom", day: 1, meta: { role: "Crankshaft assembly" } },
+      { id: "clip", label: "Circlip", kind: "part", group: "bom", day: 2, meta: { role: "Shared fastener" } }
+    ],
+    edges: [
+      { from: "proj", to: "eng", qty: 1, day: 0 },
+      { from: "eng", to: "pst", qty: 1, day: 1 },
+      { from: "eng", to: "crank", qty: 1, day: 1 },
+      { from: "pst", to: "clip", qty: 2, day: 2 },
+      { from: "crank", to: "clip", qty: 2, day: 2 }
+    ],
+    dates: ["2026-01-01", "2026-01-02", "2026-01-03"],
+    events: [
+      { day: 0, text: "Design \u2014 the overall structure is defined" },
+      { day: 1, text: "Prototype \u2014 components are added and revised" },
+      { day: 2, text: "Verification \u2014 quantities are checked and adopted" }
+    ]
+  }, null, 2),
+  lineage: JSON.stringify({
+    nodes: [
+      { id: "v1", label: "Draft A", kind: "design", group: "design", day: 0 },
+      { id: "v2", label: "Draft B", kind: "design", group: "design", day: 1 },
+      { id: "old", label: "Draft A'", kind: "design", group: "design", day: 1, superseded: true },
+      { id: "fin", label: "Final", kind: "design", group: "design", day: 2 }
+    ],
+    edges: [
+      { from: "v1", to: "v2", type: "derive", day: 1 },
+      { from: "v1", to: "old", type: "derive", day: 1 },
+      { from: "v2", to: "fin", type: "derive", day: 2 }
+    ],
+    dates: ["2026-02-01", "2026-02-02", "2026-02-03"],
+    events: [
+      { day: 0, text: "First draft" },
+      { day: 1, text: "Diverged into two drafts" },
+      { day: 2, text: "Converged on the final" }
     ]
   }, null, 2),
   blank: "# my lineage\n2026-01-01 first step @a\n2026-02-01 second step @b"
@@ -286,7 +327,7 @@ srcEl.addEventListener("input", function () {
   timer = setTimeout(render, 250);
 });
 var presetName = null;
-var PRESET_NAMES = { parts: "Parts list (JSON)", family: "Family tree (Mermaid)", versions: "Version lineage (timeline)", story: "Revision story (JSON)", blank: "Blank start" };
+var PRESET_NAMES = { parts: "Parts list (JSON)", family: "Family tree (Mermaid)", versions: "Version lineage (timeline)", story: "Revision story (JSON)", engbom: "Engine BOM (JSON)", lineage: "Draft lineage (JSON)", blank: "Blank start" };
 function dayLabel(d) { return (current && current.dates && current.dates[d]) ? current.dates[d] : String(d); }
 function updateTake(failed) {
   var nameEl = document.getElementById("takeName"), restEl = document.getElementById("takeRest");
@@ -311,6 +352,8 @@ document.getElementById("presetParts").onclick = function () { loadPreset("parts
 document.getElementById("presetFamily").onclick = function () { loadPreset("family"); };
 document.getElementById("presetVersions").onclick = function () { loadPreset("versions"); };
 document.getElementById("presetStory").onclick = function () { loadPreset("story"); };
+document.getElementById("presetEngBom").onclick = function () { loadPreset("engbom"); };
+document.getElementById("presetLineage").onclick = function () { loadPreset("lineage"); };
 document.getElementById("presetBlank").onclick = function () { loadPreset("blank"); };
 
 var diffWin = null, pendingDiff = false;

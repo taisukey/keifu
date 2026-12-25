@@ -77,7 +77,8 @@ const sidebarEn = [
     items: [
       { text: 'Keizu', link: '/recipes/keizu' },
       { text: 'Pedigree', link: '/recipes/pedigree' },
-      { text: 'Sankey', link: '/recipes/sankey' }
+      { text: 'Sankey', link: '/recipes/sankey' },
+      { text: 'Component', link: '/recipes/component' }
     ]
   }
 ]
@@ -98,7 +99,8 @@ const sidebarJa = [
     items: [
       { text: '系図', link: '/recipes/keizu.ja' },
       { text: 'ペディグリー', link: '/recipes/pedigree.ja' },
-      { text: 'Sankey（数量の流れ）', link: '/recipes/sankey.ja' }
+      { text: 'Sankey（数量の流れ）', link: '/recipes/sankey.ja' },
+      { text: 'コンポーネント', link: '/recipes/component.ja' }
     ]
   }
 ]
@@ -165,7 +167,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'Guide', link: '/guide' },
-      { text: 'Demo', link: '/demo.html' },
+      { text: 'Playground', link: 'https://taisukey.github.io/keifu/playground.html' },
       { text: 'Editor', link: 'https://taisukey.github.io/keifu/edit.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],
@@ -179,7 +181,7 @@ export default defineConfig({
     navJa: [
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'ガイド', link: '/guide.ja' },
-      { text: 'デモ', link: '/demo.ja.html' },
+      { text: 'プレイグラウンド', link: 'https://taisukey.github.io/keifu/playground.ja.html' },
       { text: 'エディタ', link: 'https://taisukey.github.io/keifu/edit.ja.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],

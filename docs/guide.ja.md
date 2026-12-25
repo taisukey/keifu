@@ -82,7 +82,7 @@ digraph keifu {
 <script>keifu.mount(document.getElementById("here"), DATA, {});</script>
 ```
 
-ファイル1枚、ビルド不要。[デモ](./demo.ja.html)ではボタンからすべてのハンドルメソッドを操作できます。
+ファイル1枚、ビルド不要。[コンポーネントのレシピ](./recipes/component.ja.html)ではボタンからすべてのハンドルメソッドを操作できます。
 
 ## 拒否されるとき
 

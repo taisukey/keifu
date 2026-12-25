@@ -12,7 +12,7 @@
   <a href="https://github.com/taisukey/keifu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/keifu" alt="License: MIT"></a> <a href="https://deepwiki.com/taisukey/keifu"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/keifu/demo.html"><img src="docs/demo-button.svg" alt="Try the keifu demo in your browser"></a>
+  <a href="https://taisukey.github.io/keifu/playground.html"><img src="docs/demo-button.svg" alt="Try keifu in your browser"></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ keifu （系譜, "lineage"):
 - Matrix view prints the same data as an adjacency table — filled dots for composition edges, rings for derivation — for exact reading; superseded nodes stay, marked and dimmed. Matrix is a core view, one of the four: when the picture must be checked cell by cell, this is the seat
 - The toolbar's transport row (fit / play / slider / date) can move under the picture with `transport: "below"`, and its search and counts tools can be hidden with `tools: false` when the host page provides its own
 
-**Live demo: [taisukey.github.io/keifu/demo.html](https://taisukey.github.io/keifu/demo.html)** — the demo page drives the whole API from buttons, so you can try everything without writing code.
+**Playground: [taisukey.github.io/keifu/playground.html](https://taisukey.github.io/keifu/playground.html)** — paste data and see the lineage. The whole API is driven from buttons on the [component recipe](https://taisukey.github.io/keifu/recipes/component.html).
 
 - **Sample — genryū （源流）: [taisukey.github.io/keifu/sample-genryu.en.html](https://taisukey.github.io/keifu/sample-genryu.en.html)** — a prototype view that traces how far an influence spreads, and where it stops. Fictional data only.
 
@@ -144,7 +144,7 @@ The viewer's colours and font are a small, stable contract:
 - Precedence for vars, strongest first: theme vars → tone preset (`std` / `dark` / `mono`) → CSS variables set by the host page on the mount element or an ancestor → built-in defaults
 - Precedence for node colours: `nodeStyle` → theme `colors` → `opts.colors` → the built-in palette
 
-Two ready-made recipes (Blueprint, Paper) are in [docs/theming-recipes.md](docs/theming-recipes.md), wired to buttons in the [live demo](https://taisukey.github.io/keifu/demo.html).
+Two ready-made recipes (Blueprint, Paper) are in [docs/theming-recipes.md](docs/theming-recipes.md), wired to buttons on the [component recipe](https://taisukey.github.io/keifu/recipes/component.html).
 
 ## Files
 
