@@ -90,7 +90,6 @@ html.dark .pg-samples .kflogo-d { display:block; }
 </div>
 
 <p style="margin-top:44px">品目・値段・分量はすべて架空の見本データです。合計は「分かった分＋分からない分（？）」の形で表し、分からないものは unknown の名前で残します。図は keifu 0.21.1 で描いています。</p>
-<p class="muted">← <a href="samples.html">サンプル集</a> · <a href="index.ja.html">keifu</a> · <a href="playground.ja.html">プレイグラウンド</a> · <a href="guide.ja.html">ガイド</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 
