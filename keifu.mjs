@@ -139,6 +139,7 @@
       ".kf-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:4px}",
       ".kf-zoom button{font:inherit;width:28px;height:28px;line-height:1;padding:0;border:1px solid var(--kf-border,#8886);border-radius:6px;background:var(--kf-bg,#fff);color:inherit;cursor:pointer}",
       ".kf-zoom button:disabled{opacity:.35;cursor:default}",
+      ".kf-zoom .kf-fitbtn{border-radius:50%}",
       ".kf-edge{stroke:var(--kf-edge,#999);stroke-width:1.2}",
       ".kf-edge.derive{stroke-dasharray:5 4}",
       ".kf-node{cursor:pointer}",
@@ -419,10 +420,6 @@
     layGrp.appendChild(laySel);
     layGrp.style.display = state.view === "graph" ? "" : "none";
     (stripLay || bar).appendChild(layGrp);
-    var fitBtn = document.createElement("button");
-    fitBtn.type = "button"; fitBtn.textContent = S.fit;
-    fitBtn.addEventListener("click", function () { fit(); });
-    (transportEl || bar).appendChild(fitBtn);
     var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.textContent = S.play;
     playBtn.addEventListener("click", togglePlay);
     var slider = document.createElement("input"); slider.type = "range"; slider.min = 0; slider.step = 1;
@@ -930,7 +927,11 @@
       zoomOutBtn.type = "button"; zoomOutBtn.textContent = "−";
       zoomOutBtn.setAttribute("aria-label", S.zoomOut);
       zoomOutBtn.addEventListener("click", function () { zoomStep(1.25); });
-      zoomBox.appendChild(zoomInBtn); zoomBox.appendChild(zoomOutBtn);
+      var fitBtnG = document.createElement("button");
+      fitBtnG.type = "button"; fitBtnG.className = "kf-fitbtn"; fitBtnG.textContent = "\u2302";
+      fitBtnG.setAttribute("aria-label", S.fit); fitBtnG.title = S.fit;
+      fitBtnG.addEventListener("click", function () { fit(); });
+      zoomBox.appendChild(fitBtnG); zoomBox.appendChild(zoomInBtn); zoomBox.appendChild(zoomOutBtn);
       stage.appendChild(zoomBox);
       body.appendChild(stage);
       attachViewport(svg);
@@ -1482,7 +1483,11 @@
       mxOut.addEventListener("click", function () {
         state.mxZoom = Math.max(1, state.mxZoom / 1.25); renderBody();
       });
-      zoomBoxM.appendChild(mxIn); zoomBoxM.appendChild(mxOut);
+      var fitBtnM = document.createElement("button");
+      fitBtnM.type = "button"; fitBtnM.className = "kf-fitbtn"; fitBtnM.textContent = "\u2302";
+      fitBtnM.setAttribute("aria-label", S.fit); fitBtnM.title = S.fit;
+      fitBtnM.addEventListener("click", function () { fit(); });
+      zoomBoxM.appendChild(fitBtnM); zoomBoxM.appendChild(mxIn); zoomBoxM.appendChild(mxOut);
       stageM.appendChild(zoomBoxM);
       body.appendChild(stageM);
       var hitM = body.querySelector(".kf-mx-hit");

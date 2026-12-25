@@ -37,7 +37,7 @@ var h1 = keifu.mount(document.getElementById("a"), data, {});
 var root1 = document.querySelector("#a .kf");
 check("default: no .kf-transport", !root1.querySelector(".kf-transport"));
 check("default: bar has no strips", root1.querySelectorAll(".kf-strip").length === 0);
-check("default: bar children flat (13)", root1.querySelector(".kf-bar").children.length === 13);
+check("default: bar children flat (12)", root1.querySelector(".kf-bar").children.length === 12);
 h1.destroy();
 
 /* below mount */
@@ -50,8 +50,8 @@ h2.select("b");
 check("below: the slot after transport is the detail panel",
   root2.children[3].textContent.indexOf("B") >= 0);
 var tr = root2.querySelector(".kf-transport");
-check("below: transport holds fit/play/slider/date (4)",
-  tr.children.length === 4 && !!tr.querySelector("input[type=range]") && !!tr.querySelector(".kf-date"));
+check("below: transport holds play/slider/date (3)",
+  tr.children.length === 3 && !!tr.querySelector("input[type=range]") && !!tr.querySelector(".kf-date"));
 var strips = root2.querySelectorAll(".kf-strip");
 check("below: bar has 4 strips", strips.length === 4);
 check("below: strip1 = 4 view buttons", strips[0].querySelectorAll("button").length === 4);
@@ -76,7 +76,7 @@ var h3 = keifu.mount(document.getElementById("a"), data, { tools: false });
 var root3 = document.querySelector("#a .kf");
 check("tools off (bar): no search/counts/depth elements",
   !root3.querySelector(".kf-search") && !root3.querySelector(".kf-counts") && !root3.querySelector(".kf-depth"));
-check("tools off (bar): bar children shrink to 9", root3.querySelector(".kf-bar").children.length === 9);
+check("tools off (bar): bar children shrink to 8", root3.querySelector(".kf-bar").children.length === 8);
 h3.setData(data);
 check("tools off (bar): setData still safe", !!root3.querySelector("svg"));
 h3.destroy();
