@@ -15,7 +15,7 @@ test.describe('keifu playground page', () => {
 
     await expect(browser.locator('#view')).toContainText('ENG-000');
     await expect(browser.locator('#view')).toContainText('Circlip');
-    await expect(browser.locator('#stats')).toContainText('nodes');
+    await expect(browser.locator('#view .kf-counts')).toContainText('nodes');
   });
 
   test('mode button cycles the color mode', async ({ screen, browser }) => {

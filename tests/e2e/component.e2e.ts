@@ -16,8 +16,8 @@ test.describe('keifu component recipe page', () => {
     await expect(browser.locator('#drive svg')).toBeVisible();
     await expect(browser.locator('#drive')).toContainText('Release');
 
-    await screen.getByRole('button', 'day 2').tap();
-    await expect(browser.locator('#dayMsg')).toContainText('day 2');
+    await screen.getByRole('button', 'day 0').tap();
+    await expect(browser.locator('#dayMsg')).toContainText('day 0');
   });
 
   test('filter button hides assemblies and keeps parts', async ({ screen, browser }) => {
