@@ -6,7 +6,6 @@ title: "keifu — editing by text"
 
 Three notations in, one JSON out. You write text, keifu draws — and refuses text it cannot read instead of guessing.
 
-<PairLink />
 
 ## Workflow
 
