@@ -2,6 +2,8 @@
 title: "keifu — editing by text"
 ---
 
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 # Editing keifu by text
 
 Three notations in, one JSON out. You write text, keifu draws — and refuses text it cannot read instead of guessing.

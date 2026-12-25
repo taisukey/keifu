@@ -41,7 +41,8 @@ title: "keifu プレイグラウンド — データを貼り付けて系譜を�
 
 <div class="pg pg-playground">
 <div class="col">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./public/logo-dark.svg"><img src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="display:block;margin:22px 0 2px"></picture>
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu プレイグラウンド</h1>
 <p>keifu が読める形なら何でも貼り付けてください — タイムライン、Mermaid、GraphViz（DOT）、JSON、CSV — 入力するそばからグラフが描き直されます。ファイルをこのページのどこへでもドロップしても読み込めます（.json / .mmd / .dot / .gv / .csv / .txt）。読み込みはローカルで完結し、アップロードはされません。しっくりきたら持ち帰りましょう: テキストをそのまま運ぶ共有リンクか、自分のページに貼る埋め込みコードです。データに day があれば、グラフ下の比較行で、2つの日のあいだに変わった部分だけを光らせられます。</p>
 <p>

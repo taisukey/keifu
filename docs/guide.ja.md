@@ -2,6 +2,8 @@
 title: "keifu — テキストで編集する"
 ---
 
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 # テキストでkeifuを編集する
 
 3つの記法を入れると、JSONひとつが出てきます。あなたがテキストを書き、keifuが描く — 読めないテキストは推測せずに拒否します。

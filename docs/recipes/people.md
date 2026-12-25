@@ -27,9 +27,11 @@ title: "keifu recipe — people: one family, three faces"
 .pg-recipes-people .col > *:nth-child(8), .pg-recipes-people .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-recipes-people .col > *:nth-child(n+9), .pg-recipes-people .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-recipes-people #app { width: 100%; height: calc(100vh - 260px); min-height: 420px; }
+.pg-recipes-people .kflogo-d { display: block; }
 </style>
 
 <div class="pg pg-recipes-people">
+<img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <header>
   <div class="row"><h1>People sample (the fictional Hoshino family)</h1><span class="sign">— <b>11 people</b> ・ <b>15 relations</b> ・ <b>3 generations</b> (The data stays the same whichever view you choose)</span></div>
   <div class="row">

@@ -25,9 +25,11 @@ title: "Genealogy chart — Three generations of the Hoshino family (fictional)"
 .pg-recipes-print .col > *:nth-child(7), .pg-recipes-print .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-recipes-print .col > *:nth-child(8), .pg-recipes-print .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-recipes-print .col > *:nth-child(n+9), .pg-recipes-print .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
+html.dark .pg-recipes-print .kflogo-l { display: block; }
 </style>
 
 <div class="pg pg-recipes-print">
+<img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
 <div class="sheet"><figure>
   <div class="fighead"><div class="no">Figure</div><h1>Lineage of three generations of the Hoshino family</h1></div>
   <div id="fig"></div>

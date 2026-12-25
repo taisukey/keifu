@@ -1,3 +1,5 @@
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 # Theming recipes
 
 Two ready-made recipes (also wired to buttons on the [component recipe](https://taisukey.github.io/keifu/recipes/component.html)):

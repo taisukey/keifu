@@ -1,3 +1,5 @@
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 # 変換器の型：データの出入り口の約束
 
 文法は1つ。道具は小さく、それぞれ1つの仕事。データはそのまま渡ります。

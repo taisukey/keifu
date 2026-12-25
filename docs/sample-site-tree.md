@@ -102,6 +102,8 @@ html.dark .pg-sample-site-tree img { border-color:var(--color-line-soft); }
 <div class="col">
 <div class="sg-head">
 </div>
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1>サイトツリー — 1つの地図、3つの見せ方</h1>
 <ul class="note">
 <li>自分のサイトの構成を、ツリー／グラフ／カードの3つの見せ方で出す見本です。Studio Tico のサイトとポータルで実際に使っている部品を、写して使える形にしました。</li><li>データはすべて架空の工房サイト（atelier.example）です。実在のサイトではありません。</li><li>単一ファイル・依存ゼロ。このページのソースを写し、ツリーの項目とリンク先を自分のサイトに差し替えるだけで使えます。</li>

@@ -41,7 +41,8 @@ title: "keifu playground — paste data, see the lineage"
 
 <div class="pg pg-playground">
 <div class="col">
-<picture><source media="(prefers-color-scheme: dark)" srcset="./public/logo-dark.svg"><img src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="display:block;margin:22px 0 2px"></picture>
+<img class="kflogo-l" src="./public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="./public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># keifu playground</h1>
 <p>Paste data in any shape keifu reads — timeline text, Mermaid, GraphViz (DOT), JSON or CSV — and the graph redraws as you type. Or drop a file anywhere on this page (.json / .mmd / .dot / .gv / .csv / .txt); it is read locally, never uploaded. When it looks right, take it away: a share link that carries your text, or the embed code for your own page. If the data carries days, the compare row under the graph lights up only what changed between two days.</p>
 <p>

@@ -43,3 +43,9 @@
 /* language switcher at the top of the sidebar */
 .side-lang{ padding:0 0 6px; }
 .side-lang .pair-link{ margin:0; }
+
+/* keifu logo pair: light mark by day, dark mark by night (frame toggle) */
+.kflogo-l { display: block; }
+.kflogo-d { display: none; }
+html.dark .kflogo-l { display: none; }
+html.dark .kflogo-d { display: block; }

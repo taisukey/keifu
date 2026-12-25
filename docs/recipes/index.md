@@ -37,6 +37,8 @@ html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rg
 <div class="pg pg-recipes-index">
 
 <div class="col">
+<img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># Recipes</h1>
 <p>A recipe is not a library. It is a document: one dataset, plus the heading,
 legend and notes that make it readable for a purpose. The grammar stays the

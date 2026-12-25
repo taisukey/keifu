@@ -27,9 +27,11 @@ title: "keifu recipe — people: one family, three faces"
 .pg-recipes-people-ja .col > *:nth-child(8), .pg-recipes-people-ja .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-recipes-people-ja .col > *:nth-child(n+9), .pg-recipes-people-ja .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
 .pg-recipes-people-ja #app { width: 100%; height: calc(100vh - 260px); min-height: 420px; }
+.pg-recipes-people-ja .kflogo-d { display: block; }
 </style>
 
 <div class="pg pg-recipes-people-ja">
+<img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <header>
   <div class="row"><h1>人間関係サンプル（架空の星野家）</h1><span class="sign">— <b>11人</b> ・ 関係<b>15本</b> ・ <b>3世代</b>（ビューを替えても中身は同じ）</span></div>
   <div class="row">

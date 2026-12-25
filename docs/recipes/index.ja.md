@@ -37,6 +37,8 @@ html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rg
 <div class="pg pg-recipes-index-ja">
 
 <div class="col">
+<img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
+<img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># レシピ</h1>
 <p>レシピはライブラリではありません。文書です。1つのデータに、目的に合わせて
 読めるようにするための見出し・凡例・注記を添えたものがレシピです。文法

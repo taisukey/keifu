@@ -25,9 +25,11 @@ title: "系図 — 星野三代（架空）"
 .pg-recipes-print-ja .col > *:nth-child(7), .pg-recipes-print-ja .sheet > *:nth-child(7) { animation-delay: .24s; }
 .pg-recipes-print-ja .col > *:nth-child(8), .pg-recipes-print-ja .sheet > *:nth-child(8) { animation-delay: .28s; }
 .pg-recipes-print-ja .col > *:nth-child(n+9), .pg-recipes-print-ja .sheet > *:nth-child(n+9) { animation-delay: .32s; }}
+html.dark .pg-recipes-print-ja .kflogo-l { display: block; }
 </style>
 
 <div class="pg pg-recipes-print-ja">
+<img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px">
 <div class="sheet"><figure>
   <div class="fighead"><div class="no">図版</div><h1>星野三代の系譜</h1></div>
   <div id="fig"></div>
