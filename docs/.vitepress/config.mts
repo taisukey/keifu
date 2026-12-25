@@ -167,7 +167,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'Guide', link: '/guide' },
-      { text: 'Playground', link: 'https://taisukey.github.io/keifu/playground.html' },
+      { text: 'Playground', link: '/playground' },
       { text: 'Editor', link: 'https://taisukey.github.io/keifu/edit.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],
@@ -181,7 +181,7 @@ export default defineConfig({
     navJa: [
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: 'ガイド', link: '/guide.ja' },
-      { text: 'プレイグラウンド', link: 'https://taisukey.github.io/keifu/playground.ja.html' },
+      { text: 'プレイグラウンド', link: '/playground.ja' },
       { text: 'エディタ', link: 'https://taisukey.github.io/keifu/edit.ja.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],

@@ -61,7 +61,7 @@ html.dark .pg-sample-parts .kflogo-d { display: block; }
 <p class="muted" id="msg">loading sample-parts.json…</p>
 <h2>## Parts (host UI → handle.focus / select)</h2>
 <div class="cards" id="cards"></div>
-<p class="muted">← <a href="./">keifu</a> · <a href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">playground</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">editor</a> · <a href="guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="./">keifu</a> · <a href="playground.html">playground</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">editor</a> · <a href="guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 

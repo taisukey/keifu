@@ -45,7 +45,7 @@ html.dark .pg-recipes-component-ja .kflogo-d { display: block; }
 <img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># コンポーネント — ライブラリその物をボタンで駆動</h1>
 
-<p class="muted">データのレシピではなく、ライブラリその物をボタンで駆動する頁。以下のマウントは chatmap から抽出されたコンポーネント <b>keifu.js</b> だけで描かれる。スクリプトタグ1つと JSON 1つずつ、ビルドも依存もなし。ソースはこのリポジトリの <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a>（この頁も同じファイルの写しを読む）。データの実例は<a href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a>のプリセットにある。</p>
+<p class="muted">データのレシピではなく、ライブラリその物をボタンで駆動する頁。以下のマウントは chatmap から抽出されたコンポーネント <b>keifu.js</b> だけで描かれる。スクリプトタグ1つと JSON 1つずつ、ビルドも依存もなし。ソースはこのリポジトリの <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a>（この頁も同じファイルの写しを読む）。データの実例は<a href="../playground.ja.html">プレイグラウンド</a>のプリセットにある。</p>
 <h2>## 部品表（DAG、数量、共有部品）</h2>
 <p class="muted">v0.2 でプログラマティック API を追加しました。外部から操作できます:</p>
 <p>
@@ -82,7 +82,7 @@ html.dark .pg-recipes-component-ja .kflogo-d { display: block; }
 <p class="muted">テーマはテーマ契約の実例です: <b>{vars, colors}</b> オブジェクトを <b>setTheme()</b> で適用します。vars は <b>--kf-*</b> の CSS 変数（トーンのプリセットより優先されます）、colors は group/kind のキーをノードの色に対応させます。</p>
 <div class="box" id="custom"></div>
 <h2>## 変換器はプレイグラウンドで</h2>
-<p class="muted">Mermaid、DOT、タイムラインのテキストは<a href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a>に貼ればその場で描かれる。<b>fromMermaid</b> / <b>fromDOT</b> / <b>fromTimeline</b> の実演はそちらで。守る約束は<a href="../converters.ja.html">変換</a>に書いてある。</p>
+<p class="muted">Mermaid、DOT、タイムラインのテキストは<a href="../playground.ja.html">プレイグラウンド</a>に貼ればその場で描かれる。<b>fromMermaid</b> / <b>fromDOT</b> / <b>fromTimeline</b> の実演はそちらで。守る約束は<a href="../converters.ja.html">変換</a>に書いてある。</p>
 
 <h2>## ホスト側から時間を駆動する（setDay / play / pause）</h2>
 <p class="muted">時間軸は内蔵スライダーだけのものではありません。<b>setDay</b> は日へジャンプし（登録された日へ吸着、<code>null</code> は最新）、<b>play</b> と <b>pause</b> は再生をホストから駆動します。読み出しはマウントの <code>onDayChange</code> です。</p>
@@ -96,7 +96,7 @@ html.dark .pg-recipes-component-ja .kflogo-d { display: block; }
 <span id="dayMsg" class="muted"></span>
 </p>
 <div class="box" id="drive"></div>
-<p class="muted">← <a href="./">レシピ</a> · <a href="../index.ja.html">keifu</a> · <a href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a> · <a href="../guide.ja.html">ガイド</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="./">レシピ</a> · <a href="../index.ja.html">keifu</a> · <a href="../playground.ja.html">プレイグラウンド</a> · <a href="../guide.ja.html">ガイド</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 

@@ -45,7 +45,7 @@ html.dark .pg-recipes-component .kflogo-d { display: block; }
 <img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># Component — the library itself, driven live</h1>
 
-<p class="muted">Not a dataset recipe — the library itself, driven from buttons. The mounts below are drawn by <b>keifu.js</b> alone, the component extracted from chatmap: one script tag, one JSON object each, no build, no dependencies. Source: <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a> in this repository (this page loads a copy of the same file). The data examples live in the <a href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">playground</a> as presets.</p>
+<p class="muted">Not a dataset recipe — the library itself, driven from buttons. The mounts below are drawn by <b>keifu.js</b> alone, the component extracted from chatmap: one script tag, one JSON object each, no build, no dependencies. Source: <a href="https://github.com/taisukey/keifu/blob/main/keifu.js">keifu.js</a> in this repository (this page loads a copy of the same file). The data examples live in the <a href="../playground.html">playground</a> as presets.</p>
 <h2>## A bill of materials (DAG, quantities, a shared part)</h2>
 <p class="muted">v0.2 adds a programmatic API. Drive it from outside:</p>
 <p>
@@ -82,7 +82,7 @@ html.dark .pg-recipes-component .kflogo-d { display: block; }
 <p class="muted">Themes are the theming contract in action: a <b>{vars, colors}</b> object applied with <b>setTheme()</b>. vars are the <b>--kf-*</b> CSS variables (they outrank the tone presets); colors maps group/kind keys to node colours.</p>
 <div class="box" id="custom"></div>
 <h2>## The converters are in the playground</h2>
-<p class="muted">Paste Mermaid, DOT or timeline text into the <a href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">playground</a> and it renders on the spot — <b>fromMermaid</b> / <b>fromDOT</b> / <b>fromTimeline</b> are exercised there. The promises they keep are in <a href="../converters.html">Converters</a>.</p>
+<p class="muted">Paste Mermaid, DOT or timeline text into the <a href="../playground.html">playground</a> and it renders on the spot — <b>fromMermaid</b> / <b>fromDOT</b> / <b>fromTimeline</b> are exercised there. The promises they keep are in <a href="../converters.html">Converters</a>.</p>
 
 <h2>## Driving the timeline from the host (setDay / play / pause)</h2>
 <p class="muted">The timeline is not only the built-in slider's: <b>setDay</b> jumps (snapping to the nearest registered day, <code>null</code> is the latest), and <b>play</b> / <b>pause</b> drive playback from the host. The readout is the mount's <code>onDayChange</code>.</p>
@@ -96,7 +96,7 @@ html.dark .pg-recipes-component .kflogo-d { display: block; }
 <span id="dayMsg" class="muted"></span>
 </p>
 <div class="box" id="drive"></div>
-<p class="muted">← <a href="./">recipes</a> · <a href="../">keifu</a> · <a href="https://taisukey.github.io/keifu/playground.html" target="_blank" rel="noreferrer">playground</a> · <a href="../guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<p class="muted">← <a href="./">recipes</a> · <a href="../">keifu</a> · <a href="../playground.html">playground</a> · <a href="../guide.html">guide</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 
