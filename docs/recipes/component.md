@@ -41,7 +41,6 @@ html.dark .pg-recipes-component .kflogo-d { display: block; }
 
 <div class="pg pg-recipes-component">
 <div class="col">
-<p class="muted"><a href="../">keifu</a> / <a href="./">recipes</a></p>
 <img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># Component — the library itself, driven live</h1>
 

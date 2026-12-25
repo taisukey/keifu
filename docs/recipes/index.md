@@ -37,7 +37,6 @@ html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rg
 <div class="pg pg-recipes-index">
 
 <div class="col">
-<p class="muted"><a href="../">keifu</a> / recipes</p>
 <h1># Recipes</h1>
 <p>A recipe is not a library. It is a document: one dataset, plus the heading,
 legend and notes that make it readable for a purpose. The grammar stays the

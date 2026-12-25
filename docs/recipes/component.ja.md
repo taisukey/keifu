@@ -41,7 +41,6 @@ html.dark .pg-recipes-component-ja .kflogo-d { display: block; }
 
 <div class="pg pg-recipes-component-ja">
 <div class="col">
-<p class="muted"><a href="../index.ja.html">keifu</a> / <a href="./">レシピ</a></p>
 <img class="kflogo-l" src="../public/logo-light.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="../public/logo-dark.svg" alt="keifu logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># コンポーネント — ライブラリその物をボタンで駆動</h1>
 
