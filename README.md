@@ -41,6 +41,20 @@ keifu （系譜, "lineage"):
 
 - **Sample — genryū （源流）: [taisukey.github.io/keifu/sample-genryu.en.html](https://taisukey.github.io/keifu/sample-genryu.en.html)** — a prototype view that traces how far an influence spreads, and where it stops. Fictional data only.
 
+## Performance
+
+Measured, not promised — keifu.js v0.21.1 on an M1 Mac Mini (Apple M1, 8 GB), Brave 1.101.67 (headless), 2026-12-26. Synthetic lineage data (branching tree plus cross edges, edges/nodes ≈ 1.3), force layout, medians of 3 runs:
+
+| Nodes | Mount | Settle | Frame |
+| ---: | ---: | ---: | ---: |
+| 100 | 8 ms | 4.7 s | 16.6 ms |
+| 1,000 | 81 ms | 5.2 s | 18.1 ms |
+| 2,500 | 466 ms | 14.7 s | 51.9 ms |
+| 5,000 | 1.8 s | 35.3 s | 124.3 ms |
+
+- Smooth up to about 1,000 nodes. As a yardstick, the force graph view serves up to roughly 2,500 nodes; beyond that scale is the trigger for considering a Canvas renderer
+- The full record — method, the second environment's table, every shape and layout, and the raw run data: [Performance](https://taisukey.github.io/keifu/performance.en.html)
+
 ## Install
 
 Three ways in, no build step in any of them:

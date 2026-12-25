@@ -42,6 +42,20 @@ keifu（系譜）：
 
 - **サンプル — 源流（genryū）：[taisukey.github.io/keifu/sample-genryu.html](https://taisukey.github.io/keifu/sample-genryu.html)** — 影響がどこまで波及し、どこで止まったかを辿る試作の見方。データはすべて架空です。
 
+## 性能
+
+約束ではなく実測です——keifu.js v0.21.1、M1 Mac Mini（Apple M1、8 GB）、Brave 1.101.67（headless）、2026-12-26。合成の系譜データ（分岐ツリー＋横断辺、辺／ノード比 約1.3）、force レイアウト、3ランの中央値：
+
+| ノード | mount（初回描画） | settle（静止まで） | frame（1フレーム） |
+| ---: | ---: | ---: | ---: |
+| 100 | 8 ms | 4.7 s | 16.6 ms |
+| 1,000 | 81 ms | 5.2 s | 18.1 ms |
+| 2,500 | 466 ms | 14.7 s | 51.9 ms |
+| 5,000 | 1.8 s | 35.3 s | 124.3 ms |
+
+- 1,000 ノードまでは滑らかです。目安として、force のグラフ view は約2,500ノードまで——それを超える規模は Canvas 描画を検討する引き金です
+- 計測方法、もう1つの環境の表、全ての形とレイアウト、生データまで含む全記録：[性能](https://taisukey.github.io/keifu/performance.html)
+
 ## インストール
 
 入口は3つ、どれもビルド不要：
