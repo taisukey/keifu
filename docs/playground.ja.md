@@ -34,8 +34,8 @@ title: "keifu プレイグラウンド — データを貼り付けて系譜を�
     .col > *:nth-child(n+9), .sheet > *:nth-child(n+9) { animation-delay: .32s; }
   }
 
-.pg-playground .split{width:min(1180px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
-@media (max-width:760px){.pg-playground .split{width:100%;margin-left:0;transform:none}}
+.VPDoc:has(.pg-playground) .aside{display:none}
+.VPDoc .content-container.content-container:has(.pg-playground){max-width:none}
 
 </style>
 
