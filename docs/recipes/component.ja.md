@@ -95,7 +95,6 @@ html.dark .pg-recipes-component-ja .kflogo-d { display: block; }
 <span id="dayMsg" class="muted"></span>
 </p>
 <div class="box" id="drive"></div>
-<p class="muted">← <a href="./">レシピ</a> · <a href="../index.ja.html">keifu</a> · <a href="../playground.ja.html">プレイグラウンド</a> · <a href="../guide.ja.html">ガイド</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 
