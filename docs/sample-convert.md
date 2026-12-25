@@ -35,12 +35,12 @@ title: "keifu サンプル：CSV から系譜へ — 親子表の変換例（架
 .pg-sample-convert h2 { font-size:13px; margin:30px 0 6px; }
 html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; color-scheme:dark; }
 html.dark body { background:#151516; color:#e8e8ea; }
-html.dark pre, html.dark table { color:#2a2a2c; }
+html.dark .pg-sample-convert pre:not(.term), html.dark .pg-sample-convert table { color:#2a2a2c; }
 html.dark .sg-note { color:#b9b9be; }
 html.dark { color-scheme:dark; }
 html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
 html.dark body { background:#151516; color:#e8e8ea; }
-html.dark pre, html.dark table { color:#2a2a2c; }
+html.dark .pg-sample-convert pre:not(.term), html.dark .pg-sample-convert table { color:#2a2a2c; }
 html.dark .sg-note { color:#b9b9be; }
 html.dark p, html.dark li { color:#d8d8dc; }
 html.dark p, html.dark li { color:#d8d8dc; }
