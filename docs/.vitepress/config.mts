@@ -68,7 +68,8 @@ const sidebarEn = [
       { text: 'Converters', link: '/converters' },
       { text: 'Conformance', link: '/conformance' },
       { text: 'Theming recipes', link: '/theming-recipes' },
-      { text: 'Samples', link: '/samples.en' }
+      { text: 'Samples', link: '/samples.en' },
+      { text: 'Coffee — a sample to try', link: '/sample-coffee-touch.en' }
     ]
   },
   {
@@ -88,7 +89,8 @@ const sidebarJa = [
       { text: '文法', link: '/grammar.ja' },
       { text: '変換', link: '/converters.ja' },
       { text: '適合', link: '/conformance.ja' },
-      { text: '見本', link: '/samples' }
+      { text: '見本', link: '/samples' },
+      { text: 'コーヒー・試作事例', link: '/sample-coffee-touch' }
     ]
   },
   {
