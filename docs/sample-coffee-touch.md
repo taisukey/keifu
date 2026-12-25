@@ -74,6 +74,7 @@ html.dark .pg-samples .kflogo-d { display:block; }
 <h2>## 2. 元データ</h2>
 <p>上の図は、この文字から描かれています。分からないものは 0 にせず、<code>missing</code> の名前で残してあります（電気の行です）。</p>
 <pre class="raw" id="raw-touch">読み込み中…</pre>
+<p class="muted">データは一切変えず、読みやすく整えて表示しています。原文ファイル（そのままの姿）はこちら：<a href="samples-data/coffee.json" target="_blank" rel="noreferrer">coffee.json</a></p>
 
 <div class="takehome">
 <h2>## 3. 持ち帰る</h2>

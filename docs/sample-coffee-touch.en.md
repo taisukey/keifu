@@ -74,6 +74,7 @@ html.dark .pg-samples-en .kflogo-d { display:block; }
 <h2>## 2. The source data</h2>
 <p>The diagram above is drawn from this text. What is not known is not set to 0 — it stays under the name <code>missing</code> (the electricity line).</p>
 <pre class="raw" id="raw-touch">Loading…</pre>
+<p class="muted">Shown formatted for readability — no number or value has been changed (the labels are in English on this page). The original file, exactly as stored: <a href="samples-data/coffee.json" target="_blank" rel="noreferrer">coffee.json</a></p>
 
 <div class="takehome">
 <h2>## 3. Take it home</h2>

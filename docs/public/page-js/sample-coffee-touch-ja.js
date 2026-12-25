@@ -38,9 +38,9 @@ fetch("samples-data/coffee.json")
   .then(function (raw) {
     var data = JSON.parse(raw);
 
-    // --- 段2: 元データ（fetch した生テキストをそのまま出す） ---
+    // --- 段2: 元データ（パースしたデータを2スペース字下げで整形して出す。キー・値・順序は一切変えない） ---
     var rawEl = document.getElementById("raw-touch");
-    if (rawEl) rawEl.textContent = raw;
+    if (rawEl) rawEl.textContent = JSON.stringify(data, null, 2);
 
     // --- 合計と内訳表（見本集と同じ読み方） ---
     var byId = {};
