@@ -2,12 +2,16 @@ import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 import './custom.css'
 import Footer from './Footer.vue'
+import ChapterBar from './ChapterBar.vue'
 import PairLink from './PairLink.vue'
 import PageScript from './PageScript.vue'
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
+      // The family chapter bar sits at the top of the doc area,
+      // directly under the top navigation, on every doc page.
+      'doc-top': () => h(ChapterBar),
       'doc-after': () => h(Footer),
       // The language switcher sits at the top of the sidebar, so every
       // page that has a sidebar offers the languages it exists in.
