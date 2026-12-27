@@ -33,15 +33,9 @@ title: "コーヒー1杯の来歴 — keifu 見本"
 .pg-sample-coffee a { color:inherit; }
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-coffee #stage svg { max-width:100%; height:auto; }
-html.dark body { background:#151516; color:#e8e8ea; }
-html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark .pg-sample-coffee #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark .pg-sample-coffee #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
 html.dark .pg-sample-coffee select, html.dark .pg-sample-coffee button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
-html.dark body { background:#151516; color:#e8e8ea; }
-html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html.dark .sg-note { color:#b9b9be; }
-html.dark .sg-note { color:#b9b9be; }
 .pg-sample-coffee { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-coffee .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-coffee h1 { font-size:15px; margin:28px 0 6px; }
