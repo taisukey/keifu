@@ -38,18 +38,10 @@ title: "genryū — a keifu sample"
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-genryu-en #stage svg { max-width:100%; height:auto; }
 html.dark { color-scheme:dark; }
-html.dark body { background:#151516; color:#e8e8ea; }
-html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
+html.dark .pg-sample-genryu-en #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
+html.dark .pg-sample-genryu-en #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
 html.dark .pg-sample-genryu-en select, html.dark .pg-sample-genryu-en button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
-html.dark body { background:#151516; color:#e8e8ea; }
-html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
-html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html.dark { color-scheme:dark; }
 html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html.dark .sg-note { color:#b9b9be; }
-html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html.dark .sg-note { color:#b9b9be; }
 .pg-sample-genryu-en { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-genryu-en .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-genryu-en h1 { font-size:15px; margin:28px 0 6px; }
