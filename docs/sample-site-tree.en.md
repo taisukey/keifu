@@ -66,16 +66,8 @@ title: "keifu sample: a site tree — one map, three views (fictional data)"
 html.dark { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
 html.dark { color-scheme:dark; }
 html.dark { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
-html.dark body { background:#151516; color:#e8e8ea; }
-html.dark body { background:#151516; color:#e8e8ea; }
-html.dark a { color:#e8e8ea; }
-html.dark .note { color:#b9b9be; }
-html.dark .tree .name { color:var(--color-fg); }
-html.dark a { color:#e8e8ea; }
-html.dark .note { color:#b9b9be; }
-html.dark .tree .name { color:var(--color-fg); }
-html.dark p, html.dark li { color:#d8d8dc; }
-html.dark p, html.dark li { color:#d8d8dc; }
+html.dark .pg-sample-site-tree-en .note { color:#b9b9be; }
+html.dark .pg-sample-site-tree-en .tree .name { color:var(--color-fg); }
 .pg-sample-site-tree-en { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }
 .pg-sample-site-tree-en .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-site-tree-en h1 { font-size:15px; margin:28px 0 6px; }

@@ -33,16 +33,10 @@ title: "keifu sample: from CSV to a lineage — a parent–child table, converte
 .pg-sample-convert-en h1 { font-size:15px; margin:28px 0 6px; }
 .pg-sample-convert-en h2 { font-size:13px; margin:30px 0 6px; }
 html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; color-scheme:dark; }
-html.dark body { background:#151516; color:#e8e8ea; }
 html.dark .pg-sample-convert-en pre:not(.term), html.dark .pg-sample-convert-en table { color:#2a2a2c; }
-html.dark .sg-note { color:#b9b9be; }
 html.dark { color-scheme:dark; }
 html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
-html.dark body { background:#151516; color:#e8e8ea; }
 html.dark .pg-sample-convert-en pre:not(.term), html.dark .pg-sample-convert-en table { color:#2a2a2c; }
-html.dark .sg-note { color:#b9b9be; }
-html.dark p, html.dark li { color:#d8d8dc; }
-html.dark p, html.dark li { color:#d8d8dc; }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pg-sample-convert-en .col > *:nth-child(2), .pg-sample-convert-en .sheet > *:nth-child(2) { animation-delay: .04s; }
@@ -60,6 +54,7 @@ html.dark .pg-sample-convert-en .kflogo-d { display: block; }
 
 /* dark completion: sheet darkens with the VP toggle; paper surfaces stay paper */
 html.dark .pg-sample-convert-en { background:#151516; color:#e8e8ea; }
+html.dark .pg-sample-convert-en p, html.dark .pg-sample-convert-en li { color:#d8d8dc; }
 html.dark .pg-sample-convert-en .sg-note { color:#b9b9be; }
 html.dark .pg-sample-convert-en .sg-foot { color:#9a9aa0; }
 html.dark .pg-sample-convert-en .tree { color:#2a2a2c; }
