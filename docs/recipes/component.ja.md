@@ -1,5 +1,6 @@
 ---
 title: "keifu レシピ — コンポーネントをボタンで駆動"
+next: false
 ---
 
 <style>

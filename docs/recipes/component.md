@@ -1,5 +1,6 @@
 ---
 title: "keifu recipe — the component, driven live"
+next: false
 ---
 
 <style>
