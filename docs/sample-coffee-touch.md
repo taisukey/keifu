@@ -80,7 +80,7 @@ html.dark .pg-samples .kflogo-d { display:block; }
 <h2>## 3. 持ち帰る</h2>
 <p>この見本は、自分の場所へ持って帰れます。エディタで開けば数字や品目を自分のものに差し替えられますし、埋め込みをコピーすれば、ブログやアプリの HTML に貼るだけで同じ図が出ます。</p>
 <div class="row">
-<a class="btn" id="btn-editor" href="https://taisukey.github.io/keifu/edit.ja.html" target="_blank" rel="noreferrer">この見本をエディタで開く</a>
+<a class="btn" id="btn-editor" href="https://taisukey.github.io/keifu/edit.ja.html" target="_self" rel="noreferrer">この見本をエディタで開く</a>
 <button class="btn" id="btn-embed" type="button">埋め込みをコピー</button>
 <span class="muted" id="embed-msg" role="status"></span>
 </div>

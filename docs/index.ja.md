@@ -50,11 +50,11 @@ html.dark .pg-index-ja .kflogo-d { display: block; }
 <p>JSONひとつを入れる — グラフ、カード、ツリー、行列が出てくる。系譜も込み。
 JavaScriptファイルはひとつ、gzip 28.6 KiB——古いブラウザでも動く（iPad 3 で実機確認）。
 JSON を渡せば、系譜ごと描く。依存ゼロ、単一ファイル。</p>
-<p><span class="muted">触ってみる:</span><a class="btn" href="playground.ja.html">プレイグラウンド</a><a class="btn" href="https://taisukey.github.io/keifu/edit.ja.html" target="_blank" rel="noreferrer">エディタ</a></p>
+<p><span class="muted">触ってみる:</span><a class="btn" href="playground.ja.html">プレイグラウンド</a><a class="btn" href="https://taisukey.github.io/keifu/edit.ja.html" target="_self" rel="noreferrer">エディタ</a></p>
 <p><span class="muted">読む:</span><a class="btn" href="guide.ja.html">ガイド</a><a class="btn" href="recipes/index.ja.html">レシピ</a><a class="btn" href="sample-parts.html">サンプル</a></p>
 <p><span class="muted">サンプル:</span><select class="btnsel" aria-label="サンプル" onchange="if(this.value){location.href=this.value}"><option value="" selected>選ぶ…</option><option value="samples.html">サンプル集</option><option value="sample-parts.html">部品表</option><option value="sample-genryu.html">源流</option><option value="sample-site-tree.html">サイトツリー</option><option value="sample-convert.html">CSV変換</option><option value="sample-coffee.html">コーヒー1杯</option><option value="sample-flow.html">量の流れ</option></select></p>
 <div id="topfig" style="margin:20px 0 4px"></div>
-<p class="muted">このページで実際に動いている、ライブラリそのものです — ノードを引っ張り、再生を押し、見方（グラフ／カード／ツリー／行列）を切り替えてみてください。広い場所で遊ぶなら:<a href="https://taisukey.github.io/keifu/playground.ja.html" target="_blank" rel="noreferrer">プレイグラウンド</a>。</p>
+<p class="muted">このページで実際に動いている、ライブラリそのものです — ノードを引っ張り、再生を押し、見方（グラフ／カード／ツリー／行列）を切り替えてみてください。広い場所で遊ぶなら:<a href="https://taisukey.github.io/keifu/playground.ja.html" target="_self" rel="noreferrer">プレイグラウンド</a>。</p>
 <h2>## これは何か</h2>
 <p>関係データのための小さなビューア — 部品、ページ、メモ、ノードとエッジを持つものなら何でも。JSONオブジェクトをひとつ渡せば、同じデータを4つの読み方で描きます。操作できるグラフ（ドラッグ、ズーム、5つのレイアウト）、ざっと目を通すカード、構造を読むツリー、正確に読み合わせる行列。データが日を含むときは、4つ目の層が現れます。系譜 — 再生できるタイムライン、派生エッジ、置き換えられたもののゴースト表示。
 ビルド手順なし、依存なし、CDNなし、トラッキングなし。単一ファイルから動き、オフラインでも file:// でも動きます。ノードはプレーンなSVGのままDOMに残ります。</p>

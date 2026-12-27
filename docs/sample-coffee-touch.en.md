@@ -80,7 +80,7 @@ html.dark .pg-samples-en .kflogo-d { display:block; }
 <h2>## 3. Take it home</h2>
 <p>You can take this sample home to your own place. Open it in the editor and you can swap the numbers and items for your own; copy the embed and paste it into the HTML of a blog or an app, and the same diagram appears.</p>
 <div class="row">
-<a class="btn" id="btn-editor" href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Open this sample in the editor</a>
+<a class="btn" id="btn-editor" href="https://taisukey.github.io/keifu/edit.html" target="_self" rel="noreferrer">Open this sample in the editor</a>
 <button class="btn" id="btn-embed" type="button">Copy the embed</button>
 <span class="muted" id="embed-msg" role="status"></span>
 </div>
