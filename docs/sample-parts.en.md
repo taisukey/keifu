@@ -3,9 +3,7 @@ title: "keifu — sample: a parts catalogue from a database"
 ---
 
 <style>
-:root { color-scheme:light; --color-gray:#8e8e95; --color-gray100:#e8e8ea; --color-gray980:#070708; --color-bg:#f7f7f8; --color-fg:var(--color-gray980); --color-fg3:var(--color-gray); --color-line:rgba(7,7,8,.22); --hl:#ffff00; --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace; }
 .pg-sample-parts * { box-sizing:border-box; }
-html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-sample-parts { background-color:var(--color-bg); color:var(--color-fg); font-family:var(--font-mono); font-size:13px; line-height:22px; }
 .pg-sample-parts a { color:inherit; }
 .pg-sample-parts a:hover { background:var(--hl); color:#000; text-decoration:none; }
@@ -21,9 +19,6 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-sample-parts .card { border:1px solid var(--color-line); border-radius:12px; padding:8px 12px; text-align:left; min-width:128px; }
 .pg-sample-parts .card b { display:block; font-size:13px; }
 .pg-sample-parts .card span { color:var(--color-fg3); font-size:12px; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html.dark { color-scheme:dark; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 @keyframes kfblink {50%{opacity:0}}

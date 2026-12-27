@@ -4,9 +4,7 @@ next: false
 ---
 
 <style>
-:root { color-scheme:light; --color-gray:#8e8e95; --color-gray100:#e8e8ea; --color-gray980:#070708; --color-bg:#f7f7f8; --color-fg:var(--color-gray980); --color-fg3:var(--color-gray); --color-line:rgba(7,7,8,.22); --hl:#ffff00; --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace; }
 .pg-recipes-component * { box-sizing:border-box; }
-html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-recipes-component { background-color:var(--color-bg); color:var(--color-fg); font-family:var(--font-mono); font-size:13px; line-height:22px; }
 .pg-recipes-component a { color:inherit; }
 .pg-recipes-component a:hover { background:var(--hl); color:#000; text-decoration:none; }
@@ -19,8 +17,6 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-recipes-component button { font:inherit; padding:4px 10px; border:1px solid var(--color-line); border-radius:8px; background:transparent; color:inherit; cursor:pointer; margin:0 4px 6px 0; }
 .pg-recipes-component button:hover { background:var(--color-fg); color:var(--color-bg); border-color:var(--color-fg); }
 .pg-recipes-component button:focus-visible { outline:2px solid var(--color-fg); outline-offset:2px; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
 @keyframes kfblink {50%{opacity:0}}

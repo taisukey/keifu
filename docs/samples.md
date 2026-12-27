@@ -3,9 +3,7 @@ title: "keifu サンプル集 — 生活の単位で読む系譜"
 ---
 
 <style>
-:root { color-scheme:light; --color-gray:#8e8e95; --color-gray100:#e8e8ea; --color-gray980:#070708; --color-bg:#f7f7f8; --color-fg:var(--color-gray980); --color-fg3:var(--color-gray); --color-line:rgba(7,7,8,.22); --color-line-soft:rgba(7,7,8,.13); --hl:#ffff00; --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace; }
 .pg-samples * { box-sizing:border-box; }
-html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-samples { background-color:var(--color-bg); color:var(--color-fg); font-family:var(--font-mono); font-size:13px; line-height:22px; }
 .pg-samples a { color:inherit; }
 .pg-samples a:hover { background:var(--hl); color:#000; text-decoration:none; }
@@ -47,9 +45,6 @@ html.dark .pg-samples table.u, html.dark .pg-samples table.u tr, html.dark .pg-s
 .pg-samples .terms p { margin:8px 0; }
 .pg-samples .kflogo-l, .pg-samples .kflogo-d { display:block; }
 .pg-samples .kflogo-d { display:none; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html.dark { color-scheme:dark; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 html.dark .acc-camera .total { color:#9db8e8; }
 html.dark .acc-coffee .total { color:#e8c9a0; }
 html.dark .acc-curry .total { color:#e8a75c; }

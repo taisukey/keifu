@@ -3,9 +3,7 @@ title: "keifu — one JSON in, graph / cards / tree / matrix out, lineage includ
 ---
 
 <style>
-:root { color-scheme:light; --color-gray:#8e8e95; --color-gray100:#e8e8ea; --color-gray980:#070708; --color-bg:#f7f7f8; --color-fg:var(--color-gray980); --color-fg3:var(--color-gray); --color-line:rgba(7,7,8,.22); --color-line-soft:rgba(7,7,8,.13); --hl:#ffff00; --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace; }
 .pg-index * { box-sizing:border-box; }
-html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-index { background-color:var(--color-bg); color:var(--color-fg); font-family:var(--font-mono); font-size:13px; line-height:22px; }
 .pg-index a { color:inherit; }
 .pg-index a:hover { background:var(--hl); color:#000; text-decoration:none; }
@@ -25,8 +23,6 @@ html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-index footer { margin-top:44px; color:var(--color-fg3); border-top:1px solid var(--color-line-soft); padding-top:10px; }
 .pg-index button.btn { font:inherit; background:none; color:inherit; cursor:pointer; }
 @keyframes kfblink {50%{opacity:0}}
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pg-index .col > *:nth-child(2), .pg-index .sheet > *:nth-child(2) { animation-delay: .04s; }

@@ -10,11 +10,9 @@ title: "keifu sample: a site tree — one map, three views (fictional data)"
 .pg-sample-site-tree-en img { max-width:100%; border:1px solid #ddd; border-radius:8px; }
 .pg-sample-site-tree-en pre { background:#151516; color:#f7f7f8; border-radius:8px; padding:12px; overflow:auto; line-height:1.5; }
 .pg-sample-site-tree-en code { font-family:ui-monospace,monospace; }
-:root { --color-fg:#151516; --color-fg3:#8a8a90; }
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-site-tree-en .sg-head { margin:0 0 26px; }
 .pg-sample-site-tree-en a { color:#151516; }
-:root { --color-fg:#151516; --color-bg:#f7f7f8; --color-fg3:#6b6b70; --color-line:#cfcfd4; --color-line-soft:#e3e3e6; --hl:#ffff00; --font-mono:ui-monospace,Menlo,monospace; }
 .pg-sample-site-tree-en .treebox { border: 1px solid var(--color-line); margin: 26px 0 8px; }
 .pg-sample-site-tree-en .treebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--color-line-soft); }
 .pg-sample-site-tree-en .treebar .path { font-weight: 700; }
@@ -63,9 +61,6 @@ title: "keifu sample: a site tree — one map, three views (fictional data)"
 .pg-sample-site-tree-en .gcard .name { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
 .pg-sample-site-tree-en .gcard .to { color: var(--color-fg3); font-size: 11px; margin-top: 2px; }
 .pg-sample-site-tree-en h2 { scroll-margin-top:16px; }
-html.dark { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
-html.dark { color-scheme:dark; }
-html.dark { --color-bg:#151516; --color-fg:#e8e8ea; --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); }
 html.dark .pg-sample-site-tree-en .note { color:#b9b9be; }
 html.dark .pg-sample-site-tree-en .tree .name { color:var(--color-fg); }
 .pg-sample-site-tree-en { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; }

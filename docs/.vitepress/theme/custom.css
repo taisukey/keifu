@@ -63,3 +63,11 @@
 .kflogo-d { display: none; }
 html.dark .kflogo-l { display: none; }
 html.dark .kflogo-d { display: block; }
+
+/* Sample palette, one home. Every sample page used to carry its own
+   copy of these :root / html definitions, and the bundle made one of
+   the copies win site-wide. The values below are the ones that were
+   actually in effect on every page, measured before the move. */
+:root{ color-scheme:light; --color-gray:#8e8e95; --color-gray100:#e8e8ea; --color-gray980:#070708; --color-bg:#f7f7f8; --color-fg:var(--color-gray980); --color-fg3:var(--color-gray); --color-line:rgba(7,7,8,.22); --color-line-soft:rgba(7,7,8,.13); --hl:#ffff00; --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace; }
+html{ background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
+html.dark{ --color-bg:#151516; --color-fg:var(--color-gray100); --color-fg3:#9a9aa0; --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }

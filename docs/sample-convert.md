@@ -25,17 +25,13 @@ title: "keifu サンプル：CSV から系譜へ — 親子表の変換例（架
 .pg-sample-convert .sg-note { font-size:13.5px; line-height:1.75; color:#3a3a3c; margin:0 0 16px; padding-left:18px; }
 .pg-sample-convert .sg-foot { font-size:12.5px; color:#6b6b70; margin-top:20px; }
 .pg-sample-convert a { color:inherit; }
-:root { --color-fg:#151516; --color-fg3:#8a8a90; }
 @keyframes kfblink {50%{opacity:0}}
 .pg-sample-convert .sg-head { margin:0 0 26px; }
 .pg-sample-convert { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:22px; background:#f7f7f8; }
 .pg-sample-convert .col { max-width:640px; margin:0 auto; padding:28px 16px 8px; }
 .pg-sample-convert h1 { font-size:15px; margin:28px 0 6px; }
 .pg-sample-convert h2 { font-size:13px; margin:30px 0 6px; }
-html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; color-scheme:dark; }
 html.dark .pg-sample-convert pre:not(.term), html.dark .pg-sample-convert table { color:#2a2a2c; }
-html.dark { color-scheme:dark; }
-html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
 html.dark .pg-sample-convert pre:not(.term), html.dark .pg-sample-convert table { color:#2a2a2c; }
 @media screen and (prefers-reduced-motion: no-preference) {
 @keyframes kf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

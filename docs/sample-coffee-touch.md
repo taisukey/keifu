@@ -3,9 +3,7 @@ title: "コーヒー1杯 — 触って、持ち帰る"
 ---
 
 <style>
-:root { color-scheme:light; --color-gray:#8e8e95; --color-gray100:#e8e8ea; --color-gray980:#070708; --color-bg:#f7f7f8; --color-fg:var(--color-gray980); --color-fg3:var(--color-gray); --color-line:rgba(7,7,8,.22); --color-line-soft:rgba(7,7,8,.13); --hl:#ffff00; --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace; }
 .pg-samples * { box-sizing:border-box; }
-html { background-color:var(--color-bg); -webkit-font-smoothing:antialiased; }
 .pg-samples { background-color:var(--color-bg); color:var(--color-fg); font-family:var(--font-mono); font-size:13px; line-height:22px; }
 .pg-samples a { color:inherit; }
 .pg-samples a:hover { background:var(--hl); color:#000; text-decoration:none; }
@@ -37,7 +35,6 @@ html.dark .pg-samples table.u, html.dark .pg-samples table.u tr, html.dark .pg-s
 .pg-samples .embedcode { border:1px solid var(--color-line-soft); padding:10px 12px; margin:10px 0 6px; font-family:var(--font-mono); font-size:11.5px; line-height:18px; white-space:pre-wrap; word-break:break-all; overflow-wrap:anywhere; max-height:220px; overflow:auto; }
 .pg-samples .kflogo-l, .pg-samples .kflogo-d { display:block; }
 .pg-samples .kflogo-d { display:none; }
-html.dark { --color-bg:#151516; --color-fg:var(--color-gray100); --color-line:rgba(232,232,234,.22); --color-line-soft:rgba(232,232,234,.13); color-scheme:dark; }
 html.dark .acc-coffee .total { color:#e8c9a0; }
 html.dark .miss { border-color:#e88a7d; color:#e88a7d; }
 html.dark .kf[data-tone="std"] { --kf-fg:#eee; --kf-muted:#9a9a9a; --kf-border:#5558; --kf-edge:#8a8a8a; --kf-accent:#e8e8ea; --kf-on-accent:#151516; }
