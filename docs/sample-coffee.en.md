@@ -38,11 +38,10 @@ html.dark { color-scheme:dark; }
 html.dark body { background:#151516; color:#e8e8ea; }
 html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
 html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
+html.dark .pg-sample-coffee-en select, html.dark .pg-sample-coffee-en button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
 html.dark body { background:#151516; color:#e8e8ea; }
 html.dark #stage { background:#fbfbfc; color:#2a2a2c; border-radius:12px; padding:10px; }
 html.dark #reason { background:#1d1d1f; border-color:#333336; color:#e8e8ea; }
-html.dark select, html.dark button { background:#1d1d1f; color:#e8e8ea; border-color:#333336; }
 html.dark { color-scheme:dark; }
 html.dark { --color-fg:#e8e8ea; --color-fg3:#9a9aa0; }
 html.dark .sg-note { color:#b9b9be; }
