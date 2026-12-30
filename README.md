@@ -234,3 +234,5 @@ DEEPSEEK_API_KEY=... npx e2e run tests/e2e/agent.e2e.ts
 ## License
 
 MIT
+
+Maintained by [Studio Tico](https://studiotico.com/).
