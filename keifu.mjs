@@ -220,6 +220,7 @@
       themeColors: null, searchQ: "", morphLayout: null, morphRaf: null, scrollSel: false, depthMax: 0
     };
     var N = [], E = [], byId = Object.create(null), days = [];
+    var evList = [];
     var ingestIssues = [];
     var colorCache = Object.create(null);
     var depthMap = Object.create(null);
@@ -309,6 +310,16 @@
     }
     function refreshVis() { _hid = hiddenSet(); }
 
+    /* Door rule for the numeric fields (qty, day): a number, or a
+       string that reads as one, coerces; anything else cannot be
+       used and returns null for the caller to record. (Number("")
+       is 0 and Number(true) is 1 — JS accidents, not readings.) */
+    function numAtDoor(v) {
+      if (typeof v === "number") return isFinite(v) ? v : null;
+      if (typeof v === "string" && v.trim() !== "") { var n = Number(v); return isFinite(n) ? n : null; }
+      return null;
+    }
+
     function load(d, keepPos) {
       var prev = Object.create(null);
       if (keepPos) N.forEach(function (n) { prev[n.id] = n; });
@@ -321,44 +332,94 @@
       if (data.grammar != null && data.grammar !== 1)
         ingestIssues.push({ kind: "grammar", value: data.grammar });
       byId = Object.create(null); colorCache = Object.create(null);
-      N = (data.nodes || []).map(function (n, i) {
+      /* A field present but not an array cannot be read at all:
+         recorded once, read as empty. */
+      function field(name, kind) {
+        var v = data[name];
+        if (v == null) return [];
+        if (!Array.isArray(v)) { ingestIssues.push({ kind: kind, value: v }); return []; }
+        return v;
+      }
+      var rawNodes = field("nodes", "node");
+      N = [];
+      rawNodes.forEach(function (n, i) {
+        /* An entry that is not an object, or carries no usable id,
+           cannot be addressed by edges or the handle: dropped at
+           the door and recorded, never kept as an unaddressable
+           shadow in byId. Ids are read as strings — the door rule
+           qty and day already follow — so a numeric id and a
+           string endpoint name the same node everywhere (the
+           strict comparisons in childrenOf/parentsOf included). */
+        if (!n || typeof n !== "object") { ingestIssues.push({ kind: "node", value: n }); return; }
         var c = Object.assign({}, n);
+        if (c.id == null || String(c.id) === "") { ingestIssues.push({ kind: "node", value: c.label }); return; }
+        c.id = String(c.id);
+        /* A repeated id cannot name two nodes: the first wins, later
+           duplicates are dropped at the door and recorded, never
+           silently shadowed in byId. */
+        if (byId[c.id]) {
+          ingestIssues.push({ kind: "duplicate-id", id: c.id, value: c.label });
+          return;
+        }
+        /* day is a number, nothing else (same door rule as qty): a
+           value that does not coerce is recorded and read as day 0,
+           so it cannot open a NaN bucket in the day list. */
+        if (c.day != null) { var nd = numAtDoor(c.day); if (nd != null) c.day = nd; else { ingestIssues.push({ kind: "day", id: c.id, value: n.day }); c.day = 0; } }
         var old = prev[c.id];
         if (old) { c.x = old.x; c.y = old.y; c.vx = old.vx; c.vy = old.vy; }
         else {
-          var ang = (i / Math.max(1, data.nodes.length)) * Math.PI * 2;
-          var rx = Math.min(270, 90 + data.nodes.length * 4);
-          var ry = Math.min(180, 60 + data.nodes.length * 2.7);
+          var ang = (i / Math.max(1, rawNodes.length)) * Math.PI * 2;
+          var rx = Math.min(270, 90 + rawNodes.length * 4);
+          var ry = Math.min(180, 60 + rawNodes.length * 2.7);
           c.x = W / 2 + Math.cos(ang) * rx; c.y = H / 2 + Math.sin(ang) * ry;
           c.vx = 0; c.vy = 0;
         }
         c.drag = false;
-        if (byId[c.id]) ingestIssues.push({ kind: "duplicate-id", id: c.id });
-        byId[c.id] = c; return c;
+        byId[c.id] = c; N.push(c);
       });
-      E = (data.edges || []).filter(function (e) {
-          if (byId[e.from] && byId[e.to]) return true;
-          ingestIssues.push({ kind: "dangling-edge", from: e.from, to: e.to });
-          return false;
-        })
-        .map(function (e) {
-          var c = Object.assign({}, e);
-          /* qty is a count, nothing else: coerce at the door so a
-             crafted dataset cannot smuggle markup into the detail
-             panel (or any other rendering) through a string qty.
-             A value that does not coerce is dropped from the edge,
-             never silently: it is recorded for the host in issues(). */
-          if (c.qty != null) { var q = Number(c.qty); c.qty = isFinite(q) ? q : null; if (c.qty == null) ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); else if (c.qty < 0) ingestIssues.push({ kind: "qty-negative", from: c.from, to: c.to, value: e.qty }); }
-          /* missing-qty (keifu-tui / keifu-mcp grammar): the viewer
-             does not compose quantities, so it names the edge in
-             issues() instead of letting "not known yet" pass as a
-             plain edge. Rendering continues. */
-          if (c.missing != null) ingestIssues.push({ kind: "missing-qty", from: c.from, to: c.to, value: c.missing });
-          return c;
-        });
+      E = [];
+      field("edges", "edge").forEach(function (e) {
+        if (!e || typeof e !== "object") { ingestIssues.push({ kind: "edge", value: e }); return; }
+        var c = Object.assign({}, e);
+        if (c.from != null) c.from = String(c.from);
+        if (c.to != null) c.to = String(c.to);
+        /* An edge naming a node that is not there cannot be drawn.
+           It is dropped, never silently: recorded for the host in
+           issues(), value naming the missing endpoint (from wins
+           when both are missing). */
+        if (!byId[c.from] || !byId[c.to]) {
+          ingestIssues.push({ kind: "dangling-edge", from: c.from, to: c.to, value: byId[c.from] ? c.to : c.from });
+          return;
+        }
+        if (c.day != null) { var ed = numAtDoor(c.day); if (ed != null) c.day = ed; else { ingestIssues.push({ kind: "day", from: c.from, to: c.to, value: e.day }); c.day = 0; } }
+        /* qty is a count, nothing else: coerce at the door so a
+           crafted dataset cannot smuggle markup into the detail
+           panel (or any other rendering) through a string qty.
+           A value that does not coerce is dropped from the edge,
+           never silently: it is recorded for the host in issues(). */
+        if (c.qty != null) { var q = numAtDoor(c.qty); if (q != null) { c.qty = q; if (q < 0) ingestIssues.push({ kind: "qty-negative", from: c.from, to: c.to, value: e.qty }); } else { c.qty = null; ingestIssues.push({ kind: "qty", from: c.from, to: c.to, value: e.qty }); } }
+        /* missing-qty (keifu-tui / keifu-mcp grammar): the viewer
+           does not compose quantities, so it names the edge in
+           issues() instead of letting "not known yet" pass as a
+           plain edge. Rendering continues. */
+        if (c.missing != null) ingestIssues.push({ kind: "missing-qty", from: c.from, to: c.to, value: c.missing });
+        E.push(c);
+      });
+      /* Events are normalised like nodes and edges: a day that
+         does not coerce is recorded and read as day 0 (the event
+         still shows, as a node with a bad day still shows); an
+         entry with no text cannot be shown and is recorded. */
+      evList = [];
+      field("events", "event").forEach(function (ev) {
+        if (!ev || typeof ev !== "object") { ingestIssues.push({ kind: "event", value: ev }); return; }
+        if (ev.text == null || String(ev.text) === "") { ingestIssues.push({ kind: "event", value: ev.text }); return; }
+        var c = { day: 0, text: String(ev.text) };
+        if (ev.day != null) { var vd = numAtDoor(ev.day); if (vd != null) c.day = vd; else ingestIssues.push({ kind: "day", value: ev.day }); }
+        evList.push(c);
+      });
       var ds = Object.create(null);
       N.concat(E).forEach(function (x) { ds[dayOf(x)] = 1; });
-      (data.events || []).forEach(function (ev) { ds[ev.day || 0] = 1; });
+      evList.forEach(function (ev) { ds[ev.day] = 1; });
       days = Object.keys(ds).map(Number).sort(function (a, b) { return a - b; });
       state.alpha = 1;
       if (state.selected && !byId[state.selected]) state.selected = null;
@@ -547,9 +608,9 @@
       }, 900);
     }
     function renderEvents() {
-      if (!data.events || !data.events.length) { eventsBox.innerHTML = ""; return; }
-      eventsBox.innerHTML = data.events.filter(function (ev) { return (ev.day || 0) <= state.day; })
-        .map(function (ev) { return "<div><b>" + esc(dayLabel(ev.day || 0)) + "</b>" + esc(ev.text) + "</div>"; }).join("");
+      if (!evList.length) { eventsBox.innerHTML = ""; return; }
+      eventsBox.innerHTML = evList.filter(function (ev) { return ev.day <= state.day; })
+        .map(function (ev) { return "<div><b>" + esc(dayLabel(ev.day)) + "</b>" + esc(ev.text) + "</div>"; }).join("");
     }
     var VIEW_ORDER = Object.create(null);
     VIEW_ORDER.graph = 0; VIEW_ORDER.cards = 1; VIEW_ORDER.tree = 2; VIEW_ORDER.matrix = 3;
@@ -1602,12 +1663,12 @@
       },
       play: function () { if (!state.timer) togglePlay(); },
       pause: function () { stopPlay(); },
-      select: function (id) { select(id, false); },
-      focus: function (id) { focusOn(id); },
-      highlight: function (id) { state.highlightId = id; applyDim(); },
+      select: function (id) { select(id == null ? id : String(id), false); },
+      focus: function (id) { focusOn(id == null ? id : String(id)); },
+      highlight: function (id) { state.highlightId = id == null ? id : String(id); applyDim(); },
       filter: function (fn) { state.filterFn = fn || null; renderBody(); },
-      expand: function (id) { delete state.collapsed[id]; renderBody(); },
-      collapse: function (id) { state.collapsed[id] = 1; renderBody(); },
+      expand: function (id) { delete state.collapsed[String(id)]; renderBody(); },
+      collapse: function (id) { state.collapsed[String(id)] = 1; renderBody(); },
       fit: function () { fit(); },
       exportSVG: function () {
         if (state.view !== "graph" || !svgEl) return null;
@@ -1637,8 +1698,9 @@
       exportDOT: function () {
         /* Data-level export (the full current dataset, regardless of view,
            day or collapse state) as a Graphviz DOT digraph. Groups become
-           clusters; qty > 1 and edge labels become edge labels; derive
-           edges are dashed. All ids and labels are quoted and escaped. */
+           clusters; qty rides in the edge label as "×N" (after any label
+           text), derive edges are dashed. All ids and labels are quoted
+           and escaped. */
         function q(s) {
           return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n") + '"';
         }
@@ -1666,7 +1728,7 @@
         });
         E.forEach(function (e) {
           var attrs = [];
-          var lab = e.label || (e.qty && e.qty > 1 ? "×" + e.qty : "");
+          var lab = joinQtyLabel(e.label || "", e.qty != null ? e.qty : null);
           if (lab) attrs.push("label=" + q(lab));
           if (e.type === "derive") attrs.push('style="dashed"');
           out.push("  " + q(e.from) + " -> " + q(e.to) + (attrs.length ? " [" + attrs.join(", ") + "]" : "") + ";");
@@ -1692,6 +1754,25 @@
     };
   }
 
+  /* Edge-label quantity convention shared by the DOT and Mermaid
+     text forms: a label that is exactly "×N", or ends with " ×N",
+     carries qty N — signed and fractional N included, so every qty
+     the door accepts (0, -2, 2.5, …) round-trips exactly; the rest
+     is the label text. joinQtyLabel is its inverse. */
+  function splitQtyLabel(s) {
+    var m = /^×(-?\d+(?:\.\d+)?)$/.exec(s);
+    if (m) return { qty: Number(m[1]) };
+    m = /^(.*\S)\s+×(-?\d+(?:\.\d+)?)$/.exec(s);
+    if (m) return { label: m[1], qty: Number(m[2]) };
+    return { label: s };
+  }
+  function joinQtyLabel(label, qty) {
+    var parts = [];
+    if (label) parts.push(label);
+    if (qty != null) parts.push("×" + qty);
+    return parts.join(" ");
+  }
+
   /* fromMermaid(text) — import the common subset of Mermaid flowchart
      syntax (flowchart / graph; the direction word is ignored) as keifu
      data. Supported: node shapes A[label], A(label), A{label},
@@ -1699,22 +1780,28 @@
      fan-out / fan-in with & (A --> B & C); edge labels in both forms
      (A -->|x| B and A -- x --> B); dotted links (-.->) become derive
      edges; subgraphs become node groups; click statements
-     (click A href "https://…") set the node's meta.url. Other
-     statements (classDef, style, direction) are skipped, and a text
-     with no flowchart
-     header returns null. Written from the publicly documented Mermaid
+     (click A href "https://…") set the node's meta.url. Presentation
+     statements (classDef, class, style, linkStyle, direction) and
+     the callback form of click are skipped — keifu data has no
+     place for them, and styling lives in the mount options. Like
+     the other importers, anything else outside the subset refuses
+     the whole import (null, never a partial read): a statement the
+     parser cannot consume whole, one id carrying two different
+     labels, an unbalanced subgraph, or content before the header.
+     Written from the publicly documented Mermaid
      flowchart syntax; no library source used. */
   function fromMermaid(text) {
     if (typeof text !== "string") return null;
     var nodes = [], byId = Object.create(null), edges = [];
-    var headerSeen = false, groupStack = [];
+    var headerSeen = false, groupStack = [], bad = false;
     function reg(id, label) {
       var n = byId[id];
       if (!n) {
         n = { id: id, label: label != null ? label : id };
         byId[id] = n; nodes.push(n);
-      } else if (label != null && (n.label == null || n.label === n.id)) {
-        n.label = label;
+      } else if (label != null) {
+        if (n.label === n.id) n.label = label;
+        else if (n.label !== label) bad = true; /* two labels, one id */
       }
       if (groupStack.length && !n.group) n.group = groupStack[groupStack.length - 1];
       return n;
@@ -1756,6 +1843,7 @@
       { re: /^==\s+(.+?)\s*==>/, type: null },
       { re: /^-->(?:\|([^|]*)\|)?/, type: null },
       { re: /^---/, type: null },
+      { re: /^-\.->\|([^|]*)\|/, type: "derive" },
       { re: /^-\.->/, type: "derive" },
       { re: /^-\.-/, type: "derive" },
       { re: /^==>/, type: null },
@@ -1781,26 +1869,27 @@
         }
       }
       var prevList = parseList();
-      if (!prevList) return;
+      if (!prevList) return false;
       for (;;) {
         skipWs();
-        if (pos >= s.length) return;
+        if (pos >= s.length) return true;
         var rest = s.slice(pos), op = null, i, m = null;
         for (i = 0; i < OPS.length; i++) {
           m = OPS[i].re.exec(rest);
           if (m) { op = OPS[i]; break; }
         }
-        if (!op) return;
+        if (!op) return false;
         pos += m[0].length;
         var label = m[1] != null ? unq(m[1]) : null;
         var nextList = parseList();
-        if (!nextList) return;
+        if (!nextList) return false;
         prevList.forEach(function (a) {
           nextList.forEach(function (b) {
             var e = { from: a, to: b };
             if (label) {
-              var qm = /^×(\d+)$/.exec(label);
-              if (qm) e.qty = parseInt(qm[1], 10); else e.label = label;
+              var ql = splitQtyLabel(label);
+              if (ql.qty != null) e.qty = ql.qty;
+              if (ql.label) e.label = ql.label;
             }
             if (op.type) e.type = op.type;
             edges.push(e);
@@ -1833,6 +1922,7 @@
       (function (stmt) {
         if (!headerSeen) {
           if (/^(flowchart|graph)\b/.test(stmt)) headerSeen = true;
+          else bad = true; /* content before the header */
           return;
         }
         var sg = /^subgraph\s+(.+)$/.exec(stmt);
@@ -1842,7 +1932,11 @@
           groupStack.push(bm ? unq(bm[1]) : t);
           return;
         }
-        if (stmt === "end") { groupStack.pop(); return; }
+        if (stmt === "end") {
+          if (!groupStack.length) bad = true; /* unbalanced end */
+          else groupStack.pop();
+          return;
+        }
         var ck = /^click\s+([A-Za-z0-9_][A-Za-z0-9_-]*)\s+(?:href\s+)?(?:"([^"]*)"|(\S+))/.exec(stmt);
         if (ck) {
           var cu = ck[2] != null ? ck[2] : ck[3];
@@ -1853,10 +1947,10 @@
           return;
         }
         if (/^(classDef|class|style|linkStyle|direction)\b/.test(stmt)) return;
-        parseChain(stmt);
+        if (!parseChain(stmt)) bad = true; /* not consumed whole */
       })(stmt);
     });
-    if (!headerSeen) return null;
+    if (!headerSeen || bad || groupStack.length) return null;
     return { nodes: nodes, edges: edges };
   }
 
@@ -2019,8 +2113,9 @@
           for (var q = 0; q + 1 < chain.length; q++) {
             var e = { from: chain[q].id, to: chain[q + 1].id };
             if (attrs.label != null) {
-              var qm = /^×(\d+)$/.exec(attrs.label);
-              if (qm) e.qty = parseInt(qm[1], 10); else e.label = attrs.label;
+              var ql = splitQtyLabel(attrs.label);
+              if (ql.qty != null) e.qty = ql.qty;
+              if (ql.label) e.label = ql.label;
             }
             if (styleHas(attrs.style, "dashed")) e.type = "derive";
             edges.push(e);
@@ -2135,12 +2230,28 @@
 
   /* buildMermaid(nodes, edges) — the data-level Mermaid twin of the
      handle's exportDOT: the full dataset as flowchart text. Groups
-     become subgraphs; qty > 1 and edge labels become edge labels;
-     derive edges are dotted; nodes with meta.url gain a click line
-     (which fromMermaid reads back). Ids that are not Mermaid-safe are
+     become subgraphs; qty rides in the edge label as "×N" (after
+     any label text); derive edges are dotted; nodes with meta.url
+     gain a click line (which fromMermaid reads back). Ids that are
+     not Mermaid-safe are
      renamed (m1, m2, …) in the export only — labels carry identity. */
   function buildMermaid(nodes, edges) {
     function mq(t) { return '"' + String(t == null ? "" : t).replace(/"/g, "#quot;") + '"'; }
+    /* Strict like buildTimeline: a dataset the notation cannot
+       carry whole — a node with no usable id, a repeated id, an
+       edge naming a missing node, an edge label holding both "|"
+       and a newline — returns null instead of a partial text. */
+    var seenIds = Object.create(null), vi, ve;
+    for (vi = 0; vi < nodes.length; vi++) {
+      if (!nodes[vi] || nodes[vi].id == null || String(nodes[vi].id) === "" || seenIds[String(nodes[vi].id)]) return null;
+      seenIds[String(nodes[vi].id)] = 1;
+    }
+    for (vi = 0; vi < edges.length; vi++) {
+      ve = edges[vi];
+      if (!ve || ve.from == null || ve.to == null || !seenIds[String(ve.from)] || !seenIds[String(ve.to)]) return null;
+      var vlab = joinQtyLabel(ve.label || "", ve.qty != null ? ve.qty : null);
+      if (vlab.indexOf("|") >= 0 && vlab.indexOf("\n") >= 0) return null;
+    }
     var used = Object.create(null), safe = Object.create(null), mi = 0;
     nodes.forEach(function (n) { if (/^[A-Za-z][A-Za-z0-9_]*$/.test(n.id) && !used[n.id]) { safe[n.id] = n.id; used[n.id] = 1; } });
     nodes.forEach(function (n) { if (!safe[n.id]) { do { mi++; } while (used["m" + mi]); safe[n.id] = "m" + mi; used["m" + mi] = 1; } });
@@ -2156,12 +2267,24 @@
       out.push("  end");
     });
     edges.forEach(function (e) {
-      if (!safe[e.from] || !safe[e.to]) return;
-      var lab = e.label || "";
-      if (e.qty && e.qty > 1) lab = lab ? lab + " ×" + e.qty : "×" + e.qty;
-      lab = lab.replace(/\|/g, "/");
-      if (e.type === "derive") out.push("  " + safe[e.from] + (lab ? " -. " + lab + " .-> " : " -.-> ") + safe[e.to]);
-      else out.push("  " + safe[e.from] + " -->" + (lab ? "|" + lab + "| " : " ") + safe[e.to]);
+      var lab = joinQtyLabel(e.label || "", e.qty != null ? e.qty : null);
+      var from = safe[e.from], to = safe[e.to];
+      if (!lab) { out.push("  " + from + (e.type === "derive" ? " -.-> " : " --> ") + to); return; }
+      /* "|" cannot ride in the |label| form and a newline cannot
+         ride unquoted: use the dash form for "|", a quoted label
+         for a newline ("&quot;" is what the importer restores). */
+      var term = e.type === "derive" ? ".->" : "-->";
+      if (lab.indexOf("|") < 0 && lab.indexOf("\n") < 0) {
+        if (e.type === "derive") out.push("  " + from + " -. " + lab + " .-> " + to);
+        else out.push("  " + from + " -->|" + lab + "| " + to);
+      } else if (lab.indexOf("\n") < 0 && lab.indexOf(term) < 0) {
+        if (e.type === "derive") out.push("  " + from + " -. " + lab + " .-> " + to);
+        else out.push("  " + from + " -- " + lab + " --> " + to);
+      } else {
+        var qlab = '"' + lab.replace(/"/g, "&quot;") + '"';
+        if (e.type === "derive") out.push("  " + from + " -.->|" + qlab + "| " + to);
+        else out.push("  " + from + " -->|" + qlab + "| " + to);
+      }
     });
     nodes.forEach(function (n) { if (n.meta && n.meta.url) out.push("  click " + safe[n.id] + " href " + mq(n.meta.url)); });
     return out.join("\n") + "\n";

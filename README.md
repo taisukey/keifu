@@ -26,7 +26,7 @@ keifu （系譜, "lineage"):
 **Lineage visualization, dependency-free and in a single file** — keifu draws the family tree of parts and revisions: who came from whom, and what changed between two days.
 
 - A small viewer for network data — pass nodes and edges as JSON, get four views: graph, cards, tree, matrix
-- One JavaScript file, 28.6 KiB gzipped, no build step — runs in old browsers too (verified on an iPad 3, iOS 9)
+- One JavaScript file, 32.3 KiB gzipped, no build step — runs in old browsers too (verified on an iPad 3, iOS 9)
 - Data with days draws the lineage: timeline playback, derivation edges, ghost display for superseded nodes
 - Diff mode compares two days: only what changed in between lights up — new, replaced, gone, and left-on-an-unknown-day — while the rest sinks back
 - Graph navigation: wheel, pinch or the + / − buttons to zoom; drag the background to pan
@@ -109,20 +109,21 @@ h.focus("prt");
 The mount returns a handle:
 
 - `setData` — positions of surviving nodes are kept
+- `issues()` — input dropped at ingest, reported instead of silently lost: qty and day values that do not read as numbers, edges naming missing nodes, nodes with no usable or a repeated id, events with no text, non-object entries. Ids are read as strings, so a numeric id names the same node as its string form. Empty when the data was clean
 - `setDay(day)` — drive the timeline from the host; the value snaps to the latest day not after it, and `null` means the latest day
 - `play()` / `pause()` — the same playback as the toolbar button, driven from the host
 - `setDiff(from, to)` / `diffSummary()` / `diffDetail()` — highlight what changed in the window (from, to]; a node that left without a successor can carry the day in `meta.out`, and the mount option `diff: [from, to]` applies a diff from the first paint
 - `select`, `focus`, `highlight`, `filter`, `expand`, `collapse`, `fit`
 - `keifu.registerView({id, label, when, render})` — register an extra view from outside the core; a view whose `when(data)` returns a string instead of `true` keeps its button visible but disabled, with that string as the reason
 - `setLayout`, `setTone` (`std` / `dark` / `mono`), `setTheme`
-- Exports: `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()` — the full dataset as DOT, Mermaid or timeline text; the timeline export returns `null` when the dataset cannot be expressed in the notation
+- Exports: `exportSVG()`, `exportDOT()`, `exportMermaid()`, `exportTimeline()` — the full dataset as DOT, Mermaid or timeline text; the Mermaid and timeline exports return `null` when the dataset cannot be expressed in the notation
 
 Text comes in as well:
 
-- `keifu.fromMermaid(text)` — the common subset of Mermaid flowchart syntax: shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups, `click` statements as node links in `meta.url`
-- `keifu.fromDOT(text)` — the DOT subset that `exportDOT()` emits, so DOT round-trips: clusters as groups, `×N` labels as quantities, dashed edges as derive edges, bold nodes as roots, `URL` attributes as node links. Undirected graphs, HTML-like labels and port specifications are outside the subset and return `null`
+- `keifu.fromMermaid(text)` — the common subset of Mermaid flowchart syntax: shapes, chains, `&` fan-out, edge labels, dotted links as derive edges, subgraphs as groups, `click` statements as node links in `meta.url`. A statement outside the subset, or one id carrying two different labels, returns `null` — never a partial read. Presentation statements (`classDef`, `style`, …) are skipped: keifu data has no place for them, and styling lives in the mount options
+- `keifu.fromDOT(text)` — the DOT subset that `exportDOT()` emits, so DOT round-trips: clusters as groups, `×N` labels as quantities, dashed edges as derive edges, bold nodes as roots, `URL` attributes as node links. Undirected graphs, HTML-like labels and port specifications are outside the subset and return `null`. Attributes outside the subset (`color`, `shape`, …) are not carried, for the same reason as Mermaid's presentation statements
 - `keifu.fromTimeline(text)` — a plain-text timeline notation, one `YYYY-MM-DD label` entry per line: `#` headings as section groups, consecutive entries in a section chained as derive edges. An entry may end with `@id` to fix its node id, and with a URL (after the `@id` when both are present) carried as `meta.url`. Invalid calendar dates, unrecognised lines and duplicate ids return `null`
-- `keifu.toMermaid(nodes, edges)` and `keifu.toTimeline(nodes, dates)` — the pure twins of the handle's `exportMermaid()` / `exportTimeline()`, so text round-trips in all three formats
+- `keifu.toMermaid(nodes, edges)` and `keifu.toTimeline(nodes, dates)` — the pure twins of the handle's `exportMermaid()` / `exportTimeline()`, so text round-trips in all three formats. Both return `null` when the dataset cannot be expressed whole (a node with no usable or a repeated id, an edge naming a missing node, an inexpressible label or id). In the DOT and Mermaid forms, qty rides in the edge label as `×N` — after any label text, signed and fractional included — so every quantity round-trips exactly
 - One honest limit: the timeline notation has no place for free-standing event text, so a round-trip through it regenerates events from the node labels — arbitrary edge sets and original event wording are not preserved (Mermaid and DOT keep their shapes exactly)
 
 Options:
@@ -130,7 +131,7 @@ Options:
 - `transport` — `"bar"` (default) keeps every control in the top bar; `"below"` moves the transport controls under the stage and groups the bar into fixed one-line strips whose heights never change
 - `tools` — `false` hides the toolbar's search box, hit count, counts line and depth selector
 - Callbacks: `onSelect`, `onHover`, `onDragEnd`, `onViewChange`, `onDayChange`
-- Render hooks: `renderNode` (used by the graph and, as a thumbnail, by the cards view) and `renderDetail`
+- Render hooks: `renderNode` (used by the graph and, as a thumbnail, by the cards view) and `renderDetail`. If `renderNode` throws, keifu falls back to the default drawing for that node rather than failing the render
 - `renderDetail` may return an Element (recommended) or a string; a string is inserted as HTML, so escape any untrusted values before including them
 - `nodeStyle` — a per-property dictionary; host-supplied strings and colours
 - Layout display names lean to purpose — the `layoutForce` / `layoutHierarchy` / `layoutTimeline` strings, Spread / Hierarchy / Time by default — while the API keeps the names `force` / `hierarchy` / `timeline`
@@ -162,7 +163,7 @@ Two ready-made recipes (Blueprint, Paper) are in [docs/theming-recipes.md](docs/
 
 ## Files
 
-- `keifu.js` — the component (UMD, works with a plain script tag; 28.6 KiB gzipped, zero dependencies)
+- `keifu.js` — the component (UMD, works with a plain script tag; 32.3 KiB gzipped, zero dependencies)
 - `keifu.mjs` — the ES module build (generated by `build-esm.mjs` from `keifu.js`)
 - `keifu-diff.js` — an optional add-on file, deliberately not a core view: load it after `keifu.js`, merge two datasets with `keifuDiff.merge(before, after)`, and it registers a Diff view — added, removed and changed nodes and edges in one tree, colour as sign only, counts on a note line. The same judgement rules as keifu-tui's `--diff` and keifu-mcp's `diff` tool
 - `keifu-sankey.js` — an optional add-on file, deliberately not a core view: load it after `keifu.js` and it registers a Sankey view for quantity-bearing data (flows follow the recipe in `docs/recipes/sankey.html`; what it assumes or folds is reported on a note line under the figure). Sankey answers only "how much flows where" — data without quantities does not need it, so it stays out of the core file
@@ -181,7 +182,7 @@ In order to stay small and focused, the following will not be added:
 - **No framework wrappers in the core.** keifu is one plain JavaScript file. React/Vue/etc. skins, if any, live outside the core.
 - **No data fetching, no server, no tracking.** You pass data in; nothing is sent anywhere.
 - **No silent data loss.** Input the library cannot use is reported via `issues()`, never quietly dropped or rewritten.
-- **No new option without removing an existing one.** The option count is part of the signboard.
+- **No new data option without removing an existing one.** The option count is part of the signboard. Options that only place the viewer on the host page (`transport`, `tools`) are not data options and stay outside the count.
 - **No editing in the core.** keifu is for reading and deciding; authoring lives in text (the Playground edits text, not the graph). A separate editor was considered and deliberately shelved.
 - **No subject-specific charts.** Genealogies, school lineages and part revisions are recipes — documents of data, legend and notes — not library features. The core grows only through a gate: useful for every subject, small, zero-dependency.
 - **No new views or layouts beyond the caps** (4 views, 6 layouts) unless one is removed in exchange.

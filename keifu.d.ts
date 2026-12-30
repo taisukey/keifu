@@ -129,7 +129,11 @@ export interface KeifuOptions {
 }
 
 /** One input problem reported by handle.issues(): input the library
- *  could not use, named instead of silently dropped. */
+ *  could not use, named instead of silently dropped — a qty or day
+ *  that does not read as a number, an edge naming a missing node, a
+ *  node with no usable or a repeated id, an event with no text, or a
+ *  non-object entry (or a nodes/edges/events field that is not an
+ *  array). */
 export interface KeifuIssue {
   kind: string;
   id?: string;
@@ -187,13 +191,20 @@ export interface KeifuHandle {
   exportSVG(): string | null;
   /** Data-level export of the full current dataset as a Graphviz DOT digraph. */
   exportDOT(): string;
-  /** Data-level export of the full current dataset as Mermaid flowchart text. */
-  exportMermaid(): string;
+  /** Data-level export of the full current dataset as Mermaid flowchart
+   *  text, or null when an edge label cannot be expressed in it
+   *  (a label holding both "|" and a newline). */
+  exportMermaid(): string | null;
   /** Data-level export of the full current dataset as timeline notation,
    *  or null when the dataset cannot be expressed in it (no ISO date
    *  labels, a node without a day, or an inexpressible id). */
   exportTimeline(): string | null;
-  /** Input problems found while ingesting the current data. */
+  /** Input dropped at ingest, reported instead of silently lost:
+   *  qty and day values that do not read as numbers, edges naming
+   *  missing nodes, nodes with no usable or a repeated id, events
+   *  with no text, and non-object entries. Ids are read as strings,
+   *  so a numeric id names the same node as its string form.
+   *  Empty when the data was clean. */
   issues(): KeifuIssue[];
   destroy(): void;
 }
@@ -202,13 +213,13 @@ export declare function mount(el: HTMLElement, data: KeifuData, opts?: KeifuOpti
 /** Register an extra view (see KeifuViewDef). Registered views appear
  *  as additional buttons in the bar of every mount. */
 export declare function registerView(def: KeifuViewDef): void;
-/** Import the common subset of Mermaid flowchart syntax as keifu data (null when no flowchart header is found). */
+/** Import the common subset of Mermaid flowchart syntax as keifu data (null when no flowchart header is found, a statement is outside the subset, or one id carries two different labels; presentation statements such as classDef and style are skipped). */
 export declare function fromMermaid(text: string): KeifuData | null;
 export declare function fromDOT(text: string): KeifuData | null;
 /** Import a plain-text timeline notation (one "YYYY-MM-DD label" entry per line, "#" sections as groups) as keifu data (null when the text is outside the supported subset). */
 export declare function fromTimeline(text: string): KeifuData | null;
-/** The dataset as Mermaid flowchart text (the pure twin of the handle's exportMermaid). */
-export declare function toMermaid(nodes: KeifuNode[], edges: KeifuEdge[]): string;
+/** The dataset as Mermaid flowchart text (the pure twin of the handle's exportMermaid), or null when the dataset cannot be expressed whole (a node with no usable or a repeated id, an edge naming a missing node, or an inexpressible edge label). */
+export declare function toMermaid(nodes: KeifuNode[], edges: KeifuEdge[]): string | null;
 /** The dataset as timeline notation (the pure twin of the handle's exportTimeline). */
 export declare function toTimeline(nodes: KeifuNode[], dates: string[] | null): string | null;
 export declare const version: string;

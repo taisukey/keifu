@@ -1,4 +1,4 @@
-import { mount, registerView, version, KeifuData, KeifuHandle, KeifuOptions } from "keifu";
+import { mount, registerView, version, toMermaid, KeifuData, KeifuHandle, KeifuOptions } from "keifu";
 
 const data: KeifuData = {
   nodes: [
@@ -33,6 +33,11 @@ handle.filter((n) => n.kind !== "part");
 handle.filter(null);
 const svg: string | null = handle.exportSVG();
 console.log(version, svg === null ? "no svg" : svg.slice(0, 40));
+const ingestIssues = handle.issues();
+console.log(ingestIssues.length, ingestIssues[0]?.kind, ingestIssues[0]?.value);
+const mermaidText: string | null = handle.exportMermaid();
+const mermaidPure: string | null = toMermaid(data.nodes, data.edges);
+console.log(mermaidText === null, mermaidPure === null);
 
 // @ts-expect-error layout names are a closed union
 handle.setLayout("spiral");
